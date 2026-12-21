@@ -1,0 +1,104 @@
+\section{Metodologia}
+    Para que as respostas que buscamos sejam respondidas, utilizaremos uma pesquisa experimental e quantitativa por meio das seguintes etapas
+\subsection{Etapas da pesquisa}
+    A metodologia será conduzida em cinco etapas principais:
+\begin{enumerate}
+    \item \textbf{Revisão Bibliográfica:}
+    Levantamento e análise de trabalhos relacionados ao uso de \gls{PLN}, \gls{AS}, \gls{AT}, e da métrica de 2-Wasserstein.
+    Estudo das abordagens baseadas em algoritmos de aprendizado de máquina supervisionados, como \gls{SVM}, \gls{RF}, \gls{NB} e \gls{DT}.
+    
+    \item \textbf{Seleção e Preparação dos Dados:}
+    Escolha de corpora adotados para análise de sentimentos em diferentes domínios ou idiomas (ex.: inglês como fonte e português ou outro idioma sub-representado como alvo).
+    Pré-processamento textual: tokenização, remoção de palavras irrelevantes, lematização e vetorização com o auxílio das bibliotecas 
+    NLTK\footnote{https://www.nltk.org/} e 
+    SpaCy\footnote{https://spacy.io/}, bem como o módulo \textit{feature\_extraction}
+    do pacote 
+    scikit-learn\footnote{https://scikit-learn.org}.
+    
+    \item \textbf{Cálculo da Métrica de 2-Wasserstein:}
+    Utilização da métrica de Wasserstein para medir a distância entre distribuições de representações vetoriais de textos dos domínios.
+    Investigação da similaridade morfológica e semântica entre os textos.
+    Utilizando, por exemplo, o pacote POT\footnote{https://pythonot.github.io/} da linguagem Python.
+    
+    \item \textbf{Aprendizado por Transferência com Máquinas de Vetores de Suporte:}
+    Treinamento de modelos \gls{SVM} no domínio-fonte (ex.: inglês).
+    Identificação e seleção de textos semanticamente similares no domínio-alvo com base na métrica de 2-Wasserstein.
+    Transferência de conhecimento entre os domínios utilizando as similaridades identificadas.
+    
+    \item \textbf{Avaliação Experimental:}
+    Comparação do desempenho do modelo com e sem a utilização da métrica de 2-Wasserstein para apoio ao aprendizado por transferência. Métricas de avaliação: acurácia, precisão, \textit{recall} e \textit{F1-score}. 
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+% \chapter{Resultados}
+% \label{chap:resultados}
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% \section{Resultados do Experimento A}
+% \label{sec:resultados-do-experimento-a}
+
+% Procure deixar as figuras dos resultados o maior possível preenchendo a largura do texto do documento que possui $16~cm$.
+
+% \begin{figure}[h!]
+%         \captionsetup{width=16cm}
+% 		\Caption{\label{fig:tensaoimpedanciahumana} Gráfico de tensão considerando a impedância humana}
+% 		%\centering
+% 		\UFCfig{}{
+% 			\fbox{\includegraphics[width=16cm]{figuras/tensaoimpedanciahumana}}
+% 		}{
+% 			\Fonte{elaborado pelo autor (2016).}
+% 		}	
+% \end{figure}
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% c
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% \section{Resultados do Experimento B}
+% \label{sec:resultados-do-experimento-b}
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto ..
+
+% \begin{table}[h!]	
+% 	%\centering
+% 	\captionsetup{width=11.3cm}%ATENÇÃO: Ajuste a largura do título
+% 	\Caption{\label{tab:notas} Notas dos participantes nas avaliações A, B e C}	
+% 	\IBGEtab{}{
+% 		\begin{tabular}{crrr}
+% 			\toprule
+% 			Identificação dos participantes & Avaliação A & Avaliação B &                        Avaliação C \\
+% 			\midrule \midrule
+% 			Participante 1 & 7 & 9 & 10\\
+% 			Participante 2 & 8 & 2 & 1\\
+% 			Participante 3 & 5 & 10 & 6 \\
+% 			Participante 4 & 3 & 1 & 4\\
+% 			Participante 5 & 2 & 4 & 1\\
+% 			Participante 6 & 0 & 7 & 2\\
+% 			\bottomrule
+% 		\end{tabular}
+% 	}{
+% 	\Fonte{elaborado pelo autor (2016).}
+% }
+% \end{table}
+
+%  Texto texto Referenciando a \autoref{tab:notas}  texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.Texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.
+
+% Texto texto  Referenciando a \autoref{tab:notas}  texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto texto.

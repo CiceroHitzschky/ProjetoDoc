@@ -1,0 +1,17 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/documento.aux": true,
+        "**/documento.log": true,
+        "**/documento.gz": true,
+        "**/documento.out": true,
+        "**/1-introducao.aux": true,
+        "**/1-introducao.log": true,
+        "**/1-introducao.gz": true,
+        "**/1-introducao.out": true
+    }
+}

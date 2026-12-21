@@ -1,0 +1,222 @@
+Na formulação do problema de otimização de margem rígida, minimiza-se $\frac{1}{2} w^\top w$, que é equivalente a $\frac{1}{2} \lVert w \rVert^2$, em vez de $\lVert w \rVert$ (a norma de $w$). A escolha dessa forma quadrática se justifica pelo fato de $\frac{1}{2} \lVert w \rVert^2$ possuir derivada simples, sendo igual a $w$, enquanto $\lVert w \rVert$ não é diferenciável no ponto $w = 0$. Essa propriedade favorece a aplicação de métodos de otimização, que tendem a apresentar melhor desempenho quando a função objetivo é diferenciável \cite{geron2023}.
+        
+        Para a formulação de margem suave (\textit{soft margin}), introduz-se, para cada instância, uma variável de folga $\zeta^{(i)} \geq 0$, a qual quantifica o quanto a $i$-ésima instância pode violar a margem. Dessa forma, surgem dois objetivos conflitantes: minimizar as variáveis de folga, de modo a reduzir as violações de margem, e minimizar $\frac{1}{2} w^\top w$, com o intuito de aumentar a margem. O hiperparâmetro $C$ é então introduzido para controlar o \textit{trade-off} entre esses dois objetivos. Assim, o problema de otimização de margem suave é formulado como:
+        \[
+        \min_{w, b, \zeta} \ \frac{1}{2} \lVert w \rVert^2 + C \sum_{i=1}^m \zeta^{(i)}
+        \]
+        sujeito a:
+        \[
+        t^{(i)} \left( w^\top x^{(i)} + b \right) \geq 1 - \zeta^{(i)}, \quad \zeta^{(i)} \geq 0, \quad i = 1, 2, \dots, m.
+        \]
+        
+        Tanto o problema de margem rígida quanto o de margem suave são exemplos de problemas de otimização quadrática convexa com restrições lineares, conhecidos como \textit{Quadratic Programming} (QP). Existem diversos solucionadores (\textit{solvers}) prontos para uso capazes de resolver problemas dessa natureza por meio de diferentes técnicas, cujo estudo detalhado foge ao escopo desta pesquisa \cite{geron2023}.
+        
+        O treinamento de um SVM pode ser realizado por meio de um solucionador QP ou, alternativamente, utilizando o método do gradiente descendente para minimizar a \textit{hinge loss} ou a \textit{squared hinge loss}. Dada uma instância $x$ da classe positiva ($t = 1$), a perda é nula se a saída $s$ da função de decisão,
+        \[
+        s = w^\top x + b,
+        \]
+        for maior ou igual a 1, situação em que a instância se encontra fora da margem e no lado correto da fronteira de decisão. De modo análogo, para uma instância da classe negativa ($t = -1$), a perda é nula se $s \leq -1$. Quanto mais distante a instância estiver do lado incorreto da margem, maior será a perda, que cresce linearmente no caso da \textit{hinge loss} e quadraticamente na \textit{squared hinge loss}. Esta última apresenta maior sensibilidade a valores discrepantes (\textit{outliers}), mas, em conjuntos de dados limpos, tende a convergir mais rapidamente. Por padrão, a classe \texttt{LinearSVC} utiliza a \textit{squared hinge loss}, enquanto a \texttt{SGDClassifier} emprega a \textit{hinge loss}, sendo possível selecionar a função de perda desejada por meio do hiperparâmetro \texttt{loss}, com valores \texttt{"hinge"} ou \texttt{"squared\_hinge"}. Já a classe \texttt{SVC} utiliza um algoritmo de otimização que encontra solução equivalente à minimização da \textit{hinge loss}.
+
+
+
+% @article{survey_OT,
+%     author ={Luiz Manella Pereira; M. Hadi Amini} ,
+%     title = {A Survey on Optimal Transport for Machine Learning: Theory and Applications} ,
+%     journal = {Open Acess Journal},
+%     year = {2025},
+%     publisher = {IEEE},
+%     doi = {10.1109/ACCESS.2025.3539926},
+%     url = {https://ieeexplore.ieee.org/document/10877795},
+%     note         = {Acesso em: 13 jul. 2025}
+% }
+
+% @article{monge1883memoire,
+%   author    = {{London Mathematical Society}},
+%   title     = {On Monge’s ``Mémoire sur la Théorie des Déblais et des Remblais''},
+%   journaltitle = {Proceedings of the London Mathematical Society},
+%   volume    = {14},
+%   pages     = {139--142},
+%   year      = {1883},
+%   note      = {Read March 8, 1883}
+% }
+
+% @article{SA_SVM_RF,
+%     author ={Talha Ahmed Khan; Rehan Sadiq; Zeeshan Shahid; Muhammad Mansoor Alam; Mazliham Bin Mohd Su'ud} ,
+%     title = {Sentiment Analysis using Support Vector Machine and Random Forest} ,
+%     journal = {Journal of Informatics and Web Engineering},
+%     year = {2024},
+%     publisher = {MMU Press},
+%     doi = {https://doi.org/10.33093/jiwe.2024.3.1.5}
+% }
+
+% @Book{PNL,
+%     title = {Processamento de Linguagem Natural: Conceitos,
+%     Técnicas e Aplicações em Português},
+%     editor = {Caseli, H. M. and Nunes, M. G. V.},
+%     year = {2024},
+%     publisher = {BPLN},
+%     edition = {2},
+%     isbn = {978-65-00-95750-1},
+%     url = {https://brasileiraspln.com/livro-pln/2a-edicao/}
+% }
+
+% @Book{cedric_villani,
+%     title = {Optimal Transport: Old and New},
+%     editor = {Cédric Villani},
+%     year = {2003},
+%     publisher = {Springer},
+%     volume = {38},
+% }
+% @book{algebra_linear_elon,
+%    title =     {Algebra Linear},
+%    author =    {Elon Lages Lima},
+%    publisher = {IMPA},
+%    isbn =      {9788524403903; 852440390X},
+%    year =      {2014}
+% }
+
+% @book{analise,
+%   author    = {Elon Lages Lima},
+%   title     = {Curso de Análise},
+%   edition   = {15},
+%   volume    = {1},
+%   year      = {2019},
+%   address   = {Rio de Janeiro},
+%   publisher = {IMPA},
+%   pages     = {320},
+%   isbn      = {978-85-244-0468-9}
+% }
+
+% @book{metricos,
+%   author    = {Elon Lages Lima},
+%   title     = {Espaços Métricos},
+%   year      = {2014},
+%   publisher = {IMPA},
+%   pages     = {337},
+%   isbn      = {e-ISBN 978-85-244-0374-3},
+%   address   = {Rio de Janeiro}
+% }
+
+% @book{handson,
+%   title={Hands-on Machine Learning with Scikit-Learn and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems},
+%   author={G{\'e}ron, A.},
+%   isbn={978-1-098-12597-4},
+%   year={2022},
+%   edition = {3},
+%   publisher={O'Reilly Media}
+% }
+% @book{andre,
+%   title={Ci{\^e}ncia de Dados - Fundamentos e Aplicaç{\~o}es},
+%   author={André C. P. L. F. de Carvalho; Angelo Garangau Menezes; Robson Parmezan Bonidia},
+%   edition = {3},
+%   year={2025},
+%   publisher={Grupo Editorial Nacional}
+% }
+
+% @book{mml,
+%   title={Mathematics for Machine Learning},
+%   author={Marc Peter Deisenroth and A. Aldo Faisal and Cheng Soon Ong},
+%   year={2024},
+%   publisher={Cambridge University Press}
+% }
+
+
+% @book{liu,
+%   title={Sentiment Analysis and Opinion Mining},
+%   author={Bing Liu},
+%   year={2012},
+%   publisher={Morgan and Claypool Publisher}
+% }
+
+% @manual{apostila_morfologia_UAB,
+%   author       = {Maria Eulália Albuquerque},
+%   title        = {Morfologia do Português},
+%   organization = {Universidade Federal de Santa Maria},
+%   address      = {Santa Maria},
+%   year         = {2010},
+%   note         = {Universidade Aberta do Brasil -- Centro de Artes e Letras -- Curso de Graduação em Letras – Português e Literaturas a Distância},
+%   url          = {https://repositorio.ufsm.br/bitstream/handle/1/16404/Curso_Let-Portug-Lit_Morfologia-Portugues.pdf},
+%   urldate      = {2025-06-22}
+% }
+
+% @inproceedings{surveyNLP2023,
+%   author    = {P.J. Beslin Pajila; K. Sudha; D.M. Kalai Selvi; V. Nivas Kumar; S. Gayathri; R. Siva Subramanian},
+%   title     = {A Survey on Natural Language Processing and its Applications},
+%   booktitle = {Proceedings of the 2023 4th International Conference on Electronics and Sustainable Communication Systems (ICESC)},
+%   year      = {2023},
+%   publisher = {IEEE},
+%   doi       = {10.1109/ICESC57686.2023.10193469}  
+% }
+
+% @inproceedings{SA_tweeter_covid,
+%   author    = {Anu J Nair; Veena G; Aadithya Vinayak},
+%   title     = {Comparative study of Twitter Sentiment On COVID - 19 Tweets},
+%   booktitle = {2021 5th International Conference on Computing Methodologies and Communication (ICCMC)},
+%   year      = {2021},
+%   publisher = {IEEE},
+%   doi       = {10.1109/ICCMC51019.2021.9418320}  
+% }
+
+% @inproceedings{transfer_justificativa,
+%   author    = {Fabeela Ali Rawther; Abhinay A K; Anagha Tess B; Alan Joseph; Adham Saheer},
+%   title     = {Sentiment Analysis for the Mizo Language: A Comparative Study of
+% Classical Machine Learning and Transfer Learning Approaches},
+%   publisher = {NLP Association of India (NLPAI)},
+%   booktitle = {Proceedings of the 20th International Conference on Natural Language Processing (ICON)},
+%   year      = {2023},
+%   url       = {https://aclanthology.org/2023.icon-1.23.pdf} 
+% }
+
+% @inproceedings{survey_ML_SA,
+%   author    = {Fabeela Ali Rawther; Abhinay A K; Anagha Tess B; Alan Joseph; Adham Saheer},
+%   title     = {Survey of Machine Learning and Deep Learning Approaches for Automated Hate Speech Detection and Sentiment Analysis in Multilingual Contexts},
+%   journal = {International Journal on Emerging Research Areas (IJERA)},
+%   booktitle = {Vol. 4 No. 2 (2024): IJERA},
+%   year      = {2024},
+%   doi       = {10.5281/zenodo.14649548}  
+% }
+
+% @misc{veloso,
+%   author       = {Caetano Veloso},
+%   title        = {Sampa},
+%   year         = {1978},
+%   note         = {Do álbum \textit{Muito (Dentro da Estrela Azulada)}. Rio de Janeiro: Philips.},
+% }
+
+% @misc{uso_chatgpt_faz_mal,
+%   author    = {Alvaro Leme },
+%   title     = {Uso exagerado do ChatGPT para escrever pode fazer mal ao cérebro},
+%   subtitle  = {Avanço é significativo comparado aos 55\% em 2023},
+%   year      = {2025},
+%   date      = {2025-06-25},
+%   url       = {https://veja.abril.com.br/coluna/planeta-ia/uso-exagerado-do-chatgpt-para-escrever-pode-fazer-mal-ao-cerebro/},
+%   note      = {Acesso em: 25 jun. 2025},
+%   publisher = {Veja}
+% }
+
+% @misc{cnn,
+%   author    = {Marien Ramos},
+%   title     = {Uso de Inteligência Artificial aumenta e alcança 72\% das empresas, diz pesquisa},
+%   subtitle  = {Avanço é significativo comparado aos 55\% em 2023},
+%   year      = {2024},
+%   date      = {2024-06-08},
+%   url       = {https://shorturl.at/Ha7oC},
+%   note      = {Acesso em: 16 abr. 2025},
+%   publisher = {CNN Brasil}
+% }
+
+% @online{ingles_national_geographic,
+%   author       = {National Geographic Brasil},
+%   title        = {Qual é o idioma mais falado do mundo?},
+%   year         = {2023},
+%   url          = {https://www.nationalgeographicbrasil.com/cultura/2023/05/qual-e-o-idioma-mais-falado-do-mundo#:~:text=Segundo%20a%20Enciclop%C3%A9dia%20Britannica%2C%20uma,ingl%C3%AAs%20em%20todo%20o%20mundo.},
+%   note         = {Acesso em: 9 jul. 2025}
+% }
+
+% @online{google_mizo,
+%   author       = {Isaac Caswell},
+%   title        = {I/O 2022: Google Tradutor aprende 24 novos idiomas},
+%   year         = {2022},
+%   url          = {https://blog.google/intl/pt-br/produtos/google-tradutor-aprende-24-novos-idiomas/#:~:text=As%20novas%20l%C3%ADnguas%20incluem%20Mizo,de%20habitantes%20da%20%C3%81frica%20Central.},
+%   note         = {Acesso em: 9 jul. 2025}
+% }

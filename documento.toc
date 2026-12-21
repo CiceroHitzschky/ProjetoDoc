@@ -1,0 +1,18 @@
+\changetocdepth {4}
+\babel@toc {brazil}{}\relax 
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}O Papel Estrutural do Tecido Muscular Esquelético }{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Importância Clínica da Qualidade Muscular e o Problema Físico-Anatômico das Máscaras Abertas}{5}{section.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.0.1}1.4 Objetivos da Tese de Doutorado}{6}{subsubsection.1.2.0.1}%
+\contentsline {subsubsection}{\numberline {1.2.0.2}1.5 Revisão Fisiológica e Metabólica da Sarcopenia e Miosteatose em Oncologia}{6}{subsubsection.1.2.0.2}%
+\contentsline {subsubsection}{\numberline {1.2.0.3}2.6 Limitações das Técnicas Clássicas de Processamento de Imagens}{8}{subsubsection.1.2.0.3}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Composição corporal em L3}{9}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Completamento de curvas}{11}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Splines de arcos de Euler}{12}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Lacuna}{14}{section.2.4}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{15}{section*.12}%

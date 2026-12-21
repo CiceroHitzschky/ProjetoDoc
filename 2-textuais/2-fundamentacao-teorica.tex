@@ -1,0 +1,569 @@
+\chapter{Fundamentação Teórica}
+\label{cap:fundamentacao-teorica}
+    Nesta seção, é apresentada a base teórica do estudo. Inicialmente, expõe-se a importância da análise de sentimento, bem como a do Processamento de Linguagem Natural.
+    Em seguida, são apresentados alguns conceitos da Teoria de Espaços Métricos e da Teoria de Transporte Ótimo.
+    Por fim, são descritos os fundamentos do Aprendizado de Máquina, os quais subsidiam a construção metodológica deste trabalho.
+
+\section{Processamento de Linguagem Natural}
+    Grande parte dos avanços computacionais e tecnológicos foram motivados pela necessidade de uma comunicação mais eficaz.
+    Nesse contexto, a capacidade de processar textos por meio de computadores configura-se como um aspecto de grande relevância.
+    O \gls{PLN}\index{Processamento de Linguagem Natural}
+    é um campo de pesquisa que, na área de Ciências da Computação, propõe e analisa métodos e sistemas computacionais voltados à realização de atividades com a linguagem humana \cite{PNL}.
+    Embora tenha ganhado maior destaque nos últimos anos, o \gls{PLN} surgiu quase simultaneamente ao desenvolvimento dos primeiros computadores, uma vez que a resolução de problemas de tradução figurava entre os primeiros desafios propostos à área.
+
+    Essa grande área
+    \aspas{%
+        [...] se divide em duas grandes subáreas: \textbf{Interpretação (ou Compreensão) de Linguagem Natural} — NLU (do inglês, \textit{Natural Language Understanding}), e \textbf{Geração de Linguagem Natural} — NLG (do inglês, \textit{Natural Language Generation})%
+    }\cite[p. 10, grifo dos autores]{PNL}.
+    \index{Interpretação de Linguagem Natural}
+    \index{Geração de Linguagem Natural}
+    A primeira subárea tem como finalidade a análise e a compreensão das informações, com o intuito de construir significado, ao passo que a segunda está voltada para a geração fluente de textos.
+    Tomando-se como exemplo um \textit{chatbot}, pode-se afirmar que o NLU é responsável por estudar como o sistema interpreta a entrada do usuário, enquanto o NLG trata da forma como o \textit{chatbot} produz uma resposta como saída.   
+    % observar sobre animais distintos
+    % é separável pois querermos dois grupos distintos
+    % teorema de mercer
+    
+    O trabalho com linguagem natural consiste, de forma simplificada, na análise de uma língua.
+    Há diversas possibilidades de análise de aspectos variados, tais como as formas como a língua é falada, ouvida e escrita.
+    Em cada uma dessas abordagens, as técnicas, tanto de tratamento quanto de análise, diferem significativamente, principalmente devido à natureza intrínseca dos tipos de dados.
+    Diante disso, este trabalho se concentrará na análise da língua escrita, que será referida como texto\index{Texto}.
+    O conjunto de textos estruturados recebe o nome de \textit{corpus}.
+    Já o conjunto formado por vários \textit{corpus}\index{corpus}, é denominado \textit{corpora}\index{corpora}.
+    
+    Quando se faz uma análise quantitativa sobre algum problema ou situação, é necessário trabalhar com números que possuem algum significado.
+    Geralmente, esses números representam medidas.
+    No entanto, uma grandeza pode ser medida de várias formas distintas.
+    Uma distância, por exemplo, pode ser expressa em metros, centímetros, léguas, milhas, pés, polegadas etc.
+    Ou seja, a unidade de medida é escolhida conforme convém à análise.
+    Nesse sentido, considerando-se o processamento e a análise de um texto, apresenta-se o seguinte questionamento:
+    Como são consideradas as unidades de medida em \gls{PLN}?
+    Em outras palavras, busca-se identificar qual é a unidade mínima de processamento.
+
+    Conforme exposto em \citeonline{PNL}, não há concordância entre os pesquisadores de \gls{PLN} sobre a resposta a essa pergunta, pois existem várias formas de considerar essa questão.
+    Por exemplo, sob a perspectiva da \index{Fonologia}fonologia, que, segundo \cite{PNL}, é \aspas{o estudo da distribuição e dos padrões dos sons da fala em uma língua e das suas regras implícitas} (p. 25),
+    \aspas{o termo \index{Fonema}fonema é usado para denotar qualquer uma das unidades mínimas de som da fala em uma língua que podem servir para distinguir uma palavra de outra} \cite[p. 25]{PNL}.
+    Basicamente, existem dois tipos: vogais e consoantes.
+    Como exemplos de vogais, pode-se citar o \aspas{a} aberto, representado por /a/, como em \aspas{pato} ou em \aspas{capivara}.
+    Já o fonema /z/ refere-se ao som da letra \aspas{s} na palavra \aspas{casa}, que é um exemplo de consoante.
+    
+    Entretanto, também pode-se observar o texto sob a ótica da morfologia.
+    Ela é a parte da gramática que estuda a estrutura, a formação e a flexão das palavras.
+    O estudo da estrutura, em particular, compreende o reconhecimento e a descrição dos elementos constitutivos do vocábulo como raiz, radical, vogal temática, entre outros.
+    Sob esta perspectiva, entende-se que o morfema é a menor unidade de processamento \cite{PNL}.
+    Nesse sentido, identifica-se no segmento \aspas{ara}, do verbo \aspas{alimentara}, a marcação do modo-tempo do pretérito mais-que-perfeito simples do indicativo.
+    Porém, tal segmento não indica número-pessoa, uma vez que pode referir-se à primeira ou à terceira pessoa do singular.
+    Por outro lado, o trecho \aspas{i}, do verbo \aspas{comi}, marca a primeira pessoa do singular, além do pretérito perfeito do indicativo.
+
+    As duas abordagens apresentadas no parágrafo anterior representam formas distintas de considerar uma palavra.
+    Dessa forma, observa-se que modelos de \gls{PLN} as utilizam como unidade primária de processamento.
+    A questão que se impõe é compreender como considerar as palavras e como representá-las computacionalmente.
+    Para ilustrar essa reflexão, apresenta-se um trecho do cordel \textit{O Nordeste é Poesia}, de autoria do poeta José Bezerra:
+    
+    \hspace{4cm}
+    \begin{minipage}{10cm}
+        \begin{citacao}          
+            \textrm{[...]}
+            
+            Dotou a mãe-natureza\\
+            Com tanta filosofia\\
+            Fez o sol e a lua\\
+            O sol quente e a lua fria\\
+            Para o Sul deu a fartura\\
+            Para o Centro, a agricultura\\
+            Pro Nordeste, a poesia
+            
+            [...]
+        \end{citacao}
+    \end{minipage}
+    Neste caso, pode-se considerar como palavra uma sequência de caracteres separada por um espaço em branco.
+    
+
+    Por outro lado, ao se adotar a mesma noção de palavra no trecho da música \textit{Sampa}, de Caetano Veloso, que diz:
+    \aspas{%
+        Alguma coisa acontece no meu coração que só quando cruza a Ipiranga e a avenida São João \cite{veloso}%
+    }, 
+    pode ocorrer ambiguidade, pois considerar \textit{São} como uma palavra e \textit{João} como outra totalmente distinta pode não fazer sentido nesse contexto, já que se trata de um nome próprio composto. 
+    Dessa forma, a definição do que constitui uma palavra em \gls{PLN} depende da tarefa a ser realizada ou do problema que se deseja resolver\cite{PNL}.
+
+ 
+   
+\subsection{Representação de Texto e Processamento Morfológico em Língua Portuguesa}
+\label{subsec:representacao de texto}
+    Segundo \citeonline{andre}, um projeto em Ciência de Dados desenvolve-se por meio de um \textit{pipeline} voltado à descoberta de conhecimento, com base na exploração do banco de dados.
+    Alguns processos como \gls{kdd} e a metodologia \gls{crisp-dm},
+    entendem que a etapa inicial consiste na compreensão do domínio da aplicação.
+    Assim, considerando que a análise está voltada para textos, é necessário conhecer os fundamentos da morfologia e linguística.
+
+    O morfema \index{Morfema} é definido por \citeonline{PNL} como a menor unidade linguística dotada de significado.
+    Em termos gerais, pode-se entender o morfema como uma sequência de letras portadora de sentido.
+    Os mesmos autores exemplificam com a palavra \aspas{experimentaria}, que pode ser decomposta nos seguintes morfemas:
+
+    \begin{citacao}
+        (i) \aspas{experiment} representa o conceito lexical de \aspas{prova, ensaio, tentativa};\\
+        (ii) \aspas{a} indica que o verbo pertence à primeira conjugação;\\
+        (iii) \aspas{ri} assinala a flexão verbal no tempo futuro do pretérito do modo indicativo;\\
+        (iv) \aspas{a} marca a flexão para a terceira pessoa do singular\\
+        \cite[p. 69]{PNL}.
+    \end{citacao}
+
+    Diante disso, \citeonline{apostila_morfologia_UAB} diz que, segundo a Nomenclatura Gramatical Brasileira (NGB), a morfologia é o estudo da estrutura, forma, flexões e classificação das palavras. 
+    A mesma autora menciona que os morfemas são divididos em dois grandes grupos: morfemas lexicais e morfemas gramaticais.
+    O primeiro grupo traz morfemas com significado não gramatical, ao passo que o segundo está relacionado com as funções gramaticais dos vocábulos.
+    É exposto em \citeonline{PNL} que há vários tipos diferentes de morfema.
+    Alguns deles estão apresentados no quadro \ref{qua:tipos_de_morfema}, junto de seu significado e exemplo.
+
+    \begin{quadro}[h]
+        \caption{Tipos de Morfemas}
+            \label{qua:tipos_de_morfema}
+        \centering
+        \footnotesize
+           \begin{tabular}{|m{2.5cm}|p{6cm}|p{4.5cm}|}
+            \hline
+            \textbf{Morfema} 
+            & 
+            \textbf{Definição} 
+            & 
+            \textbf{Exemplo} \\
+            \hline
+            \centering Desinência 
+            &  
+            São os morfemas que se encontram ao final da palavra e podem indicar
+            gênero e número em substantivos e adjetivos, ou indicar número, pessoa, tempo
+            e modo em verbos. 
+            Podem ser classificadas como nominais ou verbais
+            \cite{PNL}.
+            & 
+            O substantivo \aspas{capivaras} possui como desinência o \aspas{s}, que indica o número (plural).
+            \\
+            \hline
+            \centering Raiz 
+            &  
+            \aspas{%
+                É o morfema lexical, originário e irredutível das palavras, que traz o significado comum a uma família de palavras}
+            \cite[p. 12]{apostila_morfologia_UAB}. 
+            & 
+            O morfema \aspas{sab} está relacionado ao conhecimento e é a raiz de \aspas{sabedoria}, \aspas{sabido} e \aspas{saber}.
+            \\
+            \hline
+            \centering Radical
+            &  
+            \aspas{%
+            É o elemento lexical básico da palavra, ao qual podem ser agregados outros elementos mórficos}
+            \cite[p. 12]{apostila_morfologia_UAB}. 
+            & 
+            O verbo \aspas{venda} tem como radical \aspas{vend} e como desinência \aspas{a}, que indica o tempo (imperativo afirmativo).
+            \\
+            \hline
+            \centering Vogal Temática
+            &  
+            \aspas{%
+            É o nome dado às vogais que aparecem imediatamente após o radical da palavra, mas que não representam seu gênero}
+            \cite[p. 71]{PNL}. 
+            Elas podem ser nominais ou verbais.
+            & 
+            O \aspas{a} em \aspas{tetra}, o \aspas{e} em \aspas{trompete} e o \aspas{o} em \aspas{círculo} são exemplos de vogais temáticas nominais. Já o \aspas{e} em \aspas{correr}, o \aspas{i} em \aspas{sorrir} e o \aspas{a} em \aspas{cronometrar} são vogais temáticas verbais.
+            \\
+            \hline
+            \centering Tema
+            &  
+            \aspas{%
+            É a forma lexical que se cria quando se juntam dois morfemas: o radical e a vogal temática}
+            \cite[p. 71]{PNL}. 
+            & 
+            O verbo \aspas{amar} tem como radical \aspas{am}, vogal temática \aspas{a} e desinência \aspas{r}.
+            \\
+            \hline
+            \centering Afixos
+            &  
+            \aspas{%
+            São os morfemas lexicais que se juntam ao radical ou ao tema para formar uma nova palavra, chamada de palavra derivada}
+            \cite[p. 70]{PNL}. 
+            Os afixos se classificam em prefixos, infixos e sufixos, conforme sua inserção antes, no meio ou depois do radical.
+            & 
+            Em \aspas{imparcialidade}, tem-se \aspas{parcial} como radical, \aspas{im} como prefixo, \aspas{i} como infixo e \aspas{dade} como sufixo.
+            \\
+            \hline
+        \end{tabular}
+        \fonte{Elaborado pelo autor.}
+    \end{quadro}
+
+    Outro conceito importante para o entendimento do domínio é o Lexema.
+    \index{Lexema}
+    \aspas{%
+        [O lexema] é sinônimo de unidade lexical, o que implica características de som, forma e significado%
+    } \cite[p.72]{PNL}.
+    Por exemplo, \aspas{pesquisara} é um lexema que possui \textbf{\textipa{[peski"zara]}} como representação fonética.
+    Sob um olhar morfológico, tem-se que é um verbo flexionado na terceira pessoa do singular no pretérito mais-que-perfeito do indicativo.
+    Basicamente, utilizam-se os lexemas para saber que a palavra \aspas{cachorro} é da mesma categoria que \aspas{caderno}, \aspas{mesa} e \aspas{computador}, pois são substantivos concretos, e são diferentes de \aspas{cantar}, \aspas{cantaria} e \aspas{cantou}, que, por sua vez, são do mesmo tipo que \aspas{correr} e \aspas{correra} já que são todos verbos.
+
+    Uma parte relevante do lexema para o pré-processamento de texto é o \index{Lema}lema.    
+    Ele é utilizado, de forma prática, para obter palavras semelhantes em um texto.
+    \aspas{%
+        [O] \textbf{lema} é a representação das propriedades sintático-semânticas de um item lexical%
+    } \cite[p.72, grifo dos autores]{PNL}.
+    Por meio dos lemas, é possível acessar os significados das palavras em um contexto.
+    Por exemplo, \aspas{vender} remete à ação de transferência de algo com o objetivo de receber alguma moeda, representando, assim, um sentido econômico relacionado ao uso da moeda como meio de troca. 
+    Com isso, conseguimos criar uma classe de equivalência tendo o lema como representante.
+    Por exemplo, o lema de tartarugas é tartaruga. 
+    O lema de filosofar, filosofei, filosofaria, filósofa, filósofo e filósofas é filósofo. 
+    De mesmo modo, correu tem como lema correr assim como todas as outras flexões deste verbo.
+
+    Continuando o \textit{pipeline} apresentado em \citeonline{andre}, após o conhecimento do domínio, é necessário fazer um tratamento nos dados.
+    As ações realizadas nesse processo são, usualmente, a padronização, limpeza do conjunto de dados, remoção de ruído e transformação dos dados.
+    Esta etapa é comumente chamada de pré-processamento.
+    Em PNL, são comuns no pré-processamento, as tarefas de tokenização, lematização,
+    radicalização, sentenciação e a convenção de todo o texto em carácteres minúsculos. 
+
+    Segundo \cite{PNL}, um token\index{Token} é toda sequência de caracteres que pode atribuir um valor.
+    De forma prática, cada palavra é um token.
+    Além disso, as pontuações também são consideradas tokens.
+    Em várias línguas europeias, conseguimos identificar os tokens por espaços em branco e pontuações.
+    Nesse sentido, a frase \aspas{Que Deus me ajude nessa qualificação!} tem os tokens
+    \{\aspas{Que}, \aspas{Deus}, \aspas{me}, \aspas{ajude}, \aspas{nessa}, \aspas{qualificação}, \aspas{!}\}.
+    A depender da frase, podem haver tokens iguais.
+    Na frase \aspas{Ontem, eu estudei na UECe. Hoje, eu estudo na UFC.} existem 14 tokens, mas apenas 10 são únicos. 
+    Os tokens únicos de um texto recebem o nome de type.
+
+    Embora as pontuações sejam consideradas como tokens de forma separada, em alguns casos é necessário incorporá-las às palavras em um único token.
+    Por exemplo, na frase
+    \aspas{%
+       [...] 83,3\% desses participantes não conseguiram citar uma frase da própria redação%
+    } \cite{uso_chatgpt_faz_mal}.
+    Ao invés de considerar-se \aspas{83}, \aspas{,} e \aspas{3} como tokens separados, considera-se \aspas{83,3} como um único token.
+    O mesmo ocorre para a palavra \aspas{micro-ondas}.
+    Vale ressaltar que essa facilidade em obter os tokens é de natureza de algumas línguas europeias uma vez que a separação por um espaço em branco em um texto da língua japonesa, por ter uma estrutura totalmente diferente, não é realizado da mesma forma.
+    
+\subsection{Análise de Sentimento}
+    Segundo \citeonline{liu}, a \gls{AS}\index{Análise de Sentimento}, também conhecida como \textit{opinion mining}, é a área do \gls{PLN} que analisa as opiniões, sentimentos, avaliações, atitudes e emoções das pessoas em relação a entidades tais como produtos, serviços, organizações, indivíduos, eventos, tópicos e seus atributos na internet.
+    Este campo de estudo conforme, \citeonline{PNL}, apresenta-se bastante frutífero em vários domínios tendo seu destaque em políticas, marketing e finanças.
+
+    Esse procedimento é realizado por meio da tarefa de classificação em que os textos podem ser categorizados em classes que são chamadas de emoções que, geralmente, são positiva, negativa ou neutra.
+    Uma vez que se é identificada como uma tarefa de classificação, várias técnicas podem ser usadas como ferramentas.
+    Como, por exemplo, abordagens usando \gls{AP}, aprendizado profundo ou aprendizado conjunto \cite{google_mizo,SA_SVM_RF,survey_ML_SA}.
+    Como \gls{AS} é uma subárea de \gls{PLN}, pode-se resolver a tarefa de diferentes modos a depender do referencial, ou seja, é possível associar um sentimento a um documento completo ou em apenas uma sentença.
+
+    A atribuição de um sentimento geralmente se dá por meio de palavras associadas a emoções positivas ou negativas.
+    Por exemplo, a frase \aspas{Esse treinador é muito \textbf{ruim} precisa ser demitido!} é associada a um sentimento negativo devido a inclusão da palavra ruim enquanto a frase \aspas{Hoje é o \textbf{melhor} dia da minha vida! Estou muito \textbf{feliz}!} é atribuída o sentimento positivo.
+    Nesse cenário, ver-se que uma aplicação direta é a análise de comentários em serviços tais como restaurantes, hotéis, \textit{etc}.
+    
+\section{Espaços de Wasserstein}
+    Nesta subseção é apresentada, formalmente, a métrica de 2-Wasserstein que foi mencionada anteriormente.
+    Inicialmente, apresenta-se uma visão geral sobre espaços métricos.
+    Em seguida, um pouco do contexto teoria do \gls{OT} e a métrica de 2-Wasserstein.
+    
+
+\subsection{Espaços Métricos}
+    Um \index{Espaço Métrico}espaço métrico  é uma dupla ordenada $(M, d)$ composta de um conjunto não vazio $M$ e uma função $d: M \times M \to \R$ chamada de métrica, que satisfaz:
+    \begin{enumerate}[label=\roman*)]
+        \item $d(x,y) = d(y,x)$;
+        \item $d(x,y) \geq 0$ sendo $d(x,y) = 0 \Leftrightarrow x = y$;
+        \item $d(x,z) \leq d(x,y) + d(y,z)$
+    \end{enumerate}
+    Para quaisquer $x,y,z \in M$.
+    Essas propriedades recebem o nome de simetria, não negatividade e subaditividade, respectivamente.
+    Além disso, é chamado de distância entre $x$ e $y$ o número real $d(x,y)$.
+    De modo simples, para todo conjunto $M \neq \varnothing$, pode-se definir uma métrica.
+    De fato, a função $d: M \times M \to \R$ dada por $d(x,y) = 0$, se $x = y$, e $d(x,y) = 1$, caso contrário, é uma métrica sempre que $M \neq \varnothing$.
+    Evidentemente, essa métrica é muito genérica e não traz muitos ganhos.
+    
+    Também é possível observar que podem ser criados diferentes espaços métricos para um mesmo conjunto $M$.
+    Por exemplo, fixando-se um $n \in \N$, pode-se atribuir ao espaço euclidiano $\R^n$ as funções
+    $d, d': \R^n \times \R^n \to \R$ pondo para $\mathbf{x}, \mathbf{y} \in \R^n$
+    $$ 
+        d(\mathbf{x},\mathbf{y}) 
+        =
+        \sum_{j = 1}^n |x_j - y_j|
+        \quad 
+        \textrm{\ e \ }
+        \quad 
+        d'(\mathbf{x},\mathbf{y})
+        =
+        \max_{1 \leq j \leq n} |x_j - y_j|
+    $$
+    são métricas de $\R^n$.
+    Verifica-se facilmente que $d \neq d'$.
+    Assim, $(\R^n, d)$ e $(\R^n, d')$ são espaços métricos distintos.
+    Por abuso de notação, será dito apenas espaço métrico $M$ ao invés de explicitar sempre $(M,d)$ em que será denotada por $d$ a métrica independente da função associada.
+    % verificar se há necessidade de por essa parte
+    % =========================================
+    % Dentre vários outros espaços métricos, destacam-se aqueles em que $M$ é um espaço vetorial
+    % \footnote{
+    % Para uma apresentação mais detalhada, veja
+    % \cite{algebra_linear_elon}
+    % }.
+    
+    Sendo $M$ um espaço métrico e $a \in M$ um elemento fixado.
+    Dado $r > 0$ um número real, define-se bola aberta de centro $a$ e raio $r$ o conjunto 
+    $B_r(a) = \{x \in M;\ d(a,x) < r\}$.
+    Um conjunto $A \subset M$ é dito aberto quando todos os elementos são centros de uma bola aberta completamente contida em $A$.
+    Um ponto $a \in M$ é dito aderente a um subconjunto $X \subset M$ quando $d(a,X) = 0$ em que $\displaystyle d(a,X) = \inf_{x \in X} d(a,x)$.
+    Denomina-se fecho de $X$, e denota-se por $\overline{X}$, o conjunto de todos os pontos aderentes ao conjunto $X \subset M$.
+    Claramente se $a \in X \subset M$, então $a$ é aderente a $X$.
+    Entretanto, existem pontos que não estão em $X$ que também são aderentes.
+    
+    Considere o espaço métrico $\R_d=(\R,d)$ com $d$ definida por $d(x,y) = |x - y|$.
+    O intervalo aberto $(0,1)$ possui como pontos de aderência 0 e 1, além dos contidos nele. 
+    Sendo $X \subset M$, $X$ é dito denso em $M$ se $\overline{X} = M$.
+    Se o espaço métrico $M$ admite um subconjunto $\mathcal{B}$ denso e enumerável, \textit{i.e}, se existir uma bijeção $\phi: \N \to \mathcal{B}$ ou $\mathcal{B}$ for finito, então $M$ é dito um
+    \index{Espaço Métrico!Separável}espaço métrico separável.
+    Como exemplo de espaço métrico separável tem-se $\R_d$, pois $\Q$ é subconjunto enumerável denso em $\R$.
+    % Além disso, uma coleção  de conjuntos abertos $\mathcal{B}$ num espaço métrico $M$ chama-se uma base quando todo aberto $A \subset M$ se exprime como
+    % reunião de elementos $B_\lambda \in \mathcal{B}$ em que $\lambda$ pertence à um conjunto de índices qualquer.
+    % Quando a base $\mathcal{B}$ de um espaço métrico $M$ é enumerável, \textit{i.e},
+    % diz-se que $M$ é um espaço \index{Espaço Métrico!Separável}métrico separável.
+    
+    Geralmente, no estudo de espaços métricos, há um interesse em estudar convergência.
+    Dentre vários tipos de convergência, será apresentado apenas em sequências reais.
+    Dado $X\neq \varnothing$ arbitrariamente,
+    qualquer aplicação
+    $x: \N \to X$ é chamada de sequência.
+    Para $n \in \N$, a imagem $x(n)$, neste contexto, é comumente denotada por $x_n$.
+    Quando $X = \R$ diz-se que a sequência é real.
+    Utiliza-se $(x_n)$ para denotar uma sequência genérica.
+    Diz-se que uma sequência $(x_n)$ definida num espaço métrico $M$ é convergente para $a \in M$ se,
+    para todo número real $\varepsilon > 0$ dado de forma arbitrária, for possível obter um número natural $n_0$
+    de modo que todo número natural $n > n_0$, tenha a distância entre $x_n$ e $a$ menor do que $\epsilon$.
+    Será indicado que a sequência $(x_n)$ converge para $a \in M$ por $\displaystyle \lim_{n \to \infty} x_n = a$.
+    Esse conceito pode ser simplificado por meio da notação matemática:
+    \begin{equation}
+        \lim_{n \to \infty} x_n = a 
+        \Leftrightarrow
+        \forall \varepsilon> 0, \exists\ n_0 \in \N \textrm{\ tal que \ } n > n_0 \Rightarrow d(x_n,a) < \epsilon. 
+    \end{equation}
+
+    Uma sequência $(x_n)$ num espaço métrico $M$ é dita uma sequência de Cauchy se, a partir de um certo $n_0$, a distância entre dois termos quaisquer é menor do que um número real $\varepsilon > 0$.
+    Ou seja, para todo $\varepsilon > 0$, existir um $n_0 \in \N$ tal que $m,n > n_0$ acarreta $d(x_m,x_n) < \varepsilon$.
+    Quando toda sequência de Cauchy definida num espaço métrico $M$ convergir para um elemento de $M$, diz-se que $M$ é um espaço métrico completo.
+    Um espaço métrico $M$ é dito um espaço \index{Espaço Métrico! Polonês}polonês se for completo e separável.
+    A teoria de espaços métricos é bem mais extensa do que foi supracitado.
+    Uma visão mais aprofundada e com mais detalhes pode ser encontrada em 
+    \citeonline{metricos}.
+
+\subsection{Teoria do Transporte Ótimo}
+    A teoria do \gls{OT} tem ganhado destaque nos últimos anos entre cientistas da computação devido à sua eficácia em tarefas de modelagem, principalmente as que utilizam \gls{AP}
+    uma vez que disponibiliza ferramentas poderosas para comparar distribuições de probabilidade e realizar mapeamentos que minimizam funções de custo
+    \cite{survey_OT}.
+    Essa teoria teve suas origens com um problema apesentado pelo Geômetra Francês Gaspard Monge que pode ser encontrado em \cite{monge1883memoire}.    
+    A formulação original proposta por Monge consistia em, dada uma certa área, transportar uma quantidade de terra para outra área equivalente com o menor custo de transporte possível. 
+    Vale ressaltar que o interesse era de encontrar a forma ótima de fazê-lo sem percorrer todas as permutações possíveis e encontrar aquela que satisfizesse o menor esforço \cite{survey_OT}.
+	
+	Embora Monge tenha apresentado o problema do Transporte de Terra em 1781, os avanços desta pesquisa foram significativos com a nova formulação apresentada pelo matemático russo Leonid Vitaliyevich Kantorovich em 1942  [citar ON THE TRANSLOCATION OF MASSES].
+	Nesse sentido, \citeonline{survey_OT} relatam que
+		
+	\begin{citacao}
+		Um dos avanços que se seguiram ao trabalho de Monge foi realizado pelo matemático russo Leonid Vitaliyevich Kantorovich, fundador da programação linear.
+		Sua pesquisa sobre alocação ótima de recursos, que lhe rendeu o Prêmio Nobel de Economia, levou-o a estudar acoplamento ótimo e dualidade, reformulando assim algumas partes do problema de Transporte Ótimo como um problema de programação linear.
+		O trabalho de Kantorovich também levou à denominação do acoplamento ótimo entre duas medidas de probabilidade como o problema de Monge–Kantorovich (p. 2, tradução nossa).
+	\end{citacao}
+    
+    A formulação da teoria do transporte ótimo, é apresentada no livro Optimal Transporte: Old and New de Cedric Villane no qual será utilizado para formalizar a teoria aqui apresentada.
+    Denotando a $\sigma$-álgebra de Borel por $\mathcal{B}$, sejam $(\mathcal{X}, \mathcal{B}, \mu)$ e $(\mathcal{Y},\mathcal{B}, \nu)$ dois espaços de probabilidade, acoplar as medidas $\mu$ e $\nu$ significa estabelecer um espaço de probabilidade maior $(\Omega,\mathcal{B},\mathbb{P})$ tal que existam duas variáveis aleatórias
+    $X$ e $Y$ em que a distribuição de $X$ é exatamente $\mu$ e a distribuição de $Y$ é exatamente $\nu$, ou seja, $F_X =\mu$ e $F_Y =\nu$.
+    % Assim, o par $(X,Y)$ é chamado de acoplamento entre as distribuições $\mu$ e $\nu$.
+    % Por abuso de notação, a distribuição conjunta de $(X,Y)$ também será chamada de acoplamento de $(\mu,\nu)$.
+    Caso  $\mu$ e $\nu$ sejam as únicas medidas de interese, então, utilizando a medida do produto, pode-se escolher, sem perder generalidade, $\Omega = \mathcal{X} \times \mathcal{Y}$.
+    Deste modo, acoplar $\mu$ e $\nu$ é compor uma medida de probabilidade conjunta $\pi$ em $\mathcal{X} \times \mathcal{Y}$ de modo que as distribuições marginais de $\pi$ são $\mu$ e $\nu$, de maneira respectiva.
+
+
+    Sejam $(\mathcal{X},d)$ um espaço métrico polonês e $p \in [1, \infty)$.
+    Para duas medidas de probabilidade $\mu, \nu \in \mathcal{X}$, a distância entre $\mu$ e $\nu$ definida por
+
+    \begin{equation}
+        \label{eq:wasserstein}
+         W_p(\mu, \nu) = \left( \inf_{\pi \in \Pi(\mu, \nu)} \int_{\mathcal{X}} d(x, y)^p  d\pi(x, y) \right)^{1/p}
+    \end{equation}
+
+    em que $\Pi$ é o conjunto de todos os acoplamentos entre $\mu$ e $\nu$ e $\pi$ é a densidade conjunta de $(\mu,\nu)$ conhecida como plano de transporte recebe o nome de métrica de \textit{Wasserstein} de ordem $p$ ou $p$-Wasserstein.
+    Essa métrica também pode ser expressa em termos da esperança conforme a equação \ref{def:esperança_wasserstein} adiante
+    \begin{equation}
+    \label{def:esperança_wasserstein}
+        W_p(\mu, \nu)
+        =
+        \inf \left\{ \left(\mathbb{E} \, \left[ d(X, Y)^p \right]\right)^{\frac{1}{p}} ; \mathrm{lei}\,(X) = \mu,\  \mathrm{lei}\,(Y) = \nu \right\}
+    \end{equation}
+    em que $\mathrm{lei}\,(X)$ representa a distribuição de $X$.
+    A prova de que $W_P(\cdot, \cdot)$ é uma métrica de fato pode ser encontrada em \citeonline[p. 106]{cedric_villani}. 
+    De forma prática, pode-se entender $W_p(\mu,\nu)$ como o menor esforço de se transformar a medida de probabilidade $\mu$ em $\nu$. 
+    
+
+\section{Aprendizado de Máquina}
+    A \emph{International Data Corporation} (IDC) publicou, em setembro de 2024, o relatório Revelações na Esfera de Dados Global, 2024: Principais Tendências e Conclusões (Doc\# US52269924), no qual são analisadas as dinâmicas da esfera global de dados segundo criadores, tipos, regiões e ambientes de processamento e que constam algumas projeções de volume anual de dados \citeonline{idc_datasphere_2024}.
+    Dentre as projeções, estima-se que a quantidade de dados global, em sua maioria não estruturados,  seja de 12,5 PB sendo quase três vezes maior que 2023 que contava com 4,2 PB.
+
+    É evidente que, em condições onde o volume de dados é exacerbado, se torna humanamente impossível a análise de dados tradicional.
+    Neste cenário, a necessidade por métodos automátizados de análise de dados surge e é especificamente o que o aprendizado de máquina faz \citeonline{murphy2012machine}.
+    Com isso, \aspas{
+        Diz-se que um programa de computador aprende a partir da experiência $E$, em relação a uma determinada classe de tarefas 
+$T$ e a uma medida de desempenho $P$, se seu desempenho nas tarefas em $T$, conforme medido por $P$, melhora com a experiência $E$
+    }
+\cite[p. 2, tradução nossa]{learning1997tom}.
+    Por exemplo, um programa de computador que aprende a jogar xadrez é capaz de melhorar seu desempenho, medindo sua capacidade de ganhar partidas percentes ao conjunto de tarefas que envolvem um jogo de xadrez através da experiência adquirida de jogar várias partidas contra si próprio conforme apresentado em \citeonline{silver2018general} com o programa AlphaGo Zero.
+
+
+    Segundo \citeonline{handson}, o \index{Aprendizado de máquina}\gls{AP} é a ciência de programar computadores para aprender a partir de um conjunto de dados.
+    Ou seja, ao invés de determinar regras para o programa funcionar, apresenta-se um conjunto de dados ao computador e ele consegue, via algum algoritmo, as regras para resolver uma tarefa predeterminada de forma automática.
+    Para exemplificar, é apresentado um exemplo de se construir um filtro de \textit{spam} utilizando essa abordagem.
+    Um \textit{Spam} é uma mensagem enviada por e-mail que não foi solicitado que pode conter ofertas falsas ou anúncios. 
+    Geralmente a mesma mensagem é enviada em grande quantidade para vários usuários.
+
+    Assim, se optar desenvolver esse filtro pela abordagem tradicional, sem usar \gls{AP}, deve-se seguir pelo menos três etapas:
+    \begin{enumerate}
+        \item Examinar vários \textit{spam} distintos e observar alguma característica que eles possuem em comum.
+        Possivelmente, apareceram as palavras \aspas{Não Perca!}, \aspas{Oportunidade!}, \aspas{Clique no Link e saiba mais!}, etc;
+
+        \item Escrever um algoritmo de detecção para cada característica que foi notada no passo anterior;
+        \item Testar o programa com novos e-mails e, caso necessário, repetir os passos 1 e 2 até que esteja bom o suficiente.
+    \end{enumerate}
+
+    É provável que, após várias linhas de código, consiga-se um filtro razoável.
+    O problema está na sensibilidade dele à mudanças.
+    Por exemplo, poderia ter sido detectado um padrão de ter sempre 4 vezes a frase: \aspas{Para você!}.
+    Caso a equipe de marketing opte por mudar essa estratégia e colocar 3 vezes \aspas{Para você!} e em uma delas \aspas{Pra vc!} não será detectado pelo filtro.
+    Mesmo que esse novo padrão seja adicionado, muitos outros padrões de \textit{spam} podem ser alterados ou adicionados uma vez que tanto criminosos quanto os setores de publicidade das empresas estão sempre inovando estratégias.
+
+    Em contrapartida, se esse filtro for baseado em técnicas de \gls{AP}, 
+    ele desenvolverá um método automático de identificar quais palavras e frases são bons indicadores de \textit{spam} ao detectar padrões de palavras incomumente frequentes nos exemplos de \textit{spam} em comparação com os exemplos de mensagens legítimas que, nesse contexto, são comumente conhecidas como \textit{ham}.
+    Dessa forma, o programa é muito mais curto, mais fácil de manter e, muito provavelmente, mais eficaz.
+    Vale ressaltar que mesmo possuindo tantos benefícios, essa abordagem nem sempre é a melhor a se adotar.
+    
+    Isso pode ser ilustrado com a tarefa de se identificar, dada uma lista de números inteiros, os números pares.
+    Embora possa ser utilizado um modelo de \gls{AP} para resolver esse problema, seria muito esforço para uma tarefa simplória.
+    Visando sempre utilizar o princípio da parcimônia, \citeonline{handson}, apresenta em quais situações deve ser optado pela abordagem via \gls{AP}
+    \begin{citacao}
+    \noindent
+        Para resumir, o aprendizado de máquina é ótimo para:\\
+            \hspace*{1cm} \textbullet\; Problemas cujas soluções existentes exigem muito ajuste fino ou longas listas de regras (um modelo de aprendizado de máquina muitas vezes pode simplificar o código e ter um desempenho melhor do que a abordagem tradicional)\\
+            \hspace*{1cm} \textbullet\; Problemas complexos para os quais uma abordagem tradicional não oferece uma boa solução (as melhores técnicas de aprendizado de máquina talvez consigam encontrar uma solução)\\
+            \hspace*{1cm} \textbullet\; Ambientes em constante mudança (um sistema de aprendizado de máquina pode ser facilmente reentreinado com novos dados, mantendo-se sempre atualizado)\\
+            \hspace*{1cm} \textbullet\; Obter insights sobre problemas complexos e grandes volumes de dados
+            (p. 7, tradução nossa). 
+            
+        
+    \end{citacao}
+    
+    Dentre vários problemas que essa técnica pode ajudar a solucionar, são destacadas, as tarefas de classificação de imagens, segmentação semântica de imagens, \gls{PLN}, regressão, reconhecimento de fala, detecção de anomalias e agrupamento nos dados (\textit{clustering}).
+    Tendo em vista a existência de vários sistemas de \gls{AP}, o autor expõe eles podem ser classificados pela quantidade e o  tipo de supervisão que recebem durante todo o treinamento.
+    Nesse sentido, são apresentadas as categorias de aprendizado supervisionado, aprendizado não supervisionado, aprendizado auto-supervisionado, aprendizado semi-supervisionado e aprendizado por reforço.
+
+    Uma vez que escolhe-se utilizar \gls{AP}, após o tratamento dos dados, é feita uma divisão do banco de dados em que uma parte será utilizada para o treinamento do modelo e a outra será para testar a eficiência do modelo.
+    Essas partes são chamadas conjunto de treinamento e validação, respectivamente.
+    Com isso, diz-se que um modelo possui aprendizado supervisionado se o conjunto de treinamento é rotulado.
+    Por exemplo, considerando um conjunto de dados com imagens de gatos e cachorros, deseja-se realizar a tarefa de classificar essas imagens.
+    Assim, dada uma imagem qualquer, quer-se identificar se a imagem é de um gato ou de um cachorro.
+    Cada imagem é identificada como gato ou cachorro.
+    Dessa forma, o conjunto de dados é rotulado e o algoritmo aprenderá de maneira supervisionada.  
+
+    Por outro lado, se o conjunto de treinamento não tiver a rotulação de gato e cachorro, o algoritmo de \gls{AP} será não-supervisionado.
+    Vale ressaltar que nesse caso, não é garantido que a classificação realizada seja a que se deseja uma vez que o próprio algoritmo irá determinar as diferenças entre as imagens.
+    Esse tipo de técnica geralmente é utilizada para buscar padrões em um conjunto de dados que não se conhece muito, a princípio.
+    Criar um banco de dados rotulado é uma atividade muito custosa uma vez que essa tarefa exige material humano em alguns casos.
+    Nesse contexto, se o banco de dados de gatos e cachorros for muito grande é natural pensar que nem todos os dados estarão rotulados.
+    Na verdade, é provável que apenas uma pequena porção dele tenha essa indicação.
+    Em tal caso, o conjunto de treinamento é parcialmente rotulado, e o aprendizado do modelo é dito semi-supervisionado.
+    
+    
+    
+    
+
+% \subsection{Máquinas de Vetores de Suporte}
+%     A tarefa de prever valores discretos é chamada de classificação e cada valor a ser predito é chamado de classe.
+%     Quando há apenas duas classes, \textit{i.e}, dois valores à predizer, diz-se classificação binária.
+%     Para esta tarefa são comumente utilizados os modelos de \gls{DT}, Regressão Logística, \gls{NB}, \gls{RF}, entre outros.
+%     Dentre eles, destaca-se o modelo de \gls{SVM}, pois
+%     esses tipos de modelos são extremamente versáteis e poderosos capazes de efetuar classificações lineares, não lineares, regressões e detecção de novos padrões \cite{handson}, além de serem considerados o estado da arte para muitas aplicações, com garantias teóricas robustas \cite{mml}.
+%     É mencionado ainda que esse tipo de modelo se comporta bem em conjunto de dados com porte médio ou pequeno, mas apresentam dificuldades com escalabilidade.
+%     Antes de ser formalizado matematicamente, será dado uma analogia sobre o funcionamento do \gls{SVM}.
+    
+%     %===========================================================
+%     % Provavelmente Remover 
+%     %===========================================================
+%     Suponha que um fazendeiro possui uma fazenda de ovelhas e vacas.
+%     Sempre que tenta alimentar os animais ocorre o problema de ovelhas comerem ração de vaca e vice-versa.
+%     Para solucionar esse impasse, o fazendeiro constrói uma cerca que divide ovelhas e vacas. 
+%     A cerca inicialmente consegue separar as duas espécies, entretanto, independente da forma que é construída, os animais conseguem pulá-la e tem-se novamente o problema inicial.
+%     Diante disso, o fazendeiro optou por fazer um rio para que os animais ficassem completamente separados.
+%     O problema agora está em qual largura construir o rio para que não fique tão grande e ocupe boa parte da fazenda e nem tão pequeno para que não tenha risco transbordamentos e prejudique a infraestrutura da fazenda.
+    
+%     A situação apresentada anteriormente faz-se uma analogia direta ao \gls{SVM}.
+%     Para cada animal, temos a classificação ovelha ou vaca.
+%     Tentar separá-los é objetivo e só com um único hiperplano (representado pela cerca na analogia) não é o suficiente.
+%     Precisa-se de dois hiperplanos baseados em vetores (animais) para que tenhamos uma certa faixa de precisão nos resultados (a largura do rio).
+%     Esses hiperplanos são chamados de margens.
+
+%     %===========================================================
+    
+%     % Com o intuito de apresentar \gls{SVM} formalmente, consideram-se duas classes $\{-1, +1\}$.
+%     % Denotando-se cada dado por um vetor real com $D$ características $\textbf{x}_n$, um preditor na tarefa de classificação binária nada mais é que uma função $f: \R^D \to \{-1, +1\}$ que associa a cada $\textbf{x}_n \in \R^D$ a classe $+1$ ou $-1$.
+%     % Mediante isso, considera-se um conjunto de dados supervisionado $\{(\textbf{x}_1, y_1), ... , (\textbf{x}_n, y_n)\}$ em que $f(\textbf{x}_i) = y_i$ para todo $i \in \{1,..., n\} $. 
+%     % O que se deseja é estimar parâmetros para o modelo que obtenha o menor erro de classificação.
+
+%     % Seja $\mathbf{x} \in \R^D$ um elemento do conjunto de dados.
+%     % Considere a função $\varphi:\R^D \to \R$ definida por 
+%     % $\varphi(\mathbf{x}): \interno{\mathbf{w}}{\mathbf{x}} + b$ em que $\mathbf{w} \in \R^D$ é um parâmetro e $b$ é um número real fixado.
+%         % Como as classes são $\{-1,+1\}$, $\{\mathbf{x} \in \R^D ; \varphi(\mathbf{x}) = 0\}$ é um hiperplano que separa as duas classes.
+    
+%     %===========================================================
+
+%         De maneira formal,o classificador \gls{SVM} linear realiza a predição da classe de uma nova instância a partir do cálculo de uma função de decisão. 
+%         A função pode ser escrita como 
+%         \begin{equation}
+%             \bm{\theta}^\top \bm{x} = \theta_0 x_0 + \dots + \theta_n x_n,
+%         \end{equation}
+%         em que $x_0$ corresponde à característica de viés, assumindo valor constante igual a 1 \cite{handson}.
+%         Caso o resultado obtido seja positivo, a classe prevista $\hat{y}$ é considerada positiva (1); caso contrário, é classificada como negativa (-1).
+        
+%         Em sua formulação inicial, todos os parâmetros do modelo são reunidos em um único vetor $\bm{\theta}$, que inclui o termo de viés $\theta_0$ e os pesos associados às variáveis de entrada $\theta_1, \dots, \theta_n$.
+%         Para tanto, adiciona-se a característica de viés $x_0 = 1$ a todas as instâncias do conjunto de dados. Outra abordagem usual consiste em separar o termo de viés $b$ (equivalente a $\theta_0$) do vetor de pesos $\bm{w}$ (contendo $\theta_1, \dots, \theta_n$), dispensando, assim, a adição explícita da característica de viés ao vetor de entrada \cite{handson}.
+%         Nessa convenção, a função de decisão é expressa como
+%         \begin{equation}
+%         \bm{w}^\top \bm{x} + b = w_1 x_1 + \dots + w_n x_n + b. 
+%         \end{equation}
+        
+%         O treinamento de um \gls{SVM} linear de margem rígida consiste em determinar o vetor de pesos $\bm{w}$ e o termo de viés $b$ de modo a maximizar a largura da margem, isto é, a distância entre as fronteiras de decisão, e, simultaneamente, evitar violações dessa margem. Para aumentar a largura da margem, busca-se minimizar a norma de $\mathbf{w}$, uma vez que valores menores desse vetor implicam margens mais amplas. O termo de viés $b$, por sua vez, apenas desloca a margem, não influenciando seu tamanho
+%         \cite{handson}.
+        
+%         Para garantir a separação correta das classes, impõe-se que a função de decisão apresente valores superiores a 1 para todas as instâncias positivas e inferiores a $-1$ para todas as instâncias negativas.
+%         Definindo-se 
+%         \begin{equation}
+%             t^{(i)} =
+%                 \begin{cases}
+%                 -1, & \text{se } y^{(i)} = -1, \\
+%                 1, & \text{se } y^{(i)} = 1,
+%                 \end{cases}
+%         \end{equation}  
+%         a restrição pode ser expressa como
+%         \begin{equation}
+%             t^{(i)} \left( \bm{w}^\top x^{(i)} + b \right) \geq 1, \quad \forall i=1, ..., n
+%         \end{equation}
+                
+%         Dessa forma, o problema de otimização do \gls{SVM} linear de margem rígida pode ser formulado como:
+
+%         \begin{equation}
+%             \begin{array}{ll}
+%                 \displaystyle \min_{\bm{w}, b} &  \frac{1}{2}\lVert \bm{w} \rVert^2 \\
+%                 \text{sujeito a} & t^{(i)} \left( \bm{w}^\top x^{(i)} + b \right) \geq 1, \quad \forall i.
+%             \end{array}
+%         \end{equation}
+
+        
+%         Tal formulação busca o hiperplano que separa as classes com a maior margem possível, sem permitir violações, caracterizando-se como um problema de otimização convexa com restrições lineares.
+        
+        
+
+% % REMOVIDO ===============================
+
+% % \subsection{Aprendizado por Transferência}
+
+% %     Existem várias categorias de \gls{CNH} no Brasil.
+% %     A categoria B permite, simplificadamente, a condução de carros, picapes e vans, enquanto a categoria D permite a condução de ônibus e micro-ônibus.
+% %     Para obtenção de uma \gls{CNH} categoria D, dentre outras coisas, são exigidos dois anos de experiência com a categoria B.
+% %     Provavelmente, esse critério garante que o condutor aprendeu bem como dirigir um carro (veículo de pequeno porte) e agora pode utilizar seus conhecimentos prévios para dirigir um veículo bem maior, como um ônibus.
+    
+% %     É fácil crer que o motorista com \gls{CNH} categoria D associou as experiências com um carro a um ônibus.
+% %     Deste modo, ele deve saber que, assim como em um carro, ao se dirigir um ônibus precisa estar atento aos retrovisores, precisa mudar de marcha, pisar no acelerador para obter velocidade e acionar o freio quando se deseja parar.
+% %     Com isso, ele não aprendeu tudo do zero assim como na categoria B.
+% %     Ele utilizou algo que já aprendeu antes para uma situação similar, porém nova.
+% %     Essa é a ideia por trás do \gls{AT}.
+% %     Formalmente, dados um domínio de origem dado $D_S$, uma tarefa de aprendizagem $T_S$, um domínio de destino  $D_T$  e uma tarefa de aprendizagem $T_T$, a a transferência de aprendizagem visa ajudar a melhorar a aprendizagem da função preditiva de destino  $f_T(\cdot)$ em  $D_T$ usando o conhecimento em  $D_S$  e $T_S$, onde $D_S \neq D_T$, ou  $T_S \neq T_T$ \cite{survey_transfer_learning}.
+
+% % REMOVIDO ===============================

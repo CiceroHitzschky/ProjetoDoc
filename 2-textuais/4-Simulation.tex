@@ -1,0 +1,119 @@
+\chapter{Simulation Design and Reproducibility}
+\label{ch4_sim_design}
+	This chapter presents the simulation design as well as the reproducibility methodology. 		First, the four simulation scenarios are presented. 
+	Next, the simulation protocol is presented and the chapter concludes by addressing the computational implementation.
+
+\section{Scenarios}
+	The entire experiment was organized and developed around four different scenarios that simulate scenarios with more restrictive bottlenecks, a larger amount of available spaces or both situations.
+	As mentioned earlier, this design is intended to establish a compact comparative framework for evaluating how bottlenecks and capacity interact within a mobility system that is stylized by the model, rather than attributing a literal institutional meaning to any individual parameter modification.
+	Scenario C0 functions as the baseline reference.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Design of simulation scenarios}
+	\begin{tabular}{p{0.12\textwidth} p{0.18\textwidth} p{0.20\textwidth} p{0.38\textwidth}}
+		\hline
+		Scenario & Crossing parameter                                          & Capacity mask                                                                           & Interpretation                                                                                                                              \\
+		\hline
+		\(C0\)   & Baseline \(g_{main}=g_0\)                                   & Baseline mask \(A_{\ell,w}^{(0)}\)                                                      & Reference environment with a moderate localized bottleneck and the benchmark distribution of admissible cells across strata.                \\
+		\(C1\)   & Tighter crossing, \(g_{main}<g_0\)                          & Unchanged, \(A_{\ell,w}^{(0)}\)                                                         & Pure barrier-intensification case that isolates the effect of lower passage success at the key upward threshold.                            \\
+		\(C2\)   & Baseline \(g_{main}=g_0\)                                   & Expanded mask \(A_{\ell,w}^{(2)}\) with additional admissible cells in constrained rows & Capacity-relief case that keeps the baseline crossing rule but widens available positions in intermediate or upper strata.                  \\
+		\(C3\)   & Relaxed relative to \(C1\), so \(g_{main}>g_{main}^{(C1)}\) & Targeted expansion, \(A_{\ell,w}^{(3)}\), relative to \(C1\)                            & Policy-like easing case that partially relieves the barrier environment through a more permeable crossing and selective capacity expansion. \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+	The remaining scenarios each add one mechanism at a time, with the exception of C3, which combines mechanisms in a limited way. 
+	This procedure is adopted so that the results obtained can be interpreted in terms of percentage variations relative to the baseline and, where appropriate, relative to the scenario with barriers.
+	The way of each scenario were created aims to address some hypothetical questions about social mobility.
+	Scenario C0 provides the baseline setup and describes the system's behavior under some conditions adopted as standard.
+	Scenario C1 is motivated by the following question: what is the impact on mobility if opportunities remain unchanged while the barrier to upward social mobility becomes more rigid?
+	Consequently, the bottleneck intensifies while capacity remains constant, allowing this scenario to specifically isolate the effect of a stricter barrier regime.
+
+	As with scenario $C1$, scenario $C2$ was developed with the goal of addressing the following question: what happens when additional positions are created in the intermediate or upper strata?
+	Thus, this scenario allows the direct  effects of capacity expansion to be evaluated while preserving all the other conditions of the reference scenario.
+	The last scenario, $C3$, makes it possible to analyze the impact caused by relaxing the barrier introduced in the more restrictive scenario without limiting the expansion of opportunities generated in the previous scenario.
+	Accordingly, $C3$ represents a combined intervention aimed at examining what happens when these two measures are adopted.
+
+	This simulation scheme allows for a clear interpretation of the differences between the scenarios. 
+	In fact, the comparison between scenarios C1 and C0 makes it possible to analyse, in isolation, how a more severe local defect affects the upward flow $(J_{up})$, the pre-bottleneck congestion $(Q_{pre})$, 
+the mean first-passage time $(\tau_{fp})$, and the hit probability $(P_{hit})$
+over the simulation horizon $H$.
+	Comparing $C2$ against $C0$ isolates the effect of a broader capacity expansion while holding bottleneck severity constant. 
+	Likewise, contrasting $C3$ with $C1$, as well as with $C0$, illustrates how partial bottleneck mitigation interacts with position expansion.
+
+\section{Outputs}
+\label{sec:ch4_sim_design:outputs}
+
+	The outputs generated by the simulation summarise important observed characteristics, of which there are four in total. 
+	The first one is the realized upward flow $(J_{up})$, defined as the average number of successful upward transitions per simulation period after the beginning of the reporting window.
+	Therefore, it is measured in upward movements per period and functions as the primary flow rate indicator. 
+	The second is the concentrated congestion upstream of the bottleneck ($Q_{pre}$), which, in practical terms, is the average number of occupied cells in the rows immediately below the main crossing threshold; it is measured in agents per period and captures the queue buildup near the localized restriction.
+
+	The two remaining results consist of summary statistics based on the cohorts, calculated for the tracked source group presented in Section~\ref{sec:ch3_model_data:cohort_tracking}.
+	The first is the mean first-passage time ($\tau_{fp}$), which is the average number of simulation periods required for the agents to reach the target set $\mathcal{T}$ within the finite horizon.
+	The other is hit probability ($P_{hit}$) whose is the proportion of tracked agents that reach set $\mathcal{T}$ at least once before the end of the horizon.
+	In all scenario, these measures are calculated for each Monte Carlo replicate and then merged across the replicates using sample means and uncertainty intervals.
+
+\section{Monte Carlo Protocol}
+
+	The simulation results presented here were obtained using a fixed Monte Carlo protocol designed to separate stochastic simulation noise from substantive differences between scenarios.
+	Thus, the main execution of this study employs $R=60$ replications per scenario, following the execution script recommended for the project.
+	Furthermore, reproducibility is ensured through a seed defined as \aspas{20260505}; from this, specific seeds for each replication are generated using a \gls{numpy} random number generator \cite{harris2020numpy} and subsequently used in each run.
+	In this way, it is ensured that the experiment can be reproduced exactly as it was conducted.
+	In this way, two requirements regarded as crucial for the simulation are satisfied, namely the ability to exactly reproduce the set of scenarios and the presence of sufficient variability within each scenario to estimate Monte Carlo uncertainty in $J_{up}$, $Q_{pre}$, $\tau_{fp}$, and $P_{hit}$.
+
+	A total of $T = 30{,}000$ steps are performed in each simulation run. 
+	Of these, the first 4,000 are used to allow the system to acquire its own configuration, moving away from the initial occupancy arrangement.
+	This stage is referred to as the burn-in period and ensures the absence of bias.
+	Consequently, only times $t \geq 4000$ are considered when computing the measures.
+	The initial cohort to be monitored also is introduced only after the burn-in period rather than at $t = 0$.
+	For this study, $|\mathcal{I}_0| = 80$ and $H = 25{,}000$ were defined.
+Thus, $P_{hit}$ is evaluated within a post-burn-in window, although a finite one.
+	This horizon is intentionally shorter than the maximum remaining duration of the simulation, preserving the distinction between eventual success and success within a substantially relevant time frame.
+	This duration remains, however, subjective.
+
+	Uncertainty is synthesized from the replications at the scenario level.
+	For each metric, the sample mean and standard deviation are first calculated at the replication level; subsequently, a 95\% interval is presented, defined by the mean plus or minus 1.96 times the standard error across replications.
+	These intervals should be interpreted in a restricted sense, as Monte Carlo uncertainty ranges specific to the chosen parameterization and the finite duration of the simulation.
+
+
+\section{Computational Implementation}
+	
+	The simulation engine is organized as a small, reproducible pipeline implemented in Python \cite{pythonsoftwarefoundation2026}, with the computationally intensive state updates delegated to Numba-compiled kernels \cite{lam2015numba}. The repository adopts a source-layout architecture recommended by the \gls{pypa} \cite{packagingprojects2026}, in which all implementation code is maintained under the \path{src/} directory as presented in Figure \ref{fig:estrutura_projeto}.
+
+\begin{figure}[h!]
+	\centering
+	\Caption{\label{fig:estrutura_projeto} Directory structure of the \texttt{src/sim} package}
+	\UFCfig{}{
+	    \fbox{\includegraphics[width=15cm]{figuras/estrutura_projeto}}
+	}{
+	    \Fonte{Own elaboration}
+	}
+\end{figure}
+
+
+	The core lattice and exclusion logic are defined in \path{src/sim/core_numba.py}, where the valid-cell mask is built, the initial occupancy state is generated, the sequential movement step is executed and pre-bottleneck congestion is measured. 
+	The cohort initialization and the tracking of the results are handled separately in \path{src/sim/cohort_numba.py}.
+	This division keeps the operations most critical to performance concentrated in the core of the simulation, while preserving a clear separation between the aggregate flow measures and the indicators computed for the monitored cohort.
+	The higher-level orchestration is then performed in \path{src/sim/runner.py}, which assigns replication seeds, loops over scenarios, aggregates replication outputs, and writes the final data products.
+
+	The executable entry point for a full experiment is \path{src/sim/experiments.py}. 
+	That script exposes command-line arguments for the replication count, master seed, output directory, total simulation length, burn-in, cohort size and finite horizon. 
+	Internally, it calls \texttt{run\_all\_scenarios\_overrides}, performs two lightweight validation check and then saves the outputs. 
+	The first check verifies that the generated run-level and summary tables are non-empty. 
+	The second check, implemented in \path{src/sim/validate.py}, issues warnings if the barrier scenario fails to produce the expected sign for relative changes in $Q_{pre}$ or $\tau_{fp}$. 
+	These checks do not guarantee the model's correctness in a rigorous sense, but they provide a primary safeguard against execution failures and clearly implausible scenario reversals before the results are examined.
+
+	Execution results in the creation of three \gls{csv} files in the selected output directory: \path{sim_runs.csv}, \path{scenario_summary.csv}, and \path{scenario_relative_effects.csv}. 
+	The source code associated with this project is available at \url{https://github.com/CiceroHitzschky/ASEP_Simulation_MastersThesis} at commit \textrm{57b1821} or can be obtained directly from the authors upon request.  
+	After execution, a new directory will be created, and the main processed results will be stored in \path{sim/results/processed/}.
+	The \gls{csv} files were written using the Pandas library 
+	\cite{reback2020pandas}.
+	The \gls{numpy} library was used to implement random number generation, operations, and certain array manipulations. 
+	The execution files maintain one row for each scenario--replication pair and include the four main outputs together with the occupancy proportions (\texttt{occs}) and the cohort counts.
+	The summary file stores the means, standard deviations and 95\% Monte Carlo intervals for each scenario while the relative scenario effects file transforms these summaries into percentage variations with respect to the reference scenario.
+
+	This file organisation helps support the reproducibility of the results, as it preserves the link between the raw variation observed across the replications and the summary statistics, while also facilitating possible extensions.
+	Once the entire simulation experiment methodology has been explained, both conceptually and at the implementation level, the next chapter presents the results obtained from the simulation.

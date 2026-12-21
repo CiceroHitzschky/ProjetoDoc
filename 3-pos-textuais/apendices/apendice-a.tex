@@ -1,0 +1,44 @@
+\apendice{Full Parameterization}
+\label{ap:A}
+
+
+    This appendix presents the parameter values used in the study results reported from \path{sim/results/processed/}.
+    Table~\ref{tab:appendix_full_parameterization} reports the lattice dimensions, the movement probabilities, the cohort target and the execution controls for each scenario.
+    All scenarios share the same geometry and the same movement core whereas they differ according to the modifications proposed by each scenario.
+
+
+\begin{table}[htbp]
+    \centering
+    \Caption{\label{tab:appendix_full_parameterization} Full scenario parameterization used for the dissertation run.}
+    
+    \UFCtab{}{
+        \begin{tabular}{lcccc}
+            \hline
+            Parameter                               & C0 baseline & C1 barrier & C2 capacity & C3 policy \\
+            \hline
+            Lattice rows $L$                        & 60          & 60         & 60          & 60        \\
+            Lattice columns $M$                     & 20          & 20         & 20          & 20        \\
+            Strata $K$                              & 3           & 3          & 3           & 3         \\
+            Initial occupancy $\rho_0$             & 0.10        & 0.10       & 0.10        & 0.10      \\
+            Upward attempt probability $p_{up}$    & 0.50        & 0.50       & 0.50        & 0.50      \\
+            Downward attempt probability $p_{down}$& 0.02        & 0.02       & 0.02        & 0.02      \\
+            Lateral attempt probability $p_{lat}$  & 0.20        & 0.20       & 0.20        & 0.20      \\
+            Residual stay probability $p_{stay}$   & 0.28        & 0.28       & 0.28        & 0.28      \\
+            Main crossing filter $g_{main}$        & 0.60        & 0.20       & 0.60        & 0.40      \\
+            Capacity scale in stratum 2            & 1.00        & 1.00       & 1.20        & 1.00      \\
+            Main cut row                           & 19          & 19         & 19          & 19        \\
+            Target stratum                         & 2           & 2          & 2           & 2         \\
+            Simulation steps $T$                   & 30000       & 30000      & 30000       & 30000     \\
+            Burn-in                                & 4000        & 4000       & 4000        & 4000      \\
+            Cohort size                            & 80          & 80         & 80          & 80        \\
+            Finite horizon $H$                     & 25000       & 25000      & 25000       & 25000     \\
+            Replications $R$                       & 60          & 60         & 60          & 60        \\
+            Master seed                            & 20260505    & 20260505   & 20260505    & 20260505  \\
+            \hline
+        \end{tabular}
+    }{
+        \Fonte{Own elaboration.}
+    }
+\end{table}
+
+
