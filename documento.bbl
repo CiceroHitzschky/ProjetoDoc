@@ -5,6 +5,11 @@
 \providecommand{\abntbstabout}[1]{}
 \abntbstabout{v-1.9.7 }
 
+\bibitem[Achanta \textit{et al.} 2012]{achanta2012slic}
+\abntrefinfo{Achanta \textit{et al.}}{ACHANTA \textit{et al.}}{2012}
+{ACHANTA, R.; SHAJI, A.; SMITH, K.; LUCCHI, A.; FUA, P.; SüSSTRUNK, S. Slic superpixels compared to state-of-the-art superpixel methods.
+\textbf{IEEE Transactions on Pattern Analysis and Machine Intelligence}, IEEE, v.~34, n.~11, p. 2274--2282, 2012.}
+
 \bibitem[Bradshaw \textit{et al.} 2019]{bradshaw2019association}
 \abntrefinfo{Bradshaw \textit{et al.}}{BRADSHAW \textit{et al.}}{2019}
 {BRADSHAW, P.~T. \textit{et al.} Association of sarcopenia and body composition with recurrence and mortality in patients with nonmetastatic breast cancer.
@@ -29,9 +34,17 @@
 {FLETCHER, P.~T.; LU, C.; PIZER, S.~M.; JOSHI, S. Principal geodesic analysis for the study of nonlinear shape spaces.
 \textbf{IEEE Transactions on Medical Imaging}, IEEE, v.~23, n.~8, p. 995--1005, 2004.}
 
+\bibitem[Gao \textit{et al.} 2014]{gao2014interpolation}
+\abntrefinfo{Gao \textit{et al.}}{GAO \textit{et al.}}{2014}
+{GAO, Y.; ZHU, L.-J.; BOUIX, S.; TANNENBAUM, A. Interpolation of longitudinal shape and image data via optimal mass transport. In:  \textbf{Medical Imaging 2014: Image Processing}. [S.l.]: SPIE, 2014. v.~9034, p. 90342X. Fonte: wasserstein2.pdf.}
+
 \bibitem[Gonzalez e Woods 2018]{gonzalez2018digital}
 \abntrefinfo{Gonzalez e Woods}{GONZALEZ; WOODS}{2018}
 {GONZALEZ, R.~C.; WOODS, R.~E. \textbf{Digital Image Processing}. 4th. ed. New York, NY: Pearson, 2018.}
+
+\bibitem[Klette e Rosenfeld 2004]{klette2004digital}
+\abntrefinfo{Klette e Rosenfeld}{KLETTE; ROSENFELD}{2004}
+{KLETTE, R.; ROSENFELD, A. \textbf{Digital Geometry: Geometric Methods for Digital Image Analysis}. San Francisco, CA: Morgan Kaufmann, 2004.}
 
 \bibitem[Marques \textit{et al.} 2026]{marques2026superpixel}
 \abntrefinfo{Marques \textit{et al.}}{MARQUES \textit{et al.}}{2026}
@@ -56,6 +69,10 @@ Disserta\c{c}\~{a}o (Mestrado) --- Programa de Pós-Graduação em Ciência da C
 \abntrefinfo{Mourtzakis \textit{et al.}}{MOURTZAKIS \textit{et al.}}{2008}
 {MOURTZAKIS, M. \textit{et al.} A practical and precise approach to quantification of body composition in cancer patients using computed tomography images acquired during routine care.
 \textbf{Applied Physiology, Nutrition, and Metabolism}, v.~33, n.~5, p. 997--1006, 2008.}
+
+\bibitem[Peura e Iivarinen 1997]{peura1997efficiency}
+\abntrefinfo{Peura e Iivarinen}{PEURA; IIVARINEN}{1997}
+{PEURA, M.; IIVARINEN, J. Efficiency of simple shape descriptors. In:  \textbf{Proceedings of the 3rd International Workshop on Visual Form}. [S.l.]: World Scientific, 1997. p. 443--451.}
 
 \bibitem[Srivastava \textit{et al.} 2011]{srivastava2011shape}
 \abntrefinfo{Srivastava \textit{et al.}}{SRIVASTAVA \textit{et al.}}{2011}

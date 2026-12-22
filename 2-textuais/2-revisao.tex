@@ -14,236 +14,194 @@
 
 \subsection{Limitações}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item   
-\textbf{Incompatibilidade Teórica da Hipótese de Espaço Vetorial Gaussiano:} O Modelo Estatístico de Forma (SSM/PDM) projeta as variações anatômicas observadas sobre um subespaço linear de baixa dimensão gerado por Análise de Componentes Principais \cite{cootes1995active, melo2024segmentacao}:  
-\[
-x = \bar{x} + P b
-\]
-em que $\bar{x} \in \mathbb{R}^{2N}$ representa o vetor da forma média, $P = [p_1, \dots, p_k]$ é a matriz cujas colunas são os autovetores dominantes da matriz de covariância, e $b \in \mathbb{R}^k$ é o vetor de pesos modais. Essa formulação fundamenta-se estritamente em duas premissas simplificadoras:
-\begin{enumerate}
-  \item Assume que o espaço de representação anatômica forma um espaço vetorial euclidiano plano no qual combinações lineares de formas são sempre anatomicamente válidas;
-  \item Assume que a variabilidade morfológica da população segue uma distribuição de probabilidade Gaussiana multivariada $\mathcal{N}(\bar{x}, \Sigma)$, cujos limites de busca são truncados simetricamente em $|b_i| \le 3\sqrt{\lambda_i}$.
-\end{enumerate}
-Contudo, a literatura de geometria estocástica de formas demonstra que o Espaço de Formas de Kendall habita uma \textbf{variedade riemanniana curva não-Euclidiana} de curvatura positiva \cite{dryden2016statistical, fletcher2004principal}. Na presença de processos patológicos assimétricos --- como a sarcopenia severa, a atrofia por desuso ou a infiltração gordurosa intramuscular (miosteatose) ---, a variação morfológica dos tecidos exibe comportamento altamente não-linear e não-Gaussiano \cite{srivastava2011shape}. Nessas condições, a projeção por PCA linear força a interpolação ao longo de linhas retas no espaço tangente euclidiano, em vez de seguir as trajetórias geodésicas reais sobre a variedade. Como consequência direta, o PDM linear falha em capturar deformações atróficas extremas, gerando contornos sintéticos com descontinuidades geométricas ou impondo uma forma média de indivíduo hígido sobre pacientes severamente atrofiados.
+  O Modelo Estatístico de Forma (SSM/PDM) projeta as variações anatômicas observadas sobre um subespaço linear de baixa dimensão gerado por Análise de Componentes Principais \cite{cootes1995active, melo2024segmentacao}:  
+  \begin{equation}
+    x = \bar{x} + P b
+  \end{equation}
+  em que $\bar{x} \in \mathbb{R}^{2N}$ representa o vetor da forma média, $P = [p_1, \dots, p_k]$ é a matriz cujas colunas são os autovetores dominantes da matriz de covariância, e $b \in \mathbb{R}^k$ é o vetor de pesos modais. Essa formulação fundamenta-se, segundo \citeonline{dryden2016statistical}, estritamente em duas premissas simplificadoras:
+  \begin{enumerate}
+    \item Assume que o espaço de representação anatômica forma um espaço vetorial euclidiano plano no qual combinações lineares de formas são sempre anatomicamente válidas;
+    \item Assume que a variabilidade morfológica da população segue uma distribuição de probabilidade Gaussiana multivariada $\mathcal{N}(\bar{x}, \Sigma)$, cujos limites de busca são truncados simetricamente em $|b_i| \le 3\sqrt{\lambda_i}$.
+  \end{enumerate}
 
+  Contudo, a literatura de geometria estocástica de formas demonstra que o Espaço de Formas de Kendall habita uma variedade riemanniana curva não-Euclidiana de curvatura positiva  \cite{dryden2016statistical, fletcher2004principal}. 
+  Na presença de processos patológicos assimétricos, como a sarcopenia severa, a variação morfológica dos tecidos exibe comportamento altamente não-linear e não-Gaussiano \cite{srivastava2011shape}. 
+  Nessas condições, a projeção por PCA linear força a interpolação ao longo de linhas retas no espaço tangente euclidiano, em vez de seguir as trajetórias geodésicas reais sobre a variedade. Como consequência direta, o PDM linear falha em capturar deformações atróficas extremas, podendo gerar contornos sintéticos com descontinuidades geométricas ou impondo uma forma média de indivíduo hígido sobre pacientes severamente atrofiados.
 
+  Além disso, o Quociente Isoperimétrico é definido por 
+  $\text{IPQ} = \frac{4\pi A}{P^2}$.
+  Como a área $A$ cresce linearmente com o número de pixels internos enquanto o perímetro $P$ é elevado ao quadrado, o IPQ é extremamente sensível a ruídos de alta frequência no contorno \cite{peura1997efficiency, klette2004digital}. 
+  Uma máscara muscular perfeita, mas com rugosidade nos pixels da borda derivada do efeito de escada da amostragem discreta, apresenta um perímetro inflado $P_{\text{ruído}} > P_{\text{suave}}$, o que reduz drasticamente o quociente e gera falsos positivos na classificação de contornos abertos pelo limiar de $0.6$ \cite{melo2024segmentacao}.
 
-\textbf{Hipótese Falsa de Espaço Vetorial Gaussiano (PCA):} O PDM
-  linear projeta as variações de forma sobre uma combinação linear de
-  componentes \\cite{cootes1995active, melo2024segmentacao}: 
-  \[x = \bar{x} + P b\] onde \(\bar{x}\) é a
-  forma média, \(P\) é a matriz de autovetores e \(b\) é o vetor de
-  pesos. Essa formulação assume rigorosamente que o espaço de formas
-  anatômicas é um subespaço euclidiano plano dotado de uma distribuição
-  de probabilidade Gaussiana multivariada. No entanto, a variação
-  morfológica de músculos sujeitos a atrofia, sarcopenia severa ou
-  infiltração de gordura é altamente não-linear, habitando uma variedade
-  não-Euclidiana.
-\item
-  \textbf{Incompatibilidade da Análise de Procrustes com Topologias
-  Mutáveis:} A Análise de Procrustes exige um mapeamento bijectivo 1:1
-  entre \(N\) pontos de controle (\emph{landmarks}) ordenados. Quando o
-  contorno muscular se rompe, a topologia do objeto deixa de ser um anel
-  contínuo (\(\mathbb{S}^1\)) e passa a ser uma união disjunta de arcos
-  abertos (\(\bigcup I_k\)). O alinhamento rígido por minimização da
-  soma dos quadrados das distâncias entre \emph{landmarks} falha perante
-  a ausência de correspondência ponto-a-ponto, introduzindo erros
-  severos de rotação e escala na forma média.
-\item
-  \textbf{Instabilidade Extrema do Quociente Isoperimétrico (IPQ):} O
-  Quociente Isoperimétrico é definido como
-  \(\text{IPQ} = \frac{4\pi A}{P^2}\). Como a área \(A\) cresce
-  linearmente com o número de pixels internos e o perímetro \(P\) é
-  elevado ao quadrado, o IPQ é extremamente sensível a ruídos de alta
-  frequência no contorno. Uma máscara muscular perfeita, mas com
-  rugosidade nos pixels da borda (causada pela resolução discreta da
-  grade de pixels), apresenta um perímetro inflado
-  \(P_{\text{ruído}} > P_{\text{suave}}\), reduzindo drasticamente o IPQ
-  e gerando falsos positivos na classificação de contornos abertos pelo
-  limiar de \(0.6\).
-\item
-  \textbf{Descontinuidade de Derivadas nas Extremidades (\(C^0\) e
-  \(C^1\)):} A substituição dos raios de um setor por raios de uma forma
-  média externa colada cria dentes e descontinuidades de posição
-  (\(C^0\)) e de tangente (\(C^1\)) no ponto de junção entre o contorno
-  observado e a forma colada.
-\end{enumerate}
+  % \textbf{Descontinuidade de Derivadas nas Extremidades (\(C^0\) e
+  % \(C^1\)):} A substituição dos raios de um setor por raios de uma forma
+  % média externa colada cria dentes e descontinuidades de posição
+  % (\(C^0\)) e de tangente (\(C^1\)) no ponto de junção entre o contorno
+  % observado e a forma colada.
 
-\subsubsection{2.2 Análise Crítica de Marques et al.~(BRACIS 2026 ---
-Superpixels SLIC + EDT +
-XGBoost)}\label{anuxe1lise-cruxedtica-de-marques-et-al.-bracis-2026-superpixels-slic-edt-xgboost}
+\section{Análise de \citeonline{marques2026superpixel}}
 
-No trabalho de Marques et
-al.~(*Superpixel\_Segmentation\_\_\_BRACIS\_2026.pdf*), os autores
-introduziram uma arquitetura em cascata
-(\(\text{SAT} \rightarrow \text{SMT} \rightarrow \text{VAT}\)) baseada
-na classificação de superpixels agrupados pelo algoritmo SLIC no espaço
-5D (\(LAB + XY\)) e classificados por algoritmos de aprendizado de
-máquina (XGBoost, alcançando Dice de \(93.84\%\) para SMT). Para
-transmitir o contexto espacial entre as etapas da cascata, utiliza-se a
-Transformada de Distância Euclidiana (EDT).
+  Na  pesquisa realizada por \citeonline{marques2026superpixel}, foi introduzida uma arquitetura em cascata (\(\text{SAT} \rightarrow \text{SMT} \rightarrow \text{VAT}\)) baseada na classificação de superpixels agrupados pelo algoritmo SLIC no espaço 5D (\(LAB + XY\)) e classificados por algoritmos de aprendizado de máquina (XGBoost, alcançando Dice de \(93.84\%\) para SMT). 
+  Para transmitir o contexto espacial entre as etapas da cascata, utiliza-se a Transformada de Distância Euclidiana (EDT).
 
-\textbf{Limitações Teóricas e Matemáticas Severas:}
+\subsection{Limitações}
+  A abordagem baseada na Transformada de Distância Euclidiana (EDT) fundamenta-se na premissa de uma métrica plana e isotrópica, calculando o campo de distâncias escalares
+  \begin{equation}
+    D(x) = \min_{y \in \partial \Omega} ||x - y||_2
+  \end{equation}
+% \begin{equation}
+%   D(x) = \min_{y \in \partial \Omega} \|x - y\|_2
+% \end{equation}
+sob o suposto de que o domínio da imagem constitui um meio homogêneo \cite{gonzalez2018digital, marques2026superpixel}. 
+Ocorre que, na \gls{tc}, o campo de valores de atenuação em HU define uma variedade riemanniana heterogênea cuja métrica local deve ser ponderada pelo gradiente de densidade do tecido \cite{dryden2016statistical, fletcher2004principal}. 
+Ao ignorar a variabilidade do sinal no interior dos tecidos, a EDT trata a trajetória espacial entre superpixels como se ocorresse no vácuo, sem considerar se o feixe atravessa músculo denso, tecido adiposo ou fluido \cite{marques2026superpixel}.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Premissa de Métrica Euclidiana Plana e Isotrópica (EDT):} A
-  Transformada de Distância Euclidiana calcula o campo de distâncias
-%   escalares \(D(x) = \min_{y \in \partial \Omega} \|x - y\|_2\). 
-  Essa
-  métrica assume que o espaço da imagem é um meio homogêneo e plano.
-\item
-  \textbf{Achatamento da Variedade de Radiodensidade:} Na Tomografia
-  Computadorizada, o campo de valores HU define uma \textbf{variedade
-  riemanniana heterogênea} cuja métrica métrica local deve ser ponderada
-  pelo gradiente de densidade do tecido. A EDT ignora a variabilidade do
-  sinal no interior do tecido, tratando o caminho entre dois superpixels
-  como se ocorresse no vácuo, sem considerar se o feixe atravessa
-  músculo denso, tecido adiposo ou fluido.
-\item
-  \textbf{Propagação de Ruído via Agrupamento SLIC:} O algoritmo SLIC
-  fundamenta-se na variância local de intensidade. Em regiões de
-  miosteatose (IMAT), onde gordura e músculo se misturam em escala
-  microscópica, os limites dos superpixels tornam-se serrilhados e
-  imprecisos. A atribuição de um único rótulo discreto ao superpixel
-  resulta em perda irrecoverável de resolução espacial nas bordas
-  musculares delgadas.
-\end{enumerate}
+Além disso, observa-se a propagação de ruído decorrente do agrupamento pelo algoritmo SLIC, o qual se fundamenta na variância local de intensidade no espaço 5D ($LAB + XY$) \cite{achanta2012slic, marques2026superpixel}. 
+Em regiões de infiltração gordurosa intramuscular (miosteatose/IMAT), onde gordura e músculo se misturam em escala microscópica, a densidade radiológica muscular é degradada ($\text{SMD} < 37.8\text{ HU}$) \cite{mialich2025association}, tornando os limites dos superpixels serrilhados e imprecisos. 
+Consequentemente, a atribuição de um único rótulo discreto ao superpixel resulta em perda irreversível de resolução espacial, prejudicando o delineamento de bordas musculares delgadas.
 
-\subsubsection{\texorpdfstring{2.3 Análise Crítica de Zhou et al.~(2012)
-e \texttt{documento.pdf} (Splines de Arcos de Euler ---
-SAE)}{2.3 Análise Crítica de Zhou et al.~(2012) e documento.pdf (Splines de Arcos de Euler --- SAE)}}\label{anuxe1lise-cruxedtica-de-zhou-et-al.-2012-e-documento.pdf-splines-de-arcos-de-euler-sae}
+\section{ Análise de \citeonline{zhou2012euler}}
 
-O projeto metodológico detalhado em \emph{documento.pdf} fundamenta-se
+  O trabalho de \citeonline{zhou2012euler}, fundamenta-se
 na aplicação de Splines de Arcos de Euler (SAE) para a completação
-geométrica dos contornos musculares abertos, utilizando o algoritmo
-proposto por Hailing Zhou, Jianmin Zheng e Xunnian Yang (\emph{Computers
-\& Graphics}, 2012;
-\emph{Hailing2012\_euler\_car\_splines\_for\_curve\_completion.pdf}). As
-SAE são curvas formadas por sequências de arcos de mesmo comprimento
+geométrica dos contornos de imagens que estão oclusas e, em algum casos, contornos ``imaginários''. 
+As SAE são curvas formadas por sequências de arcos de mesmo comprimento
 \(s\) cuja curvatura varia linearmente
-(\(\kappa(s) = \kappa_1 + \alpha s\)), aproximando a curva de Euler
-(espiral de Cornu) e resolvendo o problema de Hermite \(G^1\) para dois
-pontos \(P_A, P_B\) e tangentes \(\theta_A, \theta_B\) via otimização de
+(\(\kappa(s) = \kappa_1 + \alpha s\)), aproximando a curva de Euler, também conhecida como espiral de Cornu e resolvendo o problema de Hermite \(G^1\) para dois pontos \(P_A, P_B\) e tangentes \(\theta_A, \theta_B\) via otimização de
 Levenberg-Marquardt.
 
-\textbf{Limitações Teóricas e Matemáticas Severas:}
+\subsection{Limitações}
+  Embora não tenha sido aplicado particularmente no processamento de imagens de TC, é possível observar que a aplicação direta das Splines de Arcos de Euler (SAE) possuem limitações teóricas e matemáticas quando transferida para este contexto.
+  Por constituírem um modelo puramente geométrico e sintético, as SAE dependem exclusivamente dos dois pares de ponto-orientação $(P_A, \theta_A)$ e $(P_B, \theta_B)$ identificados nas extremidades da falha. 
+  
+  O algoritmo ignora por completo a matriz de valores em Unidades Hounsfield (HU) presentes no interior da lacuna tomográfica \cite{gonzalez2018digital}. 
+  Em um exame médico real, a região atenuada contém informações de densidade tecidual parcial. Consequentemente, uma curva SAE gerada estritamente por critérios estéticos de suavidade de curvatura corre o risco de perfurar alças intestinais, invadir órgãos ou projetar-se para fora da parede abdominal, produzindo contornos anatomicamente inviáveis que distorcem o cálculo da área de tecido muscular esquelético ($A_{\text{L3}}$) e invalidam o prognóstico oncológico \cite{mourtzakis2008practical, mialich2025association}. 
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Cegueira Completa aos Dados da Imagem (HU):} As Splines de
-  Arcos de Euler constituem um modelo puramente geométrico e sintético.
-  A curva final depende \textbf{exclusivamente} dos dois pares de
-  ponto-orientação \((P_A, \theta_A)\) e \((P_B, \theta_B)\) nas
-  extremidades da falha. O algoritmo ignora por completo a matriz de
-  valores HU existentes no interior da lacuna tomográfica. Em uma TC
-  médica real, a falha contém informações de atenuação parcial. Uma
-  spline SAE calculada puramente por critérios de suavidade estética
-  pode facilmente invadir alças intestinais, órgãos viscerais ou
-  projetar-se para fora da parede abdominal, gerando um contorno
-  biologicamente impossível.
-\item
-  \textbf{Sensibilidade Extrema a Perturbações de Tangente:} Em imagens
-  tomográficas degradadas, a estimativa da direção tangente \(\theta_A\)
-  por mínimos quadrados em vizinhanças de borda é altamente ruidosa.
-  Como demonstrado numericamente no próprio artigo de Zhou et
-  al.~(2012), variações sutis no ângulo da tangente alteram
-  drasticamente o parâmetro de inclinação de curvatura
-  \(\alpha = \frac{2(\theta_B - \theta_A - n \kappa_1 s)}{(n-1)n s^2}\),
-  fazendo com que a curva gere laços indesejados (\emph{loops}) ou
-  espirais fechadas.
-\item
-  \textbf{Formulação Estritamente Bidimensional (2D):} A abordagem de
-  \emph{documento.pdf} é restrita a uma curva plana 2D na fatia L3
-  isolada, desconsiderando a rica continuidade tridimensional fornecida
-  pelas fatias lombares vizinhas (L2 e L4).
-\end{enumerate}
+  Além disso, observa-se uma sensibilidade extrema a perturbações na estimativa das tangentes. 
+  Em imagens tomográficas degradadas por sarcopenia ou miosteatose, a estimativa do ângulo tangente $\theta_A$ por mínimos quadrados em vizinhanças de borda é altamente ruidosa \cite{gonzalez2018digital}. 
+  Conforme demonstrado por \citeonline{zhou2012euler}, o parâmetro de inclinação da curvatura depende inversamente do quadrado do comprimento de arco
+\[
+\alpha = \frac{2(\theta_B - \theta_A - n \kappa_1 s)}{(n-1)n s^2};
+\]
+assim, pequenas variações angulares nas extremidades musculares alteram drasticamente a inclinação $\alpha$, fazendo com que a spline produza laços indesejados (\emph{loops}) ou espirais fechadas não-fisiológicas. 
 
-\subsubsection{2.4 Por Que Todos Esses Métodos Falham na Sarcopenia
-Severa}\label{por-que-todos-esses-muxe9todos-falham-na-sarcopenia-severa}
+Por fim, aponta-se a \textbf{limitação de uma formulação estritamente bidimensional (2D)}. O algoritmo de \citeonline{zhou2012euler} opera exclusivamente sobre curvas planas em um único plano 2D, sendo incapaz de incorporar a continuidade anatômica tridimensional fornecida pelas fatias tomográficas adjacentes (L2 e L4) \cite{gao2014interpolation}.
 
-Quando examinamos casos clínicos reais de pacientes com câncer de mama
-ou gastrointestinal apresentando sarcopenia severa e miosteatose
-(Mialich et al., 2025; Caan et al., 2018), os três métodos da literatura
-entram em colapso simultâneo:
 
-\begin{itemize}
-\tightlist
-\item
-  O \textbf{PDM de Melo et al.} tenta impor uma forma média muscular de
-  indivíduo jovem e saudável a um paciente severamente atrofiado. Isso
-  causa uma sobre-estimativa volumétrica drástica do músculo e distorce
-  o cálculo de gordura visceral.
-\item
-  O \textbf{XGBoost com SLIC de Marques et al.} perde a capacidade de
-  delimitar os superpixels porque o gradiente entre a gordura e o
-  músculo atenuado cessa de existir localmente, fazendo a Transformada
-  de Distância Euclidiana vazar.
-\item
-  A \textbf{Spline SAE de Zhou et al.} estende uma tangente ruidosa de
-  uma ponta muscular enfraquecida, projetando arcos circulares imensos
-  que perfuram a cavidade peritoneal.
-\end{itemize}
 
-É precisamente para preencher esta lacuna metodológica crítica que
-propomos a tese \textbf{EWAC-UOT}.
 
-\subsubsection{2.5 Matriz Comparativa de Rigor Teórico e
-Desempenho}\label{matriz-comparativa-de-rigor-teuxf3rico-e-desempenho}
+% \textbf{Limitações Teóricas e Matemáticas Severas:}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Dimensão Científica
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Melo et al.~(\emph{artigo\_dissertação\_Gabriel.pdf})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Marques et al.~(\emph{BRACIS 2026})
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Zhou et al.~/ \emph{documento.pdf}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Sua Tese: EWAC-UOT (Proposta Inédita)}
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\textbf{Modelagem Anatômica} & Vetorial discreta (\emph{landmarks} PDM)
-& Agrupamento discreto por superpixels & Curva 2D puramente geométrica &
-\textbf{Medida contínua de probabilidade
-\(\mu_x \in \mathcal{P}(\mathbb{R})\)} \\
-\textbf{Métrica Espacial} & Distância Euclidiana em Espaço PCA &
-Transformada de Distância Euclidiana (EDT) & Minimização de variação de
-curvatura & \textbf{Métrica de Transporte Ótimo (Wasserstein
-\(W_1\))} \\
-\textbf{Uso da Imagem na Falha} & Substituição por forma média externa &
-Rótulo discreto por superpixel & \textbf{Nenhum (Modelo cego aos pixels
-HU)} & \textbf{Campo de energia por Transporte Não-Balanceado (UOT)} \\
-\textbf{Robustez ao Ruído} & Instável no cálculo do IPQ (\(P^2\)) &
-Sensível ao serrilhamento do SLIC & Altamente sensível a ruídos
-angulares na tangente & \textbf{Insensibilidade teórica via topologia
-fraca de Wasserstein} \\
-\textbf{Conservação de Massa} & Não se aplica & Não se aplica & Não se
-aplica & \textbf{Relaxada via Penalização de Kullback-Leibler
-(\(\text{KL}\))} \\
-\textbf{Dimensão Espacial} & 2D (Fatia L3 isolada) & 2D (Fatia L3
-isolada) & 2D (Fatia L3 isolada) & \textbf{2.5D / 3D via Baricentros de
-Wasserstein (L2-L3-L4)} \\
-\end{longtable}
+% \begin{enumerate}
+% \def\labelenumi{\arabic{enumi}.}
+% \tightlist
+% \item
+%   \textbf{Cegueira Completa aos Dados da Imagem (HU):} As Splines de
+%   Arcos de Euler constituem um modelo puramente geométrico e sintético.
+%   A curva final depende \textbf{exclusivamente} dos dois pares de
+%   ponto-orientação \((P_A, \theta_A)\) e \((P_B, \theta_B)\) nas
+%   extremidades da falha. O algoritmo ignora por completo a matriz de
+%   valores HU existentes no interior da lacuna tomográfica. Em uma TC
+%   médica real, a falha contém informações de atenuação parcial. Uma
+%   spline SAE calculada puramente por critérios de suavidade estética
+%   pode facilmente invadir alças intestinais, órgãos viscerais ou
+%   projetar-se para fora da parede abdominal, gerando um contorno
+%   biologicamente impossível.
+% \item
+%   \textbf{Sensibilidade Extrema a Perturbações de Tangente:} Em imagens
+%   tomográficas degradadas, a estimativa da direção tangente \(\theta_A\)
+%   por mínimos quadrados em vizinhanças de borda é altamente ruidosa.
+%   Como demonstrado numericamente no próprio artigo de Zhou et
+%   al.~(2012), variações sutis no ângulo da tangente alteram
+%   drasticamente o parâmetro de inclinação de curvatura
+%   \(\alpha = \frac{2(\theta_B - \theta_A - n \kappa_1 s)}{(n-1)n s^2}\),
+%   fazendo com que a curva gere laços indesejados (\emph{loops}) ou
+%   espirais fechadas.
+% \item
+%   \textbf{Formulação Estritamente Bidimensional (2D):} A abordagem de
+%   \emph{documento.pdf} é restrita a uma curva plana 2D na fatia L3
+%   isolada, desconsiderando a rica continuidade tridimensional fornecida
+%   pelas fatias lombares vizinhas (L2 e L4).
+% \end{enumerate}
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+% \subsubsection{2.4 Por Que Todos Esses Métodos Falham na Sarcopenia
+% Severa}\label{por-que-todos-esses-muxe9todos-falham-na-sarcopenia-severa}
+
+% Quando examinamos casos clínicos reais de pacientes com câncer de mama
+% ou gastrointestinal apresentando sarcopenia severa e miosteatose
+% (Mialich et al., 2025; Caan et al., 2018), os três métodos da literatura
+% entram em colapso simultâneo:
+
+% \begin{itemize}
+% \tightlist
+% \item
+%   O \textbf{PDM de Melo et al.} tenta impor uma forma média muscular de
+%   indivíduo jovem e saudável a um paciente severamente atrofiado. Isso
+%   causa uma sobre-estimativa volumétrica drástica do músculo e distorce
+%   o cálculo de gordura visceral.
+% \item
+%   O \textbf{XGBoost com SLIC de Marques et al.} perde a capacidade de
+%   delimitar os superpixels porque o gradiente entre a gordura e o
+%   músculo atenuado cessa de existir localmente, fazendo a Transformada
+%   de Distância Euclidiana vazar.
+% \item
+%   A \textbf{Spline SAE de Zhou et al.} estende uma tangente ruidosa de
+%   uma ponta muscular enfraquecida, projetando arcos circulares imensos
+%   que perfuram a cavidade peritoneal.
+% \end{itemize}
+
+% É precisamente para preencher esta lacuna metodológica crítica que
+% propomos a tese \textbf{EWAC-UOT}.
+
+% \subsubsection{2.5 Matriz Comparativa de Rigor Teórico e
+% Desempenho}\label{matriz-comparativa-de-rigor-teuxf3rico-e-desempenho}
+
+% \begin{longtable}[]{@{}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+% \toprule\noalign{}
+% \begin{minipage}[b]{\linewidth}\raggedright
+% Dimensão Científica
+% \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+% Melo et al.~(\emph{artigo\_dissertação\_Gabriel.pdf})
+% \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+% Marques et al.~(\emph{BRACIS 2026})
+% \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+% Zhou et al.~/ \emph{documento.pdf}
+% \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+% \textbf{Sua Tese: EWAC-UOT (Proposta Inédita)}
+% \end{minipage} \\
+% \midrule\noalign{}
+% \endhead
+% \bottomrule\noalign{}
+% \endlastfoot
+% \textbf{Modelagem Anatômica} & Vetorial discreta (\emph{landmarks} PDM)
+% & Agrupamento discreto por superpixels & Curva 2D puramente geométrica &
+% \textbf{Medida contínua de probabilidade
+% \(\mu_x \in \mathcal{P}(\mathbb{R})\)} \\
+% \textbf{Métrica Espacial} & Distância Euclidiana em Espaço PCA &
+% Transformada de Distância Euclidiana (EDT) & Minimização de variação de
+% curvatura & \textbf{Métrica de Transporte Ótimo (Wasserstein
+% \(W_1\))} \\
+% \textbf{Uso da Imagem na Falha} & Substituição por forma média externa &
+% Rótulo discreto por superpixel & \textbf{Nenhum (Modelo cego aos pixels
+% HU)} & \textbf{Campo de energia por Transporte Não-Balanceado (UOT)} \\
+% \textbf{Robustez ao Ruído} & Instável no cálculo do IPQ (\(P^2\)) &
+% Sensível ao serrilhamento do SLIC & Altamente sensível a ruídos
+% angulares na tangente & \textbf{Insensibilidade teórica via topologia
+% fraca de Wasserstein} \\
+% \textbf{Conservação de Massa} & Não se aplica & Não se aplica & Não se
+% aplica & \textbf{Relaxada via Penalização de Kullback-Leibler
+% (\(\text{KL}\))} \\
+% \textbf{Dimensão Espacial} & 2D (Fatia L3 isolada) & 2D (Fatia L3
+% isolada) & 2D (Fatia L3 isolada) & \textbf{2.5D / 3D via Baricentros de
+% Wasserstein (L2-L3-L4)} \\
+% \end{longtable}
+
+% \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 
 

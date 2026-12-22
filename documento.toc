@@ -12,9 +12,9 @@
 \contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{9}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Análise de \citeonline {melo2026unsupervised}}{9}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Limitações}{9}{subsection.2.1.1}%
-\contentsline {subsubsection}{\numberline {2.1.1.1}2.2 Análise Crítica de Marques et al.~(BRACIS 2026 --- Superpixels SLIC + EDT + XGBoost)}{11}{subsubsection.2.1.1.1}%
-\contentsline {subsubsection}{\numberline {2.1.1.2}2.3 Análise Crítica de Zhou et al.~(2012) e \texttt {documento.pdf} (Splines de Arcos de Euler --- SAE)}{12}{subsubsection.2.1.1.2}%
-\contentsline {subsubsection}{\numberline {2.1.1.3}2.4 Por Que Todos Esses Métodos Falham na Sarcopenia Severa}{13}{subsubsection.2.1.1.3}%
-\contentsline {subsubsection}{\numberline {2.1.1.4}2.5 Matriz Comparativa de Rigor Teórico e Desempenho}{13}{subsubsection.2.1.1.4}%
+\contentsline {section}{\numberline {2.2}Análise de \citeonline {marques2026superpixel}}{10}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Limitações}{10}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3} Análise de \citeonline {zhou2012euler}}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Limitações}{11}{subsection.2.3.1}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{15}{section*.6}%
+\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{13}{section*.6}%
