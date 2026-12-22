@@ -1,22 +1,22 @@
 # Fdb version 4
-["bibtex documento"] 1797968025.25313 "documento.aux" "documento.bbl" "documento" 1797968026.89796 0
-  "./3-pos-textuais/referencias.bib" 1797968023.23973 18375 c74d1bd62fbc2d731f008c50aba70753 ""
+["bibtex documento"] 1797978126.45221 "documento.aux" "documento.bbl" "documento" 1797978138.88309 0
+  "./3-pos-textuais/referencias.bib" 1797978088.2005 20751 b1fd80ef82f4f1f3640b4fb93b47b7ba ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1543183680 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "documento.aux" 1797968026.46573 17327 15e68522c5c798a2386c80e47d1e7a72 "pdflatex"
+  "documento.aux" 1797978138.40672 21227 16ff9502f6e8a6becbbaa7d62edfac02 "pdflatex"
   (generated)
   "documento.bbl"
   "documento.blg"
   (rewritten before read)
-["makeindex documento.idx"] 1797967838.1242 "documento.idx" "documento.ind" "documento" 1797968026.89786 0
-  "documento.idx" 1797968026.07397 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex documento.idx"] 1797977866.66822 "documento.idx" "documento.ind" "documento" 1797978138.88299 0
+  "documento.idx" 1797978137.88875 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "documento.ilg"
   "documento.ind"
   (rewritten before read)
-["pdflatex"] 1797968025.36427 "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" "documento.pdf" "documento" 1797968026.89806 0
+["pdflatex"] 1797978137.10694 "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" "documento.pdf" "documento" 1797978138.8832 0
   "/etc/texmf/web2c/texmf.cnf" 1786572441.53101 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" 1797950734.53424 12970 5ce1e0461949ee4ea789fe2ba9cdc6bf ""
+  "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" 1797976690.3226 13018 f15e7204568e510133a634cbbdaf731b ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -31,6 +31,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/NewTXMI.tfm" 1572128992 1408 ef71a9098da4d5a1a85b5920860b6731 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/NewTXMI7.tfm" 1572128992 1556 4df22ac3e5cc03ff0898d83d8817c6cf ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-ot1.tfm" 1572470264 2976 0e6dc2c6c1f88a98285fe5183da02574 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-t1.tfm" 1698694482 11576 2c5382fb8ab907c80b8ce60923e4c09a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/ntx-BoldItalic-tlf-t1.tfm" 1698694482 11640 3f1e24d85c8c15d0d547a3c3185ca4f8 ""
@@ -59,6 +60,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txmiaX.tfm" 1634244313 1716 a6b113dfe808a82f532d14b1f370053f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txsys.tfm" 1699567298 1660 d580b6f461bbd2ab53b1fd3851108c0e ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb" 1572128992 32409 1452fa0ce4fabfb48acd5d077e296f6d ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb" 1572128992 34733 61fa3c01fac511e451670c1b454ff211 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb" 1621283831 33424 f912ebe54685d0a65d3c046e3d517e38 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb" 1635022465 56686 b959be5e2e4a0232f5aa4c1c4be4574a ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb" 1692649180 44726 c0c4f2d62278d1adbb6a666ba2cb0447 ""
@@ -70,6 +72,7 @@
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntx-Regular-tlf-ot1.vf" 1583272976 956 44be8e0aea9c6d145fc21c9948a6b4b5 ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxexx.vf" 1699567298 1716 73c8d39d4c3ace9ec98a8f066bb3b494 ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxmi.vf" 1622581641 2612 4fd3785b7e98639f68f908a08c642071 ""
+  "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxmi7.vf" 1622753257 2576 4000b56c7179792370b883556f71007a ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxmia.vf" 1635022465 2056 17a96727a1080b515c483edfb4650902 ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxsy.vf" 1699567298 1804 0d5405efa3655e9ce85ebf4efa9b7f0b ""
   "/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
@@ -271,13 +274,14 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1787264260 8212357 6c9454723261744de038745a03f8eb0c ""
   "1-pre-textuais/lista-de-abreviaturas-e-siglas.tex" 1797532501.60805 1142 0b9cab5af279ef8b56afedd035afb7f4 ""
   "2-textuais/1-introducao.tex" 1797893522.63671 15266 2d661194da88cfacd4cb7c49ae1fdcd6 ""
-  "2-textuais/2-revisao.tex" 1797968014.32871 28671 58010ba5cc88de8dd9a838dfba201f91 ""
+  "2-textuais/2-fundamentacao-teorica.tex" 1797978136.9027 28106 3698735a724f3591ed80d1b5446de530 ""
+  "2-textuais/2-revisao.tex" 1797976470.74354 31692 d07beff3ae9ebd0f5092e89ce79d1770 ""
   "3-pos-textuais/glossario.tex" 1787263139.53914 1325 bece85bf2ed1bad79d64e9c045f5b991 ""
-  "documento.aux" 1797968026.46573 17327 15e68522c5c798a2386c80e47d1e7a72 "pdflatex"
-  "documento.bbl" 1797968025.35953 6574 92c86be81bd42082527d2b7ea92002ca "bibtex documento"
-  "documento.ind" 1797967838.23759 0 d41d8cd98f00b204e9800998ecf8427e "makeindex documento.idx"
-  "documento.tex" 1797950734.53424 12970 5ce1e0461949ee4ea789fe2ba9cdc6bf ""
-  "documento.toc" 1797968026.46973 1925 a3dc5a7e9c0ef001f1bfeccca30aa01b "pdflatex"
+  "documento.aux" 1797978138.40672 21227 16ff9502f6e8a6becbbaa7d62edfac02 "pdflatex"
+  "documento.bbl" 1797978126.56016 8685 c4b22667ad8afbfe6cd80032b2a0698d "bibtex documento"
+  "documento.ind" 1797977866.78427 0 d41d8cd98f00b204e9800998ecf8427e "makeindex documento.idx"
+  "documento.tex" 1797976690.3226 13018 f15e7204568e510133a634cbbdaf731b ""
+  "documento.toc" 1797978138.41155 2340 720157d907387c62daa77a0b9176b91b "pdflatex"
   "figuras/TC-L3-Frontal-Cima.png" 1797307299.15224 213862 09d2af8a49f5129af90570893fe668b8 ""
   "figuras/TC-L3-segmentada.png" 1797306324.4675 260201 f71ec610bec5cfa42f556d2a184c796c ""
   "lib/logo-ufc.PNG" 1797207034.08122 21822 6640b10a1fcb79ec4e6242ccfd9be051 ""

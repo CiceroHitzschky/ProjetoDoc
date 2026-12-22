@@ -85,8 +85,27 @@ Levenberg-Marquardt.
 \]
 assim, pequenas variações angulares nas extremidades musculares alteram drasticamente a inclinação $\alpha$, fazendo com que a spline produza laços indesejados (\emph{loops}) ou espirais fechadas não-fisiológicas. 
 
-Por fim, aponta-se a \textbf{limitação de uma formulação estritamente bidimensional (2D)}. O algoritmo de \citeonline{zhou2012euler} opera exclusivamente sobre curvas planas em um único plano 2D, sendo incapaz de incorporar a continuidade anatômica tridimensional fornecida pelas fatias tomográficas adjacentes (L2 e L4) \cite{gao2014interpolation}.
+% Por fim, aponta-se a \textbf{limitação de uma formulação estritamente bidimensional (2D)}. O algoritmo de \citeonline{zhou2012euler} opera exclusivamente sobre curvas planas em um único plano 2D, sendo incapaz de incorporar a continuidade anatômica tridimensional fornecida pelas fatias tomográficas adjacentes (L2 e L4) \cite{gao2014interpolation}.
 
+
+\section{ Análise de \citeonline{gao2014interpolation}}
+
+  A abordagem desenvolvida por \citeonline{gao2014interpolation} introduziu um arcabouço rigoroso para a interpolação temporal e espacial de dados longitudinais de imagem e forma anatômica. 
+  O método fundamenta-se na Teoria de Transporte Ótimo (TTO) sob a métrica de Wasserstein quadrática ($W_2$), resolvendo o problema variacional de Monge-Kantorovich para $p=2$ \cite{gao2014interpolation}. 
+  Ao representar as estruturas anatômicas como densidades de probabilidade contínuas ($\mu_0$ e $\mu_1$) sujeitas à restrição de conservação de massa total 
+  $\left(
+    \int_{\Omega_0} \mu_0 \, dx = \int_{\Omega_1} \mu_1 \, dx
+  \right)$, 
+  o Teorema de Brenier garante a existência de um único mapa de transporte difeomórfico ótimo $\tilde{u} = \nabla \tilde{\Psi}$, dado pelo gradiente de uma função estritamente convexa \cite{gao2014interpolation, santambrogio2015optimal}.
+  
+  Esse mapa estabelece uma deformação elástica de mínima energia  que define uma trajetória geodésica contínua no espaço de medidas de Wasserstein, permitindo a interpolação fluida de superfícies 3D e a predição de evolução patológica em curto prazo \cite{gao2014interpolation}. 
+  Ocorre que a aplicação da metodologia de \citeonline{gao2014interpolation} revela uma lacuna metodológica fundamental em relação à completação de contornos abertos. 
+  O trabalho de \citeonline{gao2014interpolation} não foi projetado para reparar contornos musculares fraturados ou descontínuos em imagens 2D; 
+  pelo contrário, o algoritmo pressupõe rigorosamente que as formas de entrada ($\mu_0$ e $\mu_1$) já se encontram totalmente segmentadas, fechadas e topologicamente íntegras \cite{gao2014interpolation}. 
+  
+  Dessa forma, o modelo atua estritamente como um operador de registro e interpolação volumétrica entre estruturas pré-existentes, carecendo de um funcional variacional capaz de fechar rupturas topológicas locais ou impedir o vazamento entre os compartimentos adiposos subcutâneo e visceral (SAT e VAT) na fatia tomográfica L3 \cite{melo2024segmentacao}. 
+  Na presente proposta de tese de doutorado, essa lacuna é superada através de um arcabouço unificado em duas escalas: a formulação geodésica de \citeonline{gao2014interpolation} sob a métrica $W_2$ é incorporada no domínio 2.5D/3D para construir o Baricentro de Wasserstein entre as fatias lombares adjacentes e íntegras (L2 e L4), fornecendo um \emph{prior} espacial volumétrico \cite{agueh2011barycenters, gao2014interpolation}. 
+  Simultaneamente, para resolver a completação da falha 2D na fatia L3 problemática, introduz-se o modelo inédito \textbf{EWAC-UOT}, o qual acopla a rigidez à flexão da \emph{Euler Elastica} ao Transporte Ótimo Não-Balanceado (UOT / $W_1$), relaxando a conservação estrita de massa e atraindo o contorno para os pixels reais de atenuação em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
 
 
 
@@ -136,7 +155,7 @@ Por fim, aponta-se a \textbf{limitação de uma formulação estritamente bidime
 % \tightlist
 % \item
 %   O \textbf{PDM de Melo et al.} tenta impor uma forma média muscular de
-%   indivíduo jovem e saudável a um paciente severamente atrofiado. Isso
+%   indivíduo jovem e saudável a um pacieente severamente atrofiado. Isso
 %   causa uma sobre-estimativa volumétrica drástica do músculo e distorce
 %   o cálculo de gordura visceral.
 % \item

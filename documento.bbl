@@ -10,6 +10,11 @@
 {ACHANTA, R.; SHAJI, A.; SMITH, K.; LUCCHI, A.; FUA, P.; SüSSTRUNK, S. Slic superpixels compared to state-of-the-art superpixel methods.
 \textbf{IEEE Transactions on Pattern Analysis and Machine Intelligence}, IEEE, v.~34, n.~11, p. 2274--2282, 2012.}
 
+\bibitem[Agueh e Carlier 2011]{agueh2011barycenters}
+\abntrefinfo{Agueh e Carlier}{AGUEH; CARLIER}{2011}
+{AGUEH, M.; CARLIER, G. Barycenters in the {Wasserstein} space.
+\textbf{SIAM Journal on Mathematical Analysis}, SIAM, v.~43, n.~2, p. 904--924, 2011.}
+
 \bibitem[Bradshaw \textit{et al.} 2019]{bradshaw2019association}
 \abntrefinfo{Bradshaw \textit{et al.}}{BRADSHAW \textit{et al.}}{2019}
 {BRADSHAW, P.~T. \textit{et al.} Association of sarcopenia and body composition with recurrence and mortality in patients with nonmetastatic breast cancer.
@@ -19,6 +24,21 @@
 \abntrefinfo{Caan \textit{et al.}}{CAAN \textit{et al.}}{2018}
 {CAAN, B.~J. \textit{et al.} Association of muscle and adiposity measured by computed tomography with survival in patients with nonmetastatic breast cancer.
 \textbf{JAMA Oncology}, v.~4, n.~6, p. 798--804, 2018.}
+
+\bibitem[Cayley 1882]{cayley1882monge}
+\abntrefinfo{Cayley}{CAYLEY}{1882}
+{CAYLEY. On monge's “m{\'e}moire sur la th{\'e}orie des d{\'e}blais et des remblais.”.
+\textbf{Proceedings of the London Mathematical Society}, Wiley Online Library, v.~1, n.~1, p. 139--143, 1882.}
+
+\bibitem[Chizat \textit{et al.} 2018]{chizat2018unbalanced}
+\abntrefinfo{Chizat \textit{et al.}}{CHIZAT \textit{et al.}}{2018}
+{CHIZAT, L.; PEYRé, G.; SCHMITZER, B.; VIALARD, F.-X. An interpolating distance between optimal transport and {Fisher--Rao} metrics.
+\textbf{Foundations of Computational Mathematics}, Springer, v.~18, n.~1, p. 1--44, 2018.}
+
+\bibitem[Church 1940]{church1940p}
+\abntrefinfo{Church}{CHURCH}{1940}
+{CHURCH, A. P. novikoff. sur quelques th{\'e}or{\`e}mes d'existence. comptes rendus (doklady) de l'acad{\'e}mie des sciences de l'urss, ns vol. 23 (1939), pp. 438--440.
+\textbf{The Journal of Symbolic Logic}, Cambridge University Press, v.~5, n.~2, p. 69--70, 1940.}
 
 \bibitem[Cootes \textit{et al.} 1995]{cootes1995active}
 \abntrefinfo{Cootes \textit{et al.}}{COOTES \textit{et al.}}{1995}
@@ -33,6 +53,11 @@
 \abntrefinfo{Fletcher \textit{et al.}}{FLETCHER \textit{et al.}}{2004}
 {FLETCHER, P.~T.; LU, C.; PIZER, S.~M.; JOSHI, S. Principal geodesic analysis for the study of nonlinear shape spaces.
 \textbf{IEEE Transactions on Medical Imaging}, IEEE, v.~23, n.~8, p. 995--1005, 2004.}
+
+\bibitem[Gabriel e Marco 2019]{surveyoptimal}
+\abntrefinfo{Gabriel e Marco}{GABRIEL; MARCO}{2019}
+{GABRIEL, P.; MARCO, C. Computational optimal transport with applications to data sciences.
+\textbf{Foundations and trends{\textregistered} in machine learning}, Emerald Publishing Limited, v.~11, n.~5-6, p. 355--607, 2019.}
 
 \bibitem[Gao \textit{et al.} 2014]{gao2014interpolation}
 \abntrefinfo{Gao \textit{et al.}}{GAO \textit{et al.}}{2014}
@@ -70,9 +95,19 @@ Disserta\c{c}\~{a}o (Mestrado) --- Programa de Pós-Graduação em Ciência da C
 {MOURTZAKIS, M. \textit{et al.} A practical and precise approach to quantification of body composition in cancer patients using computed tomography images acquired during routine care.
 \textbf{Applied Physiology, Nutrition, and Metabolism}, v.~33, n.~5, p. 997--1006, 2008.}
 
+\bibitem[Ni \textit{et al.} 2009]{ni2009local}
+\abntrefinfo{Ni \textit{et al.}}{NI \textit{et al.}}{2009}
+{NI, K.; BRESSON, X.; CHAN, T.; ESEDOGLU, S. Local histogram based segmentation using the {Wasserstein} distance.
+\textbf{International Journal of Computer Vision}, Springer, v.~84, n.~1, p. 97--111, 2009.
+Fonte do repositório: Wasserstein.pdf.}
+
 \bibitem[Peura e Iivarinen 1997]{peura1997efficiency}
 \abntrefinfo{Peura e Iivarinen}{PEURA; IIVARINEN}{1997}
 {PEURA, M.; IIVARINEN, J. Efficiency of simple shape descriptors. In:  \textbf{Proceedings of the 3rd International Workshop on Visual Form}. [S.l.]: World Scientific, 1997. p. 443--451.}
+
+\bibitem[Santambrogio 2015]{santambrogio2015optimal}
+\abntrefinfo{Santambrogio}{SANTAMBROGIO}{2015}
+{SANTAMBROGIO, F. \textbf{Optimal Transport for Applied Mathematicians}. New York, NY: Birkhäuser, 2015.}
 
 \bibitem[Srivastava \textit{et al.} 2011]{srivastava2011shape}
 \abntrefinfo{Srivastava \textit{et al.}}{SRIVASTAVA \textit{et al.}}{2011}

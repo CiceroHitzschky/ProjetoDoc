@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  22 DEC 2026 16:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  22 DEC 2026 19:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1481,7 +1481,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
 ] (./2-textuais/1-introducao.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 13.
-<figuras/TC-L3-Frontal-Cima.png, id=73, 913.4125pt x 311.1625pt>
+<figuras/TC-L3-Frontal-Cima.png, id=82, 913.4125pt x 311.1625pt>
 File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
 Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
@@ -1500,7 +1500,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./figuras/TC-L3-Frontal-Cima.png (PNG copy)>]
-<figuras/TC-L3-segmentada.png, id=106, 670.505pt x 488.82625pt>
+<figuras/TC-L3-segmentada.png, id=115, 670.505pt x 488.82625pt>
 File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
 Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
@@ -1537,13 +1537,20 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\citeonline ' on input line 63.
 
-[11]) (./documento.bbl [12]
+[11]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\citeonline ' on input line 91.
+
+[12]) (./2-textuais/2-fundamentacao-teorica.tex [13] [14
+
+]) (./documento.bbl [15]
 bibitemlist
 LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 61.
-[13
+(Font)              scaled to size 12.0pt on input line 60.
+[16
 
-]) [14]
+]) [17]
 
 Package glossaries Warning: No \printglossary or \printglossaries found. 
 (Remove \makeglossaries if you don't want any glossaries.) 
@@ -1559,21 +1566,21 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 36734 strings out of 474222
- 610115 string characters out of 5748733
+ 36815 strings out of 474222
+ 611782 string characters out of 5748733
  1937975 words of memory out of 5000000
- 58154 multiletter control sequences out of 15000+600000
- 630223 words of font info for 195 fonts, out of 8000000 for 9000
+ 58193 multiletter control sequences out of 15000+600000
+ 632149 words of font info for 208 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,12n,120p,2419b,748s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,12n,120p,2419b,750s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{glo:tc} has been referenced but does not exist, replaced by a fixed one
 
-</usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on documento.pdf (15 pages, 776026 bytes).
+</usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on documento.pdf (18 pages, 811861 bytes).
 PDF statistics:
- 410 PDF objects out of 1000 (max. 8388607)
- 361 compressed objects within 4 object streams
- 73 named destinations out of 1000 (max. 500000)
- 27800 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 497 PDF objects out of 1000 (max. 8388607)
+ 442 compressed objects within 5 object streams
+ 88 named destinations out of 1000 (max. 500000)
+ 27824 words of extra memory for PDF output out of 29859 (max. 10000000)
 
