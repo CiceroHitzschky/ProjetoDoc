@@ -112,36 +112,22 @@ Abertas}
     \end{enumerate}
 
     Esses fatores convertem máscaras topologicamente fechadas em máscaras abertas \cite{melo2026unsupervised}. 
-    Na presença de um contorno muscular aberto, algoritmos convencionais de rotulagem por componentes conectados ou morfologia matemática sofrem o fenômeno catastrófico de vazamento topológico (\emph{topological leakage}), \textit{i.e}, o algoritmo conecta o espaço subcutâneo ao espaço visceral através da falha muscular, fundindo o SAT e o VAT em um único componente adiposo. 
-    Isso invalida a medição de sarcopenia e adiposidade visceral, inviabilizando o uso do exame para prognóstico oncológico.
+    Na presença de um contorno muscular aberto, algoritmos convencionais de rotulagem por componentes conectados ou morfologia matemática sofrem o fenômeno catastrófico de vazamento topológico \cite{gonzalez2018digital}, \textit{i.e} , o algoritmo conecta o espaço subcutâneo ao espaço visceral através da falha muscular, fundindo o SAT e o VAT em um único componente adiposo \cite{melo2024segmentacao, marques2026superpixel}. 
+    Isso invalida a medição de sarcopenia e adiposidade visceral, inviabilizando o uso do exame para prognóstico oncológico 
+    \cite{mourtzakis2008practical, caan2018association, mialich2025association}.
 
-\subsubsection{1.4 Objetivos da Tese de
-Doutorado}\label{objetivos-da-tese-de-doutorado}
+\section{Objetivos Geral e Específicos}
+\label{objetivos-da-tese-de-doutorado}
 
-O objetivo central desta tese de doutorado é formular, provar
-matematicamente e validar experimentalmente um novo paradigma
-variacional não-paramétrico --- denominado \textbf{Contornos Ativos de
-Wasserstein Não-Balanceados Guiados por Geometria de Euler (EWAC-UOT)}
---- para a reconstrução robusta de contornos musculares abertos em
-TC-L3.
-
-Os objetivos específicos incluem: 1. Superar a rigidez paramétrica e a
-assunção Gaussiana dos Modelos Estatísticos de Forma (SSM/PDM) propostos
-por Melo et al., eliminando a necessidade de \emph{landmarks} discretos
-e alinhamento por Procrustes. 2. Substituir a suposição de espaço
-euclidiano plano da Transformada de Distância (EDT) empregada por
-Marques et al.~por uma Métrica de Transporte Ótimo (Wasserstein \(W_1\))
-sobre distribuições de probabilidade contínuas de atenuação em HU. 3.
-Superar a cegueira de dados do modelo puramente geométrico de Splines de
-Arcos de Euler (Zhou et al., 2012; \emph{documento.pdf}), integrando o
-funcional de curvatura da Euler Elastica com termos de atração regional
-por Transporte Ótimo Não-Balanceado (UOT) dotados de regularização
-entrópica de Sinkhorn. 4. Expandir a formulação variacional para o
-domínio volumétrico 2.5D/3D através da interpolação de
-\textbf{Baricentros de Wasserstein} entre distribuições de fatias
-tomográficas adjacentes (L2 e L4).
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+    Diante a problemática exposta esta proposta de tese de doutorado tem como objetivo geral formular, provar matematicamente e validar experimentalmente um novo paradigma variacional não-paramétrico denominado Contornos Ativos de Wasserstein Não-Balanceados Guiados por Geometria de Euler para a reconstrução robusta de contornos musculares abertos em TC-L3.
+    Para alcançar o objetivo geral, pretende-se atingir os seguintes objetivos específicos:
+    \begin{enumerate}
+        \item Superar a rigidez paramétrica e a assunção Gaussiana dos Modelos Estatísticos de Forma (SSM/PDM) propostos por \citeonline{melo2026unsupervised}, eliminando a necessidade de \emph{landmarks} discretos e alinhamento por Procrustes.
+        \item Substituir a suposição de espaço euclidiano plano da Transformada de Distância (EDT) empregada por \citeonline{marques2026superpixel} por uma Métrica de Transporte Ótimo \(W_1\) sobre distribuições de probabilidade contínuas de atenuação em HU.
+        \item Superar a cegueira de dados do modelo puramente geométrico de Splines de Arcos de Euler \cite{zhou2012euler}, integrando o funcional de curvatura da Euler Elastica com termos de atração regionalcpor Transporte Ótimo Não-Balanceado (UOT) dotados de regularização entrópica de Sinkhorn.
+        \item Expandir a formulação variacional para o domínio volumétrico 2.5D/3D através da interpolação de Baricentros de Wasserstein entre distribuições de fatias tomográficas adjacentes (L2 e L4).
+    \end{enumerate}
+    
 
 \subsubsection{1.5 Revisão Fisiológica e Metabólica da Sarcopenia e
 Miosteatose em

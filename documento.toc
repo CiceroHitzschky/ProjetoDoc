@@ -5,14 +5,16 @@
 \contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{3}{chapter.1}%
 \contentsline {section}{\numberline {1.1}O Papel Estrutural do Tecido Muscular Esquelético }{3}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Importância Clínica da Qualidade Muscular e o Problema Físico-Anatômico das Máscaras Abertas}{5}{section.1.2}%
-\contentsline {subsubsection}{\numberline {1.2.0.1}1.4 Objetivos da Tese de Doutorado}{6}{subsubsection.1.2.0.1}%
-\contentsline {subsubsection}{\numberline {1.2.0.2}1.5 Revisão Fisiológica e Metabólica da Sarcopenia e Miosteatose em Oncologia}{6}{subsubsection.1.2.0.2}%
-\contentsline {subsubsection}{\numberline {1.2.0.3}2.6 Limitações das Técnicas Clássicas de Processamento de Imagens}{8}{subsubsection.1.2.0.3}%
+\contentsline {section}{\numberline {1.3}Objetivos Geral e Específicos}{6}{section.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.0.1}1.5 Revisão Fisiológica e Metabólica da Sarcopenia e Miosteatose em Oncologia}{7}{subsubsection.1.3.0.1}%
+\contentsline {subsubsection}{\numberline {1.3.0.2}2.6 Limitações das Técnicas Clássicas de Processamento de Imagens}{8}{subsubsection.1.3.0.2}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Composição corporal em L3}{9}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Completamento de curvas}{11}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Splines de arcos de Euler}{12}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Lacuna}{14}{section.2.4}%
+\contentsline {section}{\numberline {2.1}Análise de \citeonline {melo2026unsupervised}}{9}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Limitações}{9}{subsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.1.1}2.2 Análise Crítica de Marques et al.~(BRACIS 2026 --- Superpixels SLIC + EDT + XGBoost)}{11}{subsubsection.2.1.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.1.2}2.3 Análise Crítica de Zhou et al.~(2012) e \texttt {documento.pdf} (Splines de Arcos de Euler --- SAE)}{12}{subsubsection.2.1.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.1.3}2.4 Por Que Todos Esses Métodos Falham na Sarcopenia Severa}{13}{subsubsection.2.1.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.1.4}2.5 Matriz Comparativa de Rigor Teórico e Desempenho}{13}{subsubsection.2.1.1.4}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{15}{section*.12}%
+\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{15}{section*.6}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  21 DEC 2026 19:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  22 DEC 2026 00:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1474,13 +1474,29 @@ Overfull \hbox (9.18506pt too wide) in paragraph at lines 7--7
  []
 
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 12.0pt on input line 8.
+(Font)              scaled to size 12.0pt on input line 9.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
+(Font)              scaled to size 12.0pt on input line 13.
+LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 16.
+(/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
+File: t1ntxtt.fd 2012/04/20 v3.1
+)
+LaTeX Font Info:    Trying to load font information for T1+txtt on input line 16.
+ (/usr/share/texlive/texmf-dist/tex/latex/txfonts/t1txtt.fd
+File: t1txtt.fd 2000/12/15 v3.1
+)
+LaTeX Font Info:    Font shape `T1/ntxtt/m/it' in size <12> not available
+(Font)              Font shape `T1/txtt/m/sl' tried instead on input line 16.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `txtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
 ) [2
 
 ] (./2-textuais/1-introducao.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 13.
-<figuras/TC-L3-Frontal-Cima.png, id=59, 913.4125pt x 311.1625pt>
+<figuras/TC-L3-Frontal-Cima.png, id=70, 913.4125pt x 311.1625pt>
 File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
 Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
@@ -1491,24 +1507,15 @@ Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
 (pdftex.def)             Requested size: 373.24269pt x 127.14539pt.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 13.
-
-
-Package hyperref Warning: Suppressing empty link on input line 13.
-
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 8.8pt on input line 18.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 6.6pt on input line 18.
-
-Package hyperref Warning: Suppressing empty link on input line 23.
-
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
-(Font)              scaled to size 12.0pt on input line 31.
-[3
+ [3
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./figuras/TC-L3-Frontal-Cima.png (PNG copy)>]
-<figuras/TC-L3-segmentada.png, id=92, 670.505pt x 488.82625pt>
+<figuras/TC-L3-segmentada.png, id=104, 670.505pt x 488.82625pt>
 File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
 Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
@@ -1517,117 +1524,33 @@ File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
 Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
 (pdftex.def)             Requested size: 226.56764pt x 165.17685pt.
-
-
-Package hyperref Warning: Suppressing empty link on input line 47.
-
-
-Package hyperref Warning: Suppressing empty link on input line 50.
-
 LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 55.
-(/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
+ (/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
 )
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
 (Font)              scaled to size 12.0pt on input line 55.
  [4{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figuras/TC-L3-segmentada.png>] [5] [6]
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 8.8pt on input line 193.
+(Font)              scaled to size 8.8pt on input line 179.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 6.6pt on input line 193.
+(Font)              scaled to size 6.6pt on input line 179.
  [7]) (./2-textuais/2-revisao.tex [8]
-File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
-<use figuras/TC-L3-Frontal-Cima.png>
-Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 20.
-(pdftex.def)             Requested size: 409.71692pt x 139.57077pt.
-File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
-<use figuras/TC-L3-Frontal-Cima.png>
-Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 20.
-(pdftex.def)             Requested size: 373.24269pt x 127.14539pt.
 
-
-Package hyperref Warning: Suppressing empty link on input line 20.
-
-File: figuras/TC-L3-segmentada.png Graphic file (type png)
-<use figuras/TC-L3-segmentada.png>
-Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 32.
-(pdftex.def)             Requested size: 318.66948pt x 232.32167pt.
-File: figuras/TC-L3-segmentada.png Graphic file (type png)
-<use figuras/TC-L3-segmentada.png>
-Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 32.
-(pdftex.def)             Requested size: 226.56764pt x 165.17685pt.
-
-Package hyperref Warning: Suppressing empty link on input line 32.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<figuras/tcl3-mascaras.png, id=176, 764.8575pt x 789.95125pt>
-File: figuras/tcl3-mascaras.png Graphic file (type png)
-<use figuras/tcl3-mascaras.png>
-Package pdftex.def Info: figuras/tcl3-mascaras.png  used on input line 48.
-(pdftex.def)             Requested size: 318.66948pt x 329.12544pt.
-File: figuras/tcl3-mascaras.png Graphic file (type png)
-<use figuras/tcl3-mascaras.png>
-Package pdftex.def Info: figuras/tcl3-mascaras.png  used on input line 48.
-(pdftex.def)             Requested size: 226.56764pt x 233.99788pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\citeonline ' on input line 4.
 
 [9
 
-] [10 <./figuras/tcl3-mascaras.png>]
-
-LaTeX Warning: Citation `harary20103d' on page 11 undefined on input line 75.
-
-<figuras/biarcos.png, id=224, 1274.7625pt x 486.81876pt>
-File: figuras/biarcos.png Graphic file (type png)
-<use figuras/biarcos.png>
-Package pdftex.def Info: figuras/biarcos.png  used on input line 87.
-(pdftex.def)             Requested size: 455.24411pt x 173.85068pt.
-File: figuras/biarcos.png Graphic file (type png)
-<use figuras/biarcos.png>
-Package pdftex.def Info: figuras/biarcos.png  used on input line 87.
-(pdftex.def)             Requested size: 460.24411pt x 175.75974pt.
-
-Overfull \hbox (5.0pt too wide) in paragraph at lines 87--88
- []$[]$ 
+] [10] [11] [12]
+Overfull \hbox (62.37508pt too wide) in paragraph at lines 211--212
+\T1/ntxtlf/m/it/12 (-20) tigo_dissertação_Gabriel.pdf\T1/ntxtlf/m/n/12 (-20) )  
  []
 
-[11 <./figuras/biarcos.png>]
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 7.3pt on input line 98.
-
-
-LaTeX Warning: Citation `curvasplanas2020' on page 12 undefined on input line 121.
-
-[12]
-<figuras/espiral_euler.png, id=275, 462.528pt x 424.2249pt>
-File: figuras/espiral_euler.png Graphic file (type png)
-<use figuras/espiral_euler.png>
-Package pdftex.def Info: figuras/espiral_euler.png  used on input line 139.
-(pdftex.def)             Requested size: 318.66948pt x 292.29472pt.
-File: figuras/espiral_euler.png Graphic file (type png)
-<use figuras/espiral_euler.png>
-Package pdftex.def Info: figuras/espiral_euler.png  used on input line 139.
-(pdftex.def)             Requested size: 231.3276pt x 212.17018pt.
-<figuras/exemplos.png, id=292, 778.91pt x 638.385pt>
-File: figuras/exemplos.png Graphic file (type png)
-<use figuras/exemplos.png>
-Package pdftex.def Info: figuras/exemplos.png  used on input line 162.
-(pdftex.def)             Requested size: 364.19667pt x 298.48242pt.
-File: figuras/exemplos.png Graphic file (type png)
-<use figuras/exemplos.png>
-Package pdftex.def Info: figuras/exemplos.png  used on input line 162.
-(pdftex.def)             Requested size: 300.79846pt x 246.52415pt.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[13 <./figuras/espiral_euler.png>]) (./documento.bbl [14 <./figuras/exemplos.png>]
+[13]) (./documento.bbl [14]
 bibitemlist
 LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 51.
+(Font)              scaled to size 12.0pt on input line 48.
 [15
 
 ]) [16]
@@ -1644,39 +1567,23 @@ This document will not have a glossary.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
  ) 
 Here is how much of TeX's memory you used:
- 36894 strings out of 474222
- 613488 string characters out of 5748733
- 1938975 words of memory out of 5000000
- 58286 multiletter control sequences out of 15000+600000
- 653658 words of font info for 244 fonts, out of 8000000 for 9000
+ 36807 strings out of 474222
+ 611248 string characters out of 5748733
+ 1941975 words of memory out of 5000000
+ 58205 multiletter control sequences out of 15000+600000
+ 631383 words of font info for 200 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,13n,120p,2419b,748s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{glo:eas} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:smt} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:vat} has been referenced but does not exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{glo:sat} has been referenced but does not exist, replaced by a fixed one
-
+ 99i,12n,120p,2419b,746s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{glo:tc} has been referenced but does not exist, replaced by a fixed one
 
-</usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on documento.pdf (17 pages, 2238042 bytes).
+</usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on documento.pdf (17 pages, 791147 bytes).
 PDF statistics:
- 446 PDF objects out of 1000 (max. 8388607)
- 387 compressed objects within 4 object streams
- 82 named destinations out of 1000 (max. 500000)
- 32924 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 383 PDF objects out of 1000 (max. 8388607)
+ 328 compressed objects within 4 object streams
+ 80 named destinations out of 1000 (max. 500000)
+ 28312 words of extra memory for PDF output out of 29859 (max. 10000000)
 

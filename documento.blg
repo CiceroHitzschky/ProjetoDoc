@@ -15,57 +15,54 @@ Database file #1: abntex2-options.bib
 Database file #2: 3-pos-textuais/referencias.bib
 Warning--entry type for "steele2021segmentation" isn't style-file defined
 --line 348 of file 3-pos-textuais/referencias.bib
-Warning--I didn't find a database entry for "harary20103d"
-Warning--I didn't find a database entry for "curvasplanas2020"
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
-Warning--campo year vazio ou faltando em steele2021segmentation
 +---------------------------------------------------------+
 | Estilo bibliográfico abntex2-alf.bst versão v-1.9.7           |
 | Em caso de dúvidas ou problemas com este estilo procure |
 | http://www.abntex.net.br/                               |
 +---------------------------------------------------------+
-You've used 25 entries,
+You've used 19 entries,
             6714 wiz_defined-function locations,
-            1327 strings with 13270 characters,
-and the built_in function-call counts, 22021 in all, are:
-= -- 1839
-> -- 707
-< -- 156
-+ -- 423
-- -- 210
-* -- 1563
-:= -- 2772
-add.period$ -- 71
-call.type$ -- 27
-change.case$ -- 251
-chr.to.int$ -- 71
-cite$ -- 21
-duplicate$ -- 1235
-empty$ -- 1556
-format.name$ -- 1044
-if$ -- 5156
-int.to.chr$ -- 5
+            1293 strings with 12711 characters,
+and the built_in function-call counts, 17297 in all, are:
+= -- 1480
+> -- 600
+< -- 137
++ -- 385
+- -- 176
+* -- 1251
+:= -- 2169
+add.period$ -- 48
+call.type$ -- 21
+change.case$ -- 206
+chr.to.int$ -- 57
+cite$ -- 14
+duplicate$ -- 967
+empty$ -- 1133
+format.name$ -- 889
+if$ -- 4011
+int.to.chr$ -- 4
 int.to.str$ -- 3
-missing$ -- 429
-newline$ -- 101
-num.names$ -- 100
-pop$ -- 501
+missing$ -- 329
+newline$ -- 75
+num.names$ -- 70
+pop$ -- 381
 preamble$ -- 1
-purify$ -- 96
+purify$ -- 77
 quote$ -- 0
-skip$ -- 1557
+skip$ -- 1284
 stack$ -- 1
-substring$ -- 966
-swap$ -- 608
-text.length$ -- 41
+substring$ -- 687
+swap$ -- 462
+text.length$ -- 25
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 4
-warning$ -- 1
-while$ -- 168
+type$ -- 6
+warning$ -- 0
+while$ -- 112
 width$ -- 0
-write$ -- 337
-(There were 4 warnings)
+write$ -- 236
+(There was 1 warning)

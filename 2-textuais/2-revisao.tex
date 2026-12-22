@@ -1,173 +1,449 @@
 \chapter{Revisão Bibliográfica}
-\label{ch2_literature_review}
-	Nesta seção são apresentadas as bibliografias que baseaiam todo o projeto bem como os conceitos fundamentais.
-	Inicialmente o problema da medição de tecidos é contextualizado.
-	Em seguida, são exploradas as segmentações, preenchimento de contornos e os arcos de Euler.
-\section{Composição corporal em L3}
+	Com o intuito de apresentar uma justificativa do novo modelo proposto, neste capítulo, faz-se uma avaliação das três abordagens dominantes na literatura recente sobre a segmentação e completação de contornos em TC-L3.
 
-    A área de tecidos em \gls{tc} na região da lombar se relaciona com o volume total no corpo \cite{mourtzakis2008practical}. 
-    Particularmente, o músculo e adiposidade medidos por \gls{tc} se associam à sobrevida em tipos específicos de câncer como o próstota e o de mama \cite{caan2018association,bradshaw2019association,mourtzakis2008practical}. 
-    Na figura \ref{fig:tc-l3-front-cima}, tem-se a \gls{tc} da terceira vértebra lombar (L3). 
-    Do lado esquerdo, é apresentado o corte coronal na altura da L3 enquanto o lado direito mostra o corte axial na mesma altura. 
+\section{Análise de \citeonline{melo2026unsupervised}}
+	Nesse estudo, os autores desenvolveram uma metodologia não supervisionada para reconstrução de contornos musculares baseada em Modelos Estatísticos de Forma (SSM -- \emph{Statistical Shape Models}) 
+	e Modelos de Distribuição de Pontos (PDM -- \emph{Point Distribution Models}). 
+	O método classifica máscaras binárias obtidas na faixa de \([-29, +150]\text{ HU}\) como abertas ou fechadas via Quociente Isoperimétrico
+	$
+	\left(\text{IPQ} 
+	= 
+	\frac{4 \pi A}{P^2}\right)$ 
+	com limiar de \(0.6\) determinado por Otsu. 
+	Em seguida, a reconstrução é efetuada descrevendo o contorno em coordenadas polares (200 setores angulares) e substituindo os raios dos setores com falha pelos raios do contorno fechado mais próximo da base de dados, seguidos por uma suavização por interpolação linear.
 
-    \begin{figure}[h!]
-	\centering
-	\Caption{\label{fig:tc-l3-front-cimaf} Tomografia Computadorizada na Altura da Terceira Vértebra Lombar}	
-	\UFCfig{}{
-	    \includegraphics[width=0.9\linewidth]{figuras/TC-L3-Frontal-Cima.png}
-	}{
-	    \Fonte{Adaptada de \cite{steele2021segmentation}}
-	}	
-    \end{figure}
+\subsection{Limitações}
 
-	Nessa medição é utilizada a TC-L3 com corte axial sendo necessária a segmentação do \gls{sat}, \gls{vat} e \gls{smt} \cite{lima2026cascade}.
-	O entrave está na obrigação de separá-los espacialmente, pois a radiodensidade não distingue \gls{sat} de \gls{vat} nem músculo de vísceras \cite{melo2026unsupervised}.
-    \begin{figure}[h!]
-	\centering
-	\Caption{\label{fig:tc-l3-ground truths} TC-L3 segmentada padrão-ouro}	
-	\UFCfig{}{
-	    \includegraphics[width=0.7\linewidth]{figuras/TC-L3-segmentada.png}
-	}{
-	    \Fonte{\cite{steele2021segmentation}}
-	}	
-    \end{figure}
-    Na figura \ref{fig:tc-l3-ground truth} é apresentada a segmentação considerada padrão-ouro que é realizada por um especialista.
-    Nela, a área em vermelho representa o \gls{smt}, a área em amarelo é
-	\gls{vat}, a parte em ciano é o \gls{sat} e a região em verde é o tecido adiposo intramuscular.
-	Para obter-se a medida do \gls{sat} e \gls{vat} é necessário que o contorno do \gls{smt} esteja completamente fechado, \textit{i.e}, sem artefatos de ruído.
-	Assim, a tarefa se torna completar, quando necessário, o contorno do \gls{smt}.
-	Utilizando uma máscara binária no \gls{smt}, filtra-se apenas a região de interesse.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item   
+\textbf{Incompatibilidade Teórica da Hipótese de Espaço Vetorial Gaussiano:} O Modelo Estatístico de Forma (SSM/PDM) projeta as variações anatômicas observadas sobre um subespaço linear de baixa dimensão gerado por Análise de Componentes Principais \cite{cootes1995active, melo2024segmentacao}:  
+\[
+x = \bar{x} + P b
+\]
+em que $\bar{x} \in \mathbb{R}^{2N}$ representa o vetor da forma média, $P = [p_1, \dots, p_k]$ é a matriz cujas colunas são os autovetores dominantes da matriz de covariância, e $b \in \mathbb{R}^k$ é o vetor de pesos modais. Essa formulação fundamenta-se estritamente em duas premissas simplificadoras:
+\begin{enumerate}
+  \item Assume que o espaço de representação anatômica forma um espaço vetorial euclidiano plano no qual combinações lineares de formas são sempre anatomicamente válidas;
+  \item Assume que a variabilidade morfológica da população segue uma distribuição de probabilidade Gaussiana multivariada $\mathcal{N}(\bar{x}, \Sigma)$, cujos limites de busca são truncados simetricamente em $|b_i| \le 3\sqrt{\lambda_i}$.
+\end{enumerate}
+Contudo, a literatura de geometria estocástica de formas demonstra que o Espaço de Formas de Kendall habita uma \textbf{variedade riemanniana curva não-Euclidiana} de curvatura positiva \cite{dryden2016statistical, fletcher2004principal}. Na presença de processos patológicos assimétricos --- como a sarcopenia severa, a atrofia por desuso ou a infiltração gordurosa intramuscular (miosteatose) ---, a variação morfológica dos tecidos exibe comportamento altamente não-linear e não-Gaussiano \cite{srivastava2011shape}. Nessas condições, a projeção por PCA linear força a interpolação ao longo de linhas retas no espaço tangente euclidiano, em vez de seguir as trajetórias geodésicas reais sobre a variedade. Como consequência direta, o PDM linear falha em capturar deformações atróficas extremas, gerando contornos sintéticos com descontinuidades geométricas ou impondo uma forma média de indivíduo hígido sobre pacientes severamente atrofiados.
 
-	\begin{figure}[h!]
-	\centering
-	\Caption{\label{fig:contornos binario} Contornos abertos e fechados do \gls{smt}}	
-	\UFCfig{}{
-	    \includegraphics[width=0.7\linewidth]{figuras/tcl3-mascaras.png}
-	}{
-	    \Fonte{\cite{melo2026unsupervised}}
-	}	
-    \end{figure}
+
+
+\textbf{Hipótese Falsa de Espaço Vetorial Gaussiano (PCA):} O PDM
+  linear projeta as variações de forma sobre uma combinação linear de
+  componentes \\cite{cootes1995active, melo2024segmentacao}: 
+  \[x = \bar{x} + P b\] onde \(\bar{x}\) é a
+  forma média, \(P\) é a matriz de autovetores e \(b\) é o vetor de
+  pesos. Essa formulação assume rigorosamente que o espaço de formas
+  anatômicas é um subespaço euclidiano plano dotado de uma distribuição
+  de probabilidade Gaussiana multivariada. No entanto, a variação
+  morfológica de músculos sujeitos a atrofia, sarcopenia severa ou
+  infiltração de gordura é altamente não-linear, habitando uma variedade
+  não-Euclidiana.
+\item
+  \textbf{Incompatibilidade da Análise de Procrustes com Topologias
+  Mutáveis:} A Análise de Procrustes exige um mapeamento bijectivo 1:1
+  entre \(N\) pontos de controle (\emph{landmarks}) ordenados. Quando o
+  contorno muscular se rompe, a topologia do objeto deixa de ser um anel
+  contínuo (\(\mathbb{S}^1\)) e passa a ser uma união disjunta de arcos
+  abertos (\(\bigcup I_k\)). O alinhamento rígido por minimização da
+  soma dos quadrados das distâncias entre \emph{landmarks} falha perante
+  a ausência de correspondência ponto-a-ponto, introduzindo erros
+  severos de rotação e escala na forma média.
+\item
+  \textbf{Instabilidade Extrema do Quociente Isoperimétrico (IPQ):} O
+  Quociente Isoperimétrico é definido como
+  \(\text{IPQ} = \frac{4\pi A}{P^2}\). Como a área \(A\) cresce
+  linearmente com o número de pixels internos e o perímetro \(P\) é
+  elevado ao quadrado, o IPQ é extremamente sensível a ruídos de alta
+  frequência no contorno. Uma máscara muscular perfeita, mas com
+  rugosidade nos pixels da borda (causada pela resolução discreta da
+  grade de pixels), apresenta um perímetro inflado
+  \(P_{\text{ruído}} > P_{\text{suave}}\), reduzindo drasticamente o IPQ
+  e gerando falsos positivos na classificação de contornos abertos pelo
+  limiar de \(0.6\).
+\item
+  \textbf{Descontinuidade de Derivadas nas Extremidades (\(C^0\) e
+  \(C^1\)):} A substituição dos raios de um setor por raios de uma forma
+  média externa colada cria dentes e descontinuidades de posição
+  (\(C^0\)) e de tangente (\(C^1\)) no ponto de junção entre o contorno
+  observado e a forma colada.
+\end{enumerate}
+
+\subsubsection{2.2 Análise Crítica de Marques et al.~(BRACIS 2026 ---
+Superpixels SLIC + EDT +
+XGBoost)}\label{anuxe1lise-cruxedtica-de-marques-et-al.-bracis-2026-superpixels-slic-edt-xgboost}
+
+No trabalho de Marques et
+al.~(*Superpixel\_Segmentation\_\_\_BRACIS\_2026.pdf*), os autores
+introduziram uma arquitetura em cascata
+(\(\text{SAT} \rightarrow \text{SMT} \rightarrow \text{VAT}\)) baseada
+na classificação de superpixels agrupados pelo algoritmo SLIC no espaço
+5D (\(LAB + XY\)) e classificados por algoritmos de aprendizado de
+máquina (XGBoost, alcançando Dice de \(93.84\%\) para SMT). Para
+transmitir o contexto espacial entre as etapas da cascata, utiliza-se a
+Transformada de Distância Euclidiana (EDT).
+
+\textbf{Limitações Teóricas e Matemáticas Severas:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Premissa de Métrica Euclidiana Plana e Isotrópica (EDT):} A
+  Transformada de Distância Euclidiana calcula o campo de distâncias
+%   escalares \(D(x) = \min_{y \in \partial \Omega} \|x - y\|_2\). 
+  Essa
+  métrica assume que o espaço da imagem é um meio homogêneo e plano.
+\item
+  \textbf{Achatamento da Variedade de Radiodensidade:} Na Tomografia
+  Computadorizada, o campo de valores HU define uma \textbf{variedade
+  riemanniana heterogênea} cuja métrica métrica local deve ser ponderada
+  pelo gradiente de densidade do tecido. A EDT ignora a variabilidade do
+  sinal no interior do tecido, tratando o caminho entre dois superpixels
+  como se ocorresse no vácuo, sem considerar se o feixe atravessa
+  músculo denso, tecido adiposo ou fluido.
+\item
+  \textbf{Propagação de Ruído via Agrupamento SLIC:} O algoritmo SLIC
+  fundamenta-se na variância local de intensidade. Em regiões de
+  miosteatose (IMAT), onde gordura e músculo se misturam em escala
+  microscópica, os limites dos superpixels tornam-se serrilhados e
+  imprecisos. A atribuição de um único rótulo discreto ao superpixel
+  resulta em perda irrecoverável de resolução espacial nas bordas
+  musculares delgadas.
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{2.3 Análise Crítica de Zhou et al.~(2012)
+e \texttt{documento.pdf} (Splines de Arcos de Euler ---
+SAE)}{2.3 Análise Crítica de Zhou et al.~(2012) e documento.pdf (Splines de Arcos de Euler --- SAE)}}\label{anuxe1lise-cruxedtica-de-zhou-et-al.-2012-e-documento.pdf-splines-de-arcos-de-euler-sae}
+
+O projeto metodológico detalhado em \emph{documento.pdf} fundamenta-se
+na aplicação de Splines de Arcos de Euler (SAE) para a completação
+geométrica dos contornos musculares abertos, utilizando o algoritmo
+proposto por Hailing Zhou, Jianmin Zheng e Xunnian Yang (\emph{Computers
+\& Graphics}, 2012;
+\emph{Hailing2012\_euler\_car\_splines\_for\_curve\_completion.pdf}). As
+SAE são curvas formadas por sequências de arcos de mesmo comprimento
+\(s\) cuja curvatura varia linearmente
+(\(\kappa(s) = \kappa_1 + \alpha s\)), aproximando a curva de Euler
+(espiral de Cornu) e resolvendo o problema de Hermite \(G^1\) para dois
+pontos \(P_A, P_B\) e tangentes \(\theta_A, \theta_B\) via otimização de
+Levenberg-Marquardt.
+
+\textbf{Limitações Teóricas e Matemáticas Severas:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Cegueira Completa aos Dados da Imagem (HU):} As Splines de
+  Arcos de Euler constituem um modelo puramente geométrico e sintético.
+  A curva final depende \textbf{exclusivamente} dos dois pares de
+  ponto-orientação \((P_A, \theta_A)\) e \((P_B, \theta_B)\) nas
+  extremidades da falha. O algoritmo ignora por completo a matriz de
+  valores HU existentes no interior da lacuna tomográfica. Em uma TC
+  médica real, a falha contém informações de atenuação parcial. Uma
+  spline SAE calculada puramente por critérios de suavidade estética
+  pode facilmente invadir alças intestinais, órgãos viscerais ou
+  projetar-se para fora da parede abdominal, gerando um contorno
+  biologicamente impossível.
+\item
+  \textbf{Sensibilidade Extrema a Perturbações de Tangente:} Em imagens
+  tomográficas degradadas, a estimativa da direção tangente \(\theta_A\)
+  por mínimos quadrados em vizinhanças de borda é altamente ruidosa.
+  Como demonstrado numericamente no próprio artigo de Zhou et
+  al.~(2012), variações sutis no ângulo da tangente alteram
+  drasticamente o parâmetro de inclinação de curvatura
+  \(\alpha = \frac{2(\theta_B - \theta_A - n \kappa_1 s)}{(n-1)n s^2}\),
+  fazendo com que a curva gere laços indesejados (\emph{loops}) ou
+  espirais fechadas.
+\item
+  \textbf{Formulação Estritamente Bidimensional (2D):} A abordagem de
+  \emph{documento.pdf} é restrita a uma curva plana 2D na fatia L3
+  isolada, desconsiderando a rica continuidade tridimensional fornecida
+  pelas fatias lombares vizinhas (L2 e L4).
+\end{enumerate}
+
+\subsubsection{2.4 Por Que Todos Esses Métodos Falham na Sarcopenia
+Severa}\label{por-que-todos-esses-muxe9todos-falham-na-sarcopenia-severa}
+
+Quando examinamos casos clínicos reais de pacientes com câncer de mama
+ou gastrointestinal apresentando sarcopenia severa e miosteatose
+(Mialich et al., 2025; Caan et al., 2018), os três métodos da literatura
+entram em colapso simultâneo:
+
+\begin{itemize}
+\tightlist
+\item
+  O \textbf{PDM de Melo et al.} tenta impor uma forma média muscular de
+  indivíduo jovem e saudável a um paciente severamente atrofiado. Isso
+  causa uma sobre-estimativa volumétrica drástica do músculo e distorce
+  o cálculo de gordura visceral.
+\item
+  O \textbf{XGBoost com SLIC de Marques et al.} perde a capacidade de
+  delimitar os superpixels porque o gradiente entre a gordura e o
+  músculo atenuado cessa de existir localmente, fazendo a Transformada
+  de Distância Euclidiana vazar.
+\item
+  A \textbf{Spline SAE de Zhou et al.} estende uma tangente ruidosa de
+  uma ponta muscular enfraquecida, projetando arcos circulares imensos
+  que perfuram a cavidade peritoneal.
+\end{itemize}
+
+É precisamente para preencher esta lacuna metodológica crítica que
+propomos a tese \textbf{EWAC-UOT}.
+
+\subsubsection{2.5 Matriz Comparativa de Rigor Teórico e
+Desempenho}\label{matriz-comparativa-de-rigor-teuxf3rico-e-desempenho}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensão Científica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Melo et al.~(\emph{artigo\_dissertação\_Gabriel.pdf})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Marques et al.~(\emph{BRACIS 2026})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Zhou et al.~/ \emph{documento.pdf}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sua Tese: EWAC-UOT (Proposta Inédita)}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Modelagem Anatômica} & Vetorial discreta (\emph{landmarks} PDM)
+& Agrupamento discreto por superpixels & Curva 2D puramente geométrica &
+\textbf{Medida contínua de probabilidade
+\(\mu_x \in \mathcal{P}(\mathbb{R})\)} \\
+\textbf{Métrica Espacial} & Distância Euclidiana em Espaço PCA &
+Transformada de Distância Euclidiana (EDT) & Minimização de variação de
+curvatura & \textbf{Métrica de Transporte Ótimo (Wasserstein
+\(W_1\))} \\
+\textbf{Uso da Imagem na Falha} & Substituição por forma média externa &
+Rótulo discreto por superpixel & \textbf{Nenhum (Modelo cego aos pixels
+HU)} & \textbf{Campo de energia por Transporte Não-Balanceado (UOT)} \\
+\textbf{Robustez ao Ruído} & Instável no cálculo do IPQ (\(P^2\)) &
+Sensível ao serrilhamento do SLIC & Altamente sensível a ruídos
+angulares na tangente & \textbf{Insensibilidade teórica via topologia
+fraca de Wasserstein} \\
+\textbf{Conservação de Massa} & Não se aplica & Não se aplica & Não se
+aplica & \textbf{Relaxada via Penalização de Kullback-Leibler
+(\(\text{KL}\))} \\
+\textbf{Dimensão Espacial} & 2D (Fatia L3 isolada) & 2D (Fatia L3
+isolada) & 2D (Fatia L3 isolada) & \textbf{2.5D / 3D via Baricentros de
+Wasserstein (L2-L3-L4)} \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \label{ch2_literature_review}
+% 	Nesta seção são apresentadas as bibliografias que baseaiam todo o projeto bem como os conceitos fundamentais.
+% 	Inicialmente o problema da medição de tecidos é contextualizado.
+% 	Em seguida, são exploradas as segmentações, preenchimento de contornos e os arcos de Euler.
+% \section{Composição corporal em L3}
+
+%     A área de tecidos em \gls{tc} na região da lombar se relaciona com o volume total no corpo \cite{mourtzakis2008practical}. 
+%     Particularmente, o músculo e adiposidade medidos por \gls{tc} se associam à sobrevida em tipos específicos de câncer como o próstota e o de mama \cite{caan2018association,bradshaw2019association,mourtzakis2008practical}. 
+%     Na figura \ref{fig:tc-l3-front-cima}, tem-se a \gls{tc} da terceira vértebra lombar (L3). 
+%     Do lado esquerdo, é apresentado o corte coronal na altura da L3 enquanto o lado direito mostra o corte axial na mesma altura. 
+
+%     \begin{figure}[h!]
+% 	\centering
+% 	\Caption{\label{fig:tc-l3-front-cimaf} Tomografia Computadorizada na Altura da Terceira Vértebra Lombar}	
+% 	\UFCfig{}{
+% 	    \includegraphics[width=0.9\linewidth]{figuras/TC-L3-Frontal-Cima.png}
+% 	}{
+% 	    \Fonte{Adaptada de \cite{steele2021segmentation}}
+% 	}	
+%     \end{figure}
+
+% 	Nessa medição é utilizada a TC-L3 com corte axial sendo necessária a segmentação do \gls{sat}, \gls{vat} e \gls{smt} \cite{lima2026cascade}.
+% 	O entrave está na obrigação de separá-los espacialmente, pois a radiodensidade não distingue \gls{sat} de \gls{vat} nem músculo de vísceras \cite{melo2026unsupervised}.
+%     \begin{figure}[h!]
+% 	\centering
+% 	\Caption{\label{fig:tc-l3-ground truths} TC-L3 segmentada padrão-ouro}	
+% 	\UFCfig{}{
+% 	    \includegraphics[width=0.7\linewidth]{figuras/TC-L3-segmentada.png}
+% 	}{
+% 	    \Fonte{\cite{steele2021segmentation}}
+% 	}	
+%     \end{figure}
+%     Na figura \ref{fig:tc-l3-ground truth} é apresentada a segmentação considerada padrão-ouro que é realizada por um especialista.
+%     Nela, a área em vermelho representa o \gls{smt}, a área em amarelo é
+% 	\gls{vat}, a parte em ciano é o \gls{sat} e a região em verde é o tecido adiposo intramuscular.
+% 	Para obter-se a medida do \gls{sat} e \gls{vat} é necessário que o contorno do \gls{smt} esteja completamente fechado, \textit{i.e}, sem artefatos de ruído.
+% 	Assim, a tarefa se torna completar, quando necessário, o contorno do \gls{smt}.
+% 	Utilizando uma máscara binária no \gls{smt}, filtra-se apenas a região de interesse.
+
+% 	\begin{figure}[h!]
+% 	\centering
+% 	\Caption{\label{fig:contornos binario} Contornos abertos e fechados do \gls{smt}}	
+% 	\UFCfig{}{
+% 	    \includegraphics[width=0.7\linewidth]{figuras/tcl3-mascaras.png}
+% 	}{
+% 	    \Fonte{\cite{melo2026unsupervised}}
+% 	}	
+%     \end{figure}
     
-	Na figura \ref{fig:contornos binario}, ao lado esquerdo, tem-se as TC-L3 do cujo \gls{smt} está contornado por uma linha vermelha.
-	Nota-se que na figura \ref{fig:contornos binario}(a), a forma do \gls{smt} está completa havendo um adivisão clara entre \gls{sat} e \gls{vat}.
-	Nesse caso, o contorno da TC-L3 é chamado de fechado.
-	Por outro lado, ao observar-se a figura \ref{fig:contornos binario}(c) é possível verificar que possui lacunas que não permitem a divisão clara entre os tecidos adiposos.
-	Nesse contexto, o contorno é dito aberto.
+% 	Na figura \ref{fig:contornos binario}, ao lado esquerdo, tem-se as TC-L3 do cujo \gls{smt} está contornado por uma linha vermelha.
+% 	Nota-se que na figura \ref{fig:contornos binario}(a), a forma do \gls{smt} está completa havendo um adivisão clara entre \gls{sat} e \gls{vat}.
+% 	Nesse caso, o contorno da TC-L3 é chamado de fechado.
+% 	Por outro lado, ao observar-se a figura \ref{fig:contornos binario}(c) é possível verificar que possui lacunas que não permitem a divisão clara entre os tecidos adiposos.
+% 	Nesse contexto, o contorno é dito aberto.
 
-	No lado direito da figura \ref{fig:contornos binario}, tem-se as máscaras binárias do \gls{smt} de cada TC-L3.
-	Uma máscara binária, é uma representação de uma imagem em que cada pixel assume apenas dois valores: 0 ou 1 \cite{marques1999processamento}.
-	No TC-L3, os pixels do \gls{smt} possuem valores 1 e os demais valores 0.
-	Deste modo, foca-se exatamente na parte da imagem que necessita ser processada.
-	A figura \ref{fig:contornos binario}(b) e \ref{fig:contornos binario}(d) são as máscaras binárias das imagens apresentadas na \ref{fig:contornos binario}(a) e \ref{fig:contornos binario}(c), respectivamente.
+% 	No lado direito da figura \ref{fig:contornos binario}, tem-se as máscaras binárias do \gls{smt} de cada TC-L3.
+% 	Uma máscara binária, é uma representação de uma imagem em que cada pixel assume apenas dois valores: 0 ou 1 \cite{marques1999processamento}.
+% 	No TC-L3, os pixels do \gls{smt} possuem valores 1 e os demais valores 0.
+% 	Deste modo, foca-se exatamente na parte da imagem que necessita ser processada.
+% 	A figura \ref{fig:contornos binario}(b) e \ref{fig:contornos binario}(d) são as máscaras binárias das imagens apresentadas na \ref{fig:contornos binario}(a) e \ref{fig:contornos binario}(c), respectivamente.
 
-% 	\section{Contornos musculares abertos e modelos de forma}
+% % 	\section{Contornos musculares abertos e modelos de forma}
 
-% Os modelos de distribuição de pontos (Cootes et al., 1995) aprendem a variação de uma forma a partir de exemplos. Em L3, Popuri et al. (2016) usaram um prior de forma para o músculo, e Kamiya et al. (2010) o fizeram para o psoas. Melo et al. completam o contorno externo da máscara muscular com um modelo de raio médio e desvio por ângulo, com 200 pontos angulares e 46 formas fechadas. Os pontos fora de k desvios (k = 1,5) são trocados pelos da forma média ou da forma fechada mais próxima, e o contorno é suavizado por interpolação linear. O IoU médio do SAT foi de 93,31% com a forma média, 93,38% com a mais próxima e 93,56% com k = 2,0. Neste projeto, esse modelo serve apenas de linha de base. Marques et al. mostram o uso a jusante: uma cascata SAT → músculo → VAT com superpixels, EDT e XGBoost, em que a máscara prevista de uma etapa entra no fundo da seguinte, com Dice de 0,956, 0,938 e 0,885.
+% % Os modelos de distribuição de pontos (Cootes et al., 1995) aprendem a variação de uma forma a partir de exemplos. Em L3, Popuri et al. (2016) usaram um prior de forma para o músculo, e Kamiya et al. (2010) o fizeram para o psoas. Melo et al. completam o contorno externo da máscara muscular com um modelo de raio médio e desvio por ângulo, com 200 pontos angulares e 46 formas fechadas. Os pontos fora de k desvios (k = 1,5) são trocados pelos da forma média ou da forma fechada mais próxima, e o contorno é suavizado por interpolação linear. O IoU médio do SAT foi de 93,31% com a forma média, 93,38% com a mais próxima e 93,56% com k = 2,0. Neste projeto, esse modelo serve apenas de linha de base. Marques et al. mostram o uso a jusante: uma cascata SAT → músculo → VAT com superpixels, EDT e XGBoost, em que a máscara prevista de uma etapa entra no fundo da seguinte, com Dice de 0,956, 0,938 e 0,885.
 
-\section{Completamento de curvas}
-	Conforme apresenta \citeonline{zhou2012euler}, o complemento de curvas consiste em unir duas pontas de um contorno interrompido cada um com sua orientação.
-	Este problema, geralmente, é subespecificado uma vez que a solução depende de algum critério como a curva ser mais agradável aos olhos humanos ou a curva minimize a distância entre as duas pontas. 
-	Os procedimentos adotados para a reconstrução de curvas também variam bastante.
+% \section{Completamento de curvas}
+% 	Conforme apresenta \citeonline{zhou2012euler}, o complemento de curvas consiste em unir duas pontas de um contorno interrompido cada um com sua orientação.
+% 	Este problema, geralmente, é subespecificado uma vez que a solução depende de algum critério como a curva ser mais agradável aos olhos humanos ou a curva minimize a distância entre as duas pontas. 
+% 	Os procedimentos adotados para a reconstrução de curvas também variam bastante.
 
-	Uma vez que o problema de completar curvas depende de um par de pontos e uma orientação, uma solução que surge naturalmente são as interpolações cúbicas de Hermite
-	\cite{farin1997curveshermite}.
-	Nesse caso, utiliza-se um polinômio de grau 3, que respeite a orientação dada para ligar as duas pontas da curva incompleta.
-	Embora sejam fáceis de serem construídas e implementadas, as interpolações de Hermite nem sempre completam a curva de maneira satisfatória trazendo, em alguns casos,  formas indesejadas devido a magnitude do vetor tangente dado \cite{harary20103d, yong2004geometric}.
+% 	Uma vez que o problema de completar curvas depende de um par de pontos e uma orientação, uma solução que surge naturalmente são as interpolações cúbicas de Hermite
+% 	\cite{farin1997curveshermite}.
+% 	Nesse caso, utiliza-se um polinômio de grau 3, que respeite a orientação dada para ligar as duas pontas da curva incompleta.
+% 	Embora sejam fáceis de serem construídas e implementadas, as interpolações de Hermite nem sempre completam a curva de maneira satisfatória trazendo, em alguns casos,  formas indesejadas devido a magnitude do vetor tangente dado \cite{harary20103d, yong2004geometric}.
 
-	Outra forma de resolver o problema é por meio de biarcos de curvatura quadrática mínima proposto por \cite{ullman1976filling}.
-	Um biarco é uma curva formada por dois arcos circulares consecutivos que se encontram em um ponto intermediário \cite{bolton1975biarc}.
-	Esse ponto de interseção é chamado de ponto de junção.
-	\begin{figure}[h!]
-	\centering
-	\Caption{\label{fig:biarcos} exemplo de construção de um biarco}	
-	\UFCfig{}{
-	    \includegraphics[width=\linewidth]{figuras/biarcos.png}
-	}{
-	    \Fonte{Autoria Própria}
-	}	
-    \end{figure}
-	A figura \ref{fig:biarcos} mostra, de forma simplificada, a construção de um biarco.
-	Na figura \ref{fig:biarcos}(a), a circunferência à esquerda está destacando o arco $P_0G_0$ enquanto na a direita está o arco $P_1G_1$.
-	O ponto de junção das duas é o ponto $J$.
-	Na figura \ref{fig:biarcos}(b) tem-se a curva $P_0P_1$ que é um biarco formado pelos arcos das duas circunferências em que $P_0$ respeita uma tangente inicial $T_0$ e $P_1$ uma tangente final $T_1$.
-	No ponto de junção, os arcos compartilham uma mesma tangente.
+% 	Outra forma de resolver o problema é por meio de biarcos de curvatura quadrática mínima proposto por \cite{ullman1976filling}.
+% 	Um biarco é uma curva formada por dois arcos circulares consecutivos que se encontram em um ponto intermediário \cite{bolton1975biarc}.
+% 	Esse ponto de interseção é chamado de ponto de junção.
+% 	\begin{figure}[h!]
+% 	\centering
+% 	\Caption{\label{fig:biarcos} exemplo de construção de um biarco}	
+% 	\UFCfig{}{
+% 	    \includegraphics[width=\linewidth]{figuras/biarcos.png}
+% 	}{
+% 	    \Fonte{Autoria Própria}
+% 	}	
+%     \end{figure}
+% 	A figura \ref{fig:biarcos} mostra, de forma simplificada, a construção de um biarco.
+% 	Na figura \ref{fig:biarcos}(a), a circunferência à esquerda está destacando o arco $P_0G_0$ enquanto na a direita está o arco $P_1G_1$.
+% 	O ponto de junção das duas é o ponto $J$.
+% 	Na figura \ref{fig:biarcos}(b) tem-se a curva $P_0P_1$ que é um biarco formado pelos arcos das duas circunferências em que $P_0$ respeita uma tangente inicial $T_0$ e $P_1$ uma tangente final $T_1$.
+% 	No ponto de junção, os arcos compartilham uma mesma tangente.
 	
-	Visto que dado dois pontos e suas respectivas tangentes, existem infinitos pares de arcos capazes de conectá-los, pois basta mover o ponto de junção ao longo de uma circunferência específica.
-	Diante disso, o que \citeonline{ullman1976filling} propôs foi escolher o melhor biarco segundo um critério de otimização apresentado por \citeonline{parkinson1991optimal}.
-	Seja $\gamma: I \subset \R \to \R^2$ uma curva
-	\footnote{Exceto em caso de menção contrária, em todo o texto as curvas são diferenciáveis, $i.e$, de classe $C^\infty$}
-	parametrizada pelo comprimento de arco $s$ e $\kappa(s)$ a curvatura local de $\gamma$, define-se como curvatura quadrática, ou energia de deformação, o valor
-	\begin{equation}
-	\label{eq: energia de deformacao}	
-		E(\gamma) = \int_I [k(s)]^2 ds.
-	\end{equation}
-	Se $\gamma$ for um biarco composto pelos arcos $L_1$ e $L_2$, então 
-	\begin{equation}
-	\label{eq:energia_biarco}
-		E(\gamma) = \kappa_1^2L_1 + \kappa_2^2L_2
-	\end{equation}
-	%
-	em que $\kappa_1$ e $\kappa_2$ são as curvaturas de $\gamma$ em $L_1$ e $L_2$, respectivamente.
-	Com isso, o critério adotado é escolher o ponto de junção que minimiza (\ref{eq:energia_biarco}).
+% 	Visto que dado dois pontos e suas respectivas tangentes, existem infinitos pares de arcos capazes de conectá-los, pois basta mover o ponto de junção ao longo de uma circunferência específica.
+% 	Diante disso, o que \citeonline{ullman1976filling} propôs foi escolher o melhor biarco segundo um critério de otimização apresentado por \citeonline{parkinson1991optimal}.
+% 	Seja $\gamma: I \subset \R \to \R^2$ uma curva
+% 	\footnote{Exceto em caso de menção contrária, em todo o texto as curvas são diferenciáveis, $i.e$, de classe $C^\infty$}
+% 	parametrizada pelo comprimento de arco $s$ e $\kappa(s)$ a curvatura local de $\gamma$, define-se como curvatura quadrática, ou energia de deformação, o valor
+% 	\begin{equation}
+% 	\label{eq: energia de deformacao}	
+% 		E(\gamma) = \int_I [k(s)]^2 ds.
+% 	\end{equation}
+% 	Se $\gamma$ for um biarco composto pelos arcos $L_1$ e $L_2$, então 
+% 	\begin{equation}
+% 	\label{eq:energia_biarco}
+% 		E(\gamma) = \kappa_1^2L_1 + \kappa_2^2L_2
+% 	\end{equation}
+% 	%
+% 	em que $\kappa_1$ e $\kappa_2$ são as curvaturas de $\gamma$ em $L_1$ e $L_2$, respectivamente.
+% 	Com isso, o critério adotado é escolher o ponto de junção que minimiza (\ref{eq:energia_biarco}).
 
 
-	% e Knuth (1979) usou splines cúbicas para tipografia. 
-	A energia de deformação produz uma curva extensível (propriedade desejada em \cite{ullman1976filling}), mas não é invariante à escala nem arredondada \cite{horn1983curve,mumford1994elastica}.
-	Assim, a curva gerada muda o formato a depender do \textit{zoom}, dificultando o reconhecimento de objetos com distâncias diferentes, e tende a achatar formas naturalmente redondas, como um círculo.
-	\citeonline{kimia2003euler} argumentam que o funcional de energia que captura a natureza ``mais agradável'' deveria penalizar a variação da curvatura, mas não necessariamente a própria curvatura, como ocorre no modelo de deformação de energia (equação \ref{eq: energia de deformacao}). 
-	Em particular, minimizar a integral do quadrado da derivada da curvatura em relação ao comprimento de arco exige que a curvatura seja linear em relação ao comprimento de arco \cite{zhou2012euler}.
+% 	% e Knuth (1979) usou splines cúbicas para tipografia. 
+% 	A energia de deformação produz uma curva extensível (propriedade desejada em \cite{ullman1976filling}), mas não é invariante à escala nem arredondada \cite{horn1983curve,mumford1994elastica}.
+% 	Assim, a curva gerada muda o formato a depender do \textit{zoom}, dificultando o reconhecimento de objetos com distâncias diferentes, e tende a achatar formas naturalmente redondas, como um círculo.
+% 	\citeonline{kimia2003euler} argumentam que o funcional de energia que captura a natureza ``mais agradável'' deveria penalizar a variação da curvatura, mas não necessariamente a própria curvatura, como ocorre no modelo de deformação de energia (equação \ref{eq: energia de deformacao}). 
+% 	Em particular, minimizar a integral do quadrado da derivada da curvatura em relação ao comprimento de arco exige que a curvatura seja linear em relação ao comprimento de arco \cite{zhou2012euler}.
 
-\section{Splines de arcos de Euler}
-	Considerando uma função linear $\kappa: \R \to \R$ definida por $\kappa(s) = 1 + s$, pelo teorema fundamental das curvas planas \cite{curvasplanas2020} é possível determinar uma única curva $\gamma$ em $s$ cuja a função de curvatura é $\kappa$.
-	Essa curva é chamada de Espiral de Cornu ou Curva de Euler ( figura \ref{fig:espiral_euler}) e descrita por $\gamma(C(t), S(t))$ tal que
-	\begin{equation}
-		\label{eq:fresnel1}
-		C(t) =  \int_0^t \cos\left(\dfrac{\pi u^2}{2}\right)du
-	\end{equation}
-	e 
-	\begin{equation}
-		\label{eq:fresnel2}
-		S(t) =  \int_0^t \sin\left(\dfrac{\pi u^2}{2}\right)du
-	\end{equation}
-		\begin{figure}[h!]
-	\centering
-	\Caption{\label{fig:espiral_euler} Traço do Espiral de Euler}	
-	\UFCfig{}{
-	    \fbox{\includegraphics[width=0.7\linewidth]{figuras/espiral_euler.png}}
-	}{
-	    \Fonte{Autoria Própria}
-	}	
-    \end{figure}
+% \section{Splines de arcos de Euler}
+% 	Considerando uma função linear $\kappa: \R \to \R$ definida por $\kappa(s) = 1 + s$, pelo teorema fundamental das curvas planas \cite{curvasplanas2020} é possível determinar uma única curva $\gamma$ em $s$ cuja a função de curvatura é $\kappa$.
+% 	Essa curva é chamada de Espiral de Cornu ou Curva de Euler ( figura \ref{fig:espiral_euler}) e descrita por $\gamma(C(t), S(t))$ tal que
+% 	\begin{equation}
+% 		\label{eq:fresnel1}
+% 		C(t) =  \int_0^t \cos\left(\dfrac{\pi u^2}{2}\right)du
+% 	\end{equation}
+% 	e 
+% 	\begin{equation}
+% 		\label{eq:fresnel2}
+% 		S(t) =  \int_0^t \sin\left(\dfrac{\pi u^2}{2}\right)du
+% 	\end{equation}
+% 		\begin{figure}[h!]
+% 	\centering
+% 	\Caption{\label{fig:espiral_euler} Traço do Espiral de Euler}	
+% 	\UFCfig{}{
+% 	    \fbox{\includegraphics[width=0.7\linewidth]{figuras/espiral_euler.png}}
+% 	}{
+% 	    \Fonte{Autoria Própria}
+% 	}	
+%     \end{figure}
 	
-	Estudos psicofísicos indicam que a Espiral de Euler se aproxima do modo como a visão humana completa contornos \cite{singh2005visual}.
-	O trabalho de \citeonline{kimia2003euler} mostra que essas curvas apresentam um bom comportamento para o complemento de imagens por meio da interporlação.
-	Uma vez que seu cálculo exige integrais de Fresnel (equações (\ref{eq:fresnel1}) e (\ref{eq:fresnel2})) e otimização numérica.
-	Diante disso, o método exposto por \citeonline{kimia2003euler} pode falhar e não tocar o ponto final. 
-	\citeonline{walton2008improved} simplificaram a solução e mostraram convergência em poucas iterações, mas o método tem limite no intervalo de ângulos aceitos. 
-	% Harary e Tal (2012) estenderam a espiral a 3D.
+% 	Estudos psicofísicos indicam que a Espiral de Euler se aproxima do modo como a visão humana completa contornos \cite{singh2005visual}.
+% 	O trabalho de \citeonline{kimia2003euler} mostra que essas curvas apresentam um bom comportamento para o complemento de imagens por meio da interporlação.
+% 	Uma vez que seu cálculo exige integrais de Fresnel (equações (\ref{eq:fresnel1}) e (\ref{eq:fresnel2})) e otimização numérica.
+% 	Diante disso, o método exposto por \citeonline{kimia2003euler} pode falhar e não tocar o ponto final. 
+% 	\citeonline{walton2008improved} simplificaram a solução e mostraram convergência em poucas iterações, mas o método tem limite no intervalo de ângulos aceitos. 
+% 	% Harary e Tal (2012) estenderam a espiral a 3D.
 
-	\citeonline{zhou2012euler} substituem cada ponto da espiral de Euler por um arco. 
-	A \gls{eas} tem arcos de mesmo comprimento, junções com continuidade de tangente $(G^1)$, que é a continuidade da tangente, e curvatura que varia linearmente de um arco ao seguinte. 
-	Ela é definida por seis parâmetros e é invariante a translação, rotação e escala \cite{zhou2012euler}.
-	Pode ser convertida em NURBS quadrática, o que a torna compatível com sistemas de CAD. 
-	Com o número de arcos crescendo, converge para a espiral de Euler. 
-	O algoritmo minimiza, em duas variáveis (comprimento do arco e curvatura inicial), a perturbação dos comprimentos dos arcos necessária para interpolar exatamente os dois pares ponto-orientação.
-	\begin{figure}[h!]
-	\centering
-	\Caption{\label{fig:exemplos} Complementação de Curvas usando \gls{eas}}	
-	\UFCfig{}{
-	    \fbox{\includegraphics[width=0.8\linewidth]{figuras/exemplos.png}}
-	}{
-	    \Fonte{\cite{zhou2012euler}}
-	}	
-    \end{figure} 
+% 	\citeonline{zhou2012euler} substituem cada ponto da espiral de Euler por um arco. 
+% 	A \gls{eas} tem arcos de mesmo comprimento, junções com continuidade de tangente $(G^1)$, que é a continuidade da tangente, e curvatura que varia linearmente de um arco ao seguinte. 
+% 	Ela é definida por seis parâmetros e é invariante a translação, rotação e escala \cite{zhou2012euler}.
+% 	Pode ser convertida em NURBS quadrática, o que a torna compatível com sistemas de CAD. 
+% 	Com o número de arcos crescendo, converge para a espiral de Euler. 
+% 	O algoritmo minimiza, em duas variáveis (comprimento do arco e curvatura inicial), a perturbação dos comprimentos dos arcos necessária para interpolar exatamente os dois pares ponto-orientação.
+% 	\begin{figure}[h!]
+% 	\centering
+% 	\Caption{\label{fig:exemplos} Complementação de Curvas usando \gls{eas}}	
+% 	\UFCfig{}{
+% 	    \fbox{\includegraphics[width=0.8\linewidth]{figuras/exemplos.png}}
+% 	}{
+% 	    \Fonte{\cite{zhou2012euler}}
+% 	}	
+%     \end{figure} 
 
-	Os autores deixam em aberto a existência e a unicidade da \gls{eas} para dois pares dados e testam em imagens naturais e oclusores sintéticos.
-	Na figura \ref{fig:exemplos}, são mostradas algumas imagens em que na oclusão (borrão em branco) foi realizada o complemento do contorno por meio do \gls{eas}, estando representado pela linha em magenta.
+% 	Os autores deixam em aberto a existência e a unicidade da \gls{eas} para dois pares dados e testam em imagens naturais e oclusores sintéticos.
+% 	Na figura \ref{fig:exemplos}, são mostradas algumas imagens em que na oclusão (borrão em branco) foi realizada o complemento do contorno por meio do \gls{eas}, estando representado pela linha em magenta.
 
-% Curvatura em segmentação e completamento
-% 	Não há consenso sobre o melhor critério de completamento de curvas (Barnea e Ben-Shahar, 2018). Shekhovtsov, Kohli e Rother (2012) usam um prior de curvatura em um campo aleatório de Markov para segmentar e preencher formas. Xu, Collins e Singh (2013) empregam segmentos de espiral de Euler para unir pedaços de contorno em segmentação interativa de imagens naturais, com restrições topológicas. Uma busca preliminar não os encontrou aplicados a TC abdominal.
+% % Curvatura em segmentação e completamento
+% % 	Não há consenso sobre o melhor critério de completamento de curvas (Barnea e Ben-Shahar, 2018). Shekhovtsov, Kohli e Rother (2012) usam um prior de curvatura em um campo aleatório de Markov para segmentar e preencher formas. Xu, Collins e Singh (2013) empregam segmentos de espiral de Euler para unir pedaços de contorno em segmentação interativa de imagens naturais, com restrições topológicas. Uma busca preliminar não os encontrou aplicados a TC abdominal.
 
-\section{Lacuna}
-	A literatura reúne completamento de curvas com espirais de Euler, modelos de forma para o músculo e o fechamento de contornos como problema de segmentação, mas uma busca preliminar não identificou aplicação das \gls{eas} ou da espiral de Euler a contornos musculares de TC-L3, nem uma medida de até que tamanho de falha uma curva puramente geométrica basta. 
-	Isso precisa ser confirmado por revisão sistemática nas bases como PubMed, Scopus e IEEE Xplore.
+% \section{Lacuna}
+% 	A literatura reúne completamento de curvas com espirais de Euler, modelos de forma para o músculo e o fechamento de contornos como problema de segmentação, mas uma busca preliminar não identificou aplicação das \gls{eas} ou da espiral de Euler a contornos musculares de TC-L3, nem uma medida de até que tamanho de falha uma curva puramente geométrica basta. 
+% 	Isso precisa ser confirmado por revisão sistemática nas bases como PubMed, Scopus e IEEE Xplore.
