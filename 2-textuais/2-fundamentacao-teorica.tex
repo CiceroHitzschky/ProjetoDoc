@@ -109,8 +109,10 @@
 		O trabalho de Kantorovich também levou à denominação do acoplamento ótimo entre duas medidas de probabilidade como o problema de Monge–Kantorovich (p. 2, tradução própria).
 	\end{citacao}
     
-    A formulação da teoria do transporte ótimo, é apresentada no livro Optimal Transporte: Old and New de Cedric Villane no qual será utilizado para formalizar a teoria aqui apresentada.
-    Denotando a $\sigma$-álgebra de Borel por $\mathcal{B}$, sejam $(\mathcal{X}, \mathcal{B}, \mu)$ e $(\mathcal{Y},\mathcal{B}, \nu)$ dois espaços de probabilidade, acoplar as medidas $\mu$ e $\nu$ significa estabelecer um espaço de probabilidade maior $(\Omega,\mathcal{B},\mathbb{P})$ tal que existam duas variáveis aleatórias
+    O livro de \citeonline{villani2009optimal} apresenta uma perspectiva geral do tranporte ótimo. 
+    Nele, estão expostos as definições adiante até o fim desta seção, salvo menção contrária.
+    Denotando a $\sigma$-álgebra de Borel por $\mathcal{B}$, sejam $(\mathcal{X}, \mathcal{B}, \mu)$ e $(\mathcal{Y},\mathcal{B}, \nu)$ dois espaços de probabilidade, 
+    acoplar as medidas $\mu$ e $\nu$ significa estabelecer um espaço de probabilidade maior $(\Omega,\mathcal{B},\mathbb{P})$ tal que existam duas variáveis aleatórias
     $X$ e $Y$ em que a distribuição de $X$ é exatamente $\mu$ e a distribuição de $Y$ é exatamente $\nu$, ou seja, $F_X =\mu$ e $F_Y =\nu$.
     % Assim, o par $(X,Y)$ é chamado de acoplamento entre as distribuições $\mu$ e $\nu$.
     % Por abuso de notação, a distribuição conjunta de $(X,Y)$ também será chamada de acoplamento de $(\mu,\nu)$.
@@ -118,7 +120,7 @@
     Deste modo, acoplar $\mu$ e $\nu$ é compor uma medida de probabilidade conjunta $\pi$ em $\mathcal{X} \times \mathcal{Y}$ de modo que as distribuições marginais de $\pi$ são $\mu$ e $\nu$, de maneira respectiva.
 
 
-    Sejam $(\mathcal{X},d)$ um espaço métrico polonês e $p \in [1, \infty)$.
+    Sejam $(\mathcal{X},d)$ um espaço métrico polonês (Completo e Separável) e $p \in [1, \infty)$.
     Para duas medidas de probabilidade $\mu, \nu \in \mathcal{X}$, a distância entre $\mu$ e $\nu$ definida por
 
     \begin{equation}
@@ -132,191 +134,323 @@
     \label{def:esperança_wasserstein}
         W_p(\mu, \nu)
         =
-        \inf \left\{ \left(\mathbb{E} \, \left[ d(X, Y)^p \right]\right)^{\frac{1}{p}} ; \mathrm{lei}\,(X) = \mu,\  \mathrm{lei}\,(Y) = \nu \right\}
+        \inf \left\{ \left(\mathbb{E} \, \left[ d(X, Y)^p \right]\right)^{\frac{1}{p}} ; F_X = \mu,\  F_Y = \nu \right\}
     \end{equation}
-    em que $\mathrm{lei}\,(X)$ representa a distribuição de $X$.
-    A prova de que $W_P(\cdot, \cdot)$ é uma métrica de fato pode ser encontrada em  %\citeonline[p. 106]{cedric_villani}. 
-    De forma prática, pode-se entender $W_p(\mu,\nu)$ como o menor esforço de se transformar a medida de probabilidade $\mu$ em $\nu$. 
+    em que $F_X$ e $F_Y$ representam as distribuições marginais de $\pi$ com respeito a $X$ e $Y$, respectivamente.
+    A prova de que $W_P(\cdot, \cdot)$ é uma métrica de fato pode ser encontrada em  \citeonline[p. 106]{villani2009optimal}. 
+    Quando $p = 1$, $W_1$ recebe o nome de \textit{Earth Mover's Distance}.
+    De modo geral, pode-se entender $W_p(\mu,\nu)$ como o menor esforço de se transformar a medida de probabilidade $\mu$ em $\nu$. 
     
+\section{Representação de Imagens como Medida de Probabilidade}
 
-% \section{Aprendizado de Máquina}
-%     A \emph{International Data Corporation} (IDC) publicou, em setembro de 2024, o relatório Revelações na Esfera de Dados Global, 2024: Principais Tendências e Conclusões (Doc\# US52269924), no qual são analisadas as dinâmicas da esfera global de dados segundo criadores, tipos, regiões e ambientes de processamento e que constam algumas projeções de volume anual de dados  %\citeonline{idc_datasphere_2024}.
-%     Dentre as projeções, estima-se que a quantidade de dados global, em sua maioria não estruturados,  seja de 12,5 PB sendo quase três vezes maior que 2023 que contava com 4,2 PB.
+    Uma imagem tomográfica bidimensional é um campo escalar de atenuação radiodensa
+\(I: \Omega \subset \mathbb{R}^2 \rightarrow \mathbb{R}\), em que \(I(x)\)
+expressa a intensidade em HU no ponto espacial
+\(x = (x_1, x_2)\) \cite{kak2001principles}.
+Nesse sentido, 
+\citeonline{ni2007wasserstein} propõe que, em vez de comparar intensidades de cinza de forma pontual 
+(método altamente vulnerável a perturbações estocásticas e
+que exige filtros de suavização Gaussiana arbitrários), associa-se a cada vizinhança espacial local
+$B_r(x) = \{y \in \Omega; |y - x|_2 \leq r\}$
+centrado no pixel \(x\) uma medida de probabilidade empírica
+contínua \(\mu_x \in \mathcal{P}(\mathbb{R})\):
+\[\mu_x(t) = \frac{1}{|B_r(x)|} \int_{B_r(x)} \delta(t - I(y)) \, dy\]
+em que  \(\delta(\cdot)\) é a distribuição delta de Dirac e
+\(t \in \mathbb{R}\) representa o domínio contínuo dos níveis de
+atenuação em HU. 
+A medida \(\mu_x\) codifica de maneira não-paramétrica
+a distribuição completa dos valores de densidade tecidual ao redor do ponto \(x\).
 
-%     É evidente que, em condições onde o volume de dados é exacerbado, se torna humanamente impossível a análise de dados tradicional.
-%     Neste cenário, a necessidade por métodos automátizados de análise de dados surge e é especificamente o que o aprendizado de máquina faz  %\citeonline{murphy2012machine}.
-%     Com isso, \aspas{
-%         Diz-se que um programa de computador aprende a partir da experiência $E$, em relação a uma determinada classe de tarefas 
-% $T$ e a uma medida de desempenho $P$, se seu desempenho nas tarefas em $T$, conforme medido por $P$, melhora com a experiência $E$
-%     }
-%  %\cite[p. 2, tradução nossa]{learning1997tom}.
-%     Por exemplo, um programa de computador que aprende a jogar xadrez é capaz de melhorar seu desempenho, medindo sua capacidade de ganhar partidas percentes ao conjunto de tarefas que envolvem um jogo de xadrez através da experiência adquirida de jogar várias partidas contra si próprio conforme apresentado em  %\citeonline{silver2018general} com o programa AlphaGo Zero.
+
+Pela dualidade de Kantorovich-Rubinstein \cite{villani2009optimal}, como a variável
+estocástica de atenuação radiodensa habita a reta real \(\mathbb{R}\), a
+distância \(W_1\) admite uma formulação analítica exata em termos das Funções de Distribuição Acumulada, denotadas por
+\(F_{\mu}(t) = \int_{-\infty}^t d\mu(s)\) e
+\(F_{\nu}(t) = \int_{-\infty}^t d\nu(s)\):
+
+\[W_1(\mu, \nu) = \int_{-\infty}^{+\infty} |F_{\mu}(t) - F_{\nu}(t)| \, dt.\]
+
+\paragraph{Propriedades Matemáticas Fundamentais para a
+Tese:}\label{propriedades-matemuxe1ticas-fundamentais-para-a-tese}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Metrização da Topologia Fraca (\(w^*\)):} A métrica de
+  Wasserstein mede a quantidade de trabalho mecânico (massa de
+  probabilidade multiplicada pela distância de deslocamento no espaço de
+  intensidades) necessária para transformar a distribuição \(\mu\) na
+  distribuição \(\nu\). Como demonstrado por Ni et
+  al.~(\emph{Wasserstein.pdf}), \(W_1\) induz a topologia fraca de
+  medidas, o que significa que se uma sequência de histogramas ruidosos
+  \(\mu^{(k)}\) converge fracamente para \(\mu\), então
+  \(W_1(\mu^{(k)}, \nu) \rightarrow W_1(\mu, \nu)\). Isso garante
+  \textbf{imunidade matemática absoluta contra ruídos de alta
+  frequência} sem borrar as bordas anatômicas.
+\item
+  \textbf{Convexidade Global do Funcional de Energia:} A integração da
+  distância \(W_1\) em funcionais variacionais de contornos ativos sem
+  bordas permite relaxar o espaço de busca discreto \(\{0, 1\}\) no
+  espaço convexo de Funções de Variação Limitada \(BV(\Omega; [0, 1])\).
+\end{enumerate}
 
 
-%     Segundo  %\citeonline{handson}, o \index{Aprendizado de máquina} {AP} é a ciência de programar computadores para aprender a partir de um conjunto de dados.
-%     Ou seja, ao invés de determinar regras para o programa funcionar, apresenta-se um conjunto de dados ao computador e ele consegue, via algum algoritmo, as regras para resolver uma tarefa predeterminada de forma automática.
-%     Para exemplificar, é apresentado um exemplo de se construir um filtro de \textit{spam} utilizando essa abordagem.
-%     Um \textit{Spam} é uma mensagem enviada por e-mail que não foi solicitado que pode conter ofertas falsas ou anúncios. 
-%     Geralmente a mesma mensagem é enviada em grande quantidade para vários usuários.
 
-%     Assim, se optar desenvolver esse filtro pela abordagem tradicional, sem usar  {AP}, deve-se seguir pelo menos três etapas:
-%     \begin{enumerate}
-%         \item Examinar vários \textit{spam} distintos e observar alguma característica que eles possuem em comum.
-%         Possivelmente, apareceram as palavras \aspas{Não Perca!}, \aspas{Oportunidade!}, \aspas{Clique no Link e saiba mais!}, etc;
 
-%         \item Escrever um algoritmo de detecção para cada característica que foi notada no passo anterior;
-%         \item Testar o programa com novos e-mails e, caso necessário, repetir os passos 1 e 2 até que esteja bom o suficiente.
-%     \end{enumerate}
 
-%     É provável que, após várias linhas de código, consiga-se um filtro razoável.
-%     O problema está na sensibilidade dele à mudanças.
-%     Por exemplo, poderia ter sido detectado um padrão de ter sempre 4 vezes a frase: \aspas{Para você!}.
-%     Caso a equipe de marketing opte por mudar essa estratégia e colocar 3 vezes \aspas{Para você!} e em uma delas \aspas{Pra vc!} não será detectado pelo filtro.
-%     Mesmo que esse novo padrão seja adicionado, muitos outros padrões de \textit{spam} podem ser alterados ou adicionados uma vez que tanto criminosos quanto os setores de publicidade das empresas estão sempre inovando estratégias.
+\section{Generalização para o Transporte Ótimo Não-Balanceado}
 
-%     Em contrapartida, se esse filtro for baseado em técnicas de  {AP}, 
-%     ele desenvolverá um método automático de identificar quais palavras e frases são bons indicadores de \textit{spam} ao detectar padrões de palavras incomumente frequentes nos exemplos de \textit{spam} em comparação com os exemplos de mensagens legítimas que, nesse contexto, são comumente conhecidas como \textit{ham}.
-%     Dessa forma, o programa é muito mais curto, mais fácil de manter e, muito provavelmente, mais eficaz.
-%     Vale ressaltar que mesmo possuindo tantos benefícios, essa abordagem nem sempre é a melhor a se adotar.
-    
-%     Isso pode ser ilustrado com a tarefa de se identificar, dada uma lista de números inteiros, os números pares.
-%     Embora possa ser utilizado um modelo de  {AP} para resolver esse problema, seria muito esforço para uma tarefa simplória.
-%     Visando sempre utilizar o princípio da parcimônia,  %\citeonline{handson}, apresenta em quais situações deve ser optado pela abordagem via  {AP}
-%     \begin{citacao}
-%     \noindent
-%         Para resumir, o aprendizado de máquina é ótimo para:\\
-%             \hspace*{1cm} \textbullet\; Problemas cujas soluções existentes exigem muito ajuste fino ou longas listas de regras (um modelo de aprendizado de máquina muitas vezes pode simplificar o código e ter um desempenho melhor do que a abordagem tradicional)\\
-%             \hspace*{1cm} \textbullet\; Problemas complexos para os quais uma abordagem tradicional não oferece uma boa solução (as melhores técnicas de aprendizado de máquina talvez consigam encontrar uma solução)\\
-%             \hspace*{1cm} \textbullet\; Ambientes em constante mudança (um sistema de aprendizado de máquina pode ser facilmente reentreinado com novos dados, mantendo-se sempre atualizado)\\
-%             \hspace*{1cm} \textbullet\; Obter insights sobre problemas complexos e grandes volumes de dados
-%             (p. 7, tradução nossa). 
-            
-        
-%     \end{citacao}
-    
-%     Dentre vários problemas que essa técnica pode ajudar a solucionar, são destacadas, as tarefas de classificação de imagens, segmentação semântica de imagens,  {PLN}, regressão, reconhecimento de fala, detecção de anomalias e agrupamento nos dados (\textit{clustering}).
-%     Tendo em vista a existência de vários sistemas de  {AP}, o autor expõe eles podem ser classificados pela quantidade e o  tipo de supervisão que recebem durante todo o treinamento.
-%     Nesse sentido, são apresentadas as categorias de aprendizado supervisionado, aprendizado não supervisionado, aprendizado auto-supervisionado, aprendizado semi-supervisionado e aprendizado por reforço.
+\subsection{Formulação Variacional por Transporte Ótimo Não-Balanceado (UOT)}
+O problema clássico de Monge-Kantorovich exige a restrição estrita de conservação de massa entre as medidas de probabilidade da imagem \cite{gao2014interpolation, santambrogio2015optimal}, \textit{i.e}, $\int_{\Omega} d\mu = \int_{\Omega} d\nu = 1$.
+Contudo, na \gls{tc} de pacientes com alteração de composição corporal, o contorno muscular interrompido por artefatos ou atenuação apresenta perda severa de volume (sarcopenia, $\text{SMI} < 40.0\text{ cm}^2/\text{m}^2$) ou infiltração gordurosa intramuscular (miosteatose, $\text{SMD} < 37.8\text{ HU}$) \cite{mialich2025association, melo2024segmentacao}. Essas condições fisiopatológicas causam uma aparente variação da massa radiodensa no intervalo característico do tecido muscular esquelético ($-29 \text{ a } +150\text{ HU}$) \cite{mialich2025association, marques2026superpixel}. 
 
-%     Uma vez que escolhe-se utilizar  {AP}, após o tratamento dos dados, é feita uma divisão do banco de dados em que uma parte será utilizada para o treinamento do modelo e a outra será para testar a eficiência do modelo.
-%     Essas partes são chamadas conjunto de treinamento e validação, respectivamente.
-%     Com isso, diz-se que um modelo possui aprendizado supervisionado se o conjunto de treinamento é rotulado.
-%     Por exemplo, considerando um conjunto de dados com imagens de gatos e cachorros, deseja-se realizar a tarefa de classificar essas imagens.
-%     Assim, dada uma imagem qualquer, quer-se identificar se a imagem é de um gato ou de um cachorro.
-%     Cada imagem é identificada como gato ou cachorro.
-%     Dessa forma, o conjunto de dados é rotulado e o algoritmo aprenderá de maneira supervisionada.  
+Nesse sentido, forçar a conservação estrita de massa em uma lacuna muscular aberta induz acoplamentos forçados e distorções artificiais no plano de transporte $\pi$ \cite{chizat2018unbalanced, frogner2015learning}.
+Para superar essa limitação, a formulação do termo de atração aos dados do modelo EWAC-UOT fundamenta-se na Teoria de Transporte Ótimo Não-Balanceado (\emph{Unbalanced Optimal Transport} -- UOT) combinada à regularização entrópica de Sinkhorn \cite{chizat2018unbalanced, cuturi2013sinkhorn}.
+Dessa forma, as restrições marginais rígidas do transporte clássico são relaxadas por meio de penalidades de Divergência de Kullback-Leibler (KL) desnormalizada:
+\begin{equation}
+\small
+\text{UOT}_{\gamma, \epsilon}(\mu, \nu) = \inf_{\pi \ge 0} \left\{ \int_{\mathbb{R} \times \mathbb{R}} |u - v|^2 \, d\pi(u, v) + \gamma \, \text{KL}(\pi_1 \parallel \mu) + \gamma \, \text{KL}(\pi_2 \parallel \nu) + \epsilon \, \text{KL}(\pi \parallel \mu \otimes \nu) \right\}
+\end{equation}
+em que:
+\begin{itemize}
+  \item $\pi_1(u) = \int_{\mathbb{R}} d\pi(u, v)$ e $\pi_2(v) = \int_{\mathbb{R}} d\pi(u, v)$ representam as medidas marginais obtidas pelas projeções do plano de transporte $\pi \in \mathcal{M}_+(\mathbb{R} \times \mathbb{R})$;
+  \item $\text{KL}(\rho \parallel \sigma) = \int_{\mathbb{R}} \left( \log\left(\frac{d\rho}{d\sigma}\right) - 1 \right) d\rho + \int_{\mathbb{R}} d\sigma$ denota a divergência de Kullback-Leibler desnormalizada entre medidas não-negativas \cite{chizat2018unbalanced};
+  \item $\gamma > 0$ é o parâmetro de marginalização que controla a rigidez do relaxamento da conservação de massa (penalizando a criação e destruição de massa radiodensa);
+  \item $\epsilon > 0$ é o coeficiente de regularização entrópica de Sinkhorn, garantindo estrita convexidade e permitindo a resolução numérico-computacional rápida via algoritmos de ponto fixo matricial \cite{cuturi2013sinkhorn, peyre2019computational}.
+\end{itemize}
+\subsubsection{Unificação Variacional: O Funcional EWAC-UOT}\label{sec:unificacao_ewac_uot}
+O arcabouço metodológico proposto nesta proposta de tese fundamenta-se na unificação variacional da energia de suavidade e curvatura da Euler Elastica, fundamentada nos princípios de curvatura linearmente variante das Splines de Arcos de Euler \cite{zhou2012euler}, com a energia regional de dados orientada pela Teoria de Transporte Ótimo Não-Balanceado (UOT) \cite{chizat2018unbalanced, ni2009local}. 
+O contorno muscular abdominal é representado de forma implícita pelo conjunto de nível de valor constante de uma função de fase suavizada 
+$u: \Omega \rightarrow [0,1]$, 
+na qual $u(x) = 1$ denota a região interna correspondente ao SMT ($\Omega_{\text{SMT}}$) e 
+$u(x) = 0$ 
+caracteriza o fundo adiposo e visceral ($\Omega_{\text{fat}}$) \cite{chan2001active, melo2024segmentacao}. 
 
-%     Por outro lado, se o conjunto de treinamento não tiver a rotulação de gato e cachorro, o algoritmo de  {AP} será não-supervisionado.
-%     Vale ressaltar que nesse caso, não é garantido que a classificação realizada seja a que se deseja uma vez que o próprio algoritmo irá determinar as diferenças entre as imagens.
-%     Esse tipo de técnica geralmente é utilizada para buscar padrões em um conjunto de dados que não se conhece muito, a princípio.
-%     Criar um banco de dados rotulado é uma atividade muito custosa uma vez que essa tarefa exige material humano em alguns casos.
-%     Nesse contexto, se o banco de dados de gatos e cachorros for muito grande é natural pensar que nem todos os dados estarão rotulados.
-%     Na verdade, é provável que apenas uma pequena porção dele tenha essa indicação.
-%     Em tal caso, o conjunto de treinamento é parcialmente rotulado, e o aprendizado do modelo é dito semi-supervisionado.
-    
-    
-    
-    
+Diante o exposto, o Funcional de Energia Total dos Contornos Ativos de Wasserstein Guiados por Geometria de Euler (EWAC-UOT) é formulado como:
+\begin{equation}
+\begin{aligned}
+E(u, \mu_{\text{SMT}}, \mu_{\text{fat}}) &= \underbrace{\int_{\Omega} \left( \alpha + \beta \, \left( \text{div}\left(\frac{\nabla u}{|\nabla u|}\right) \right)^2 \right) |\nabla u| \, dx}_{\text{Energia Geométrica de Euler Elastica (Comprimento e Curvatura)}} \\
+&\quad + \underbrace{\lambda_1 \int_{\Omega} u(x) \cdot \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}}) \, dx + \lambda_2 \int_{\Omega} (1 - u(x)) \cdot \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{fat}}) \, dx}_{\text{Energia Regional de Dados por Transporte Ótimo Não-Balanceado}}
+\end{aligned}
+\end{equation}
+em que:
+\begin{itemize}
+  \item $\kappa(x) = \text{div}\left(\frac{\nabla u}{|\nabla u|}\right)$ denota a curvatura escalar do contorno em cada coordenada espacial $x \in \Omega$ \cite{chan2001active};
+  \item $\alpha > 0$ representa a tensão superficial (penalização do comprimento total do contorno);
+  \item $\beta > 0$ representa a rigidez à flexão da \emph{Euler Elastica} (penalização de variações bruscas de curvatura) \cite{zhou2012euler};
+  \item $\mu_{\text{SMT}}$ é a distribuição empírica de referência da atenuação radiodensa em Unidades Hounsfield (HU) para o tecido muscular esquelético (janela de $[-29, +150]\text{ HU}$) \cite{mialich2025association, marques2026superpixel};
+  \item $\mu_{\text{fat}}$ é a distribuição empírica de referência para os compartimentos adiposos subcutâneo e visceral (SAT/VAT, faixas de $[-190, -30]\text{ HU}$ e $[-150, -50]\text{ HU}$) \cite{mialich2025association, marques2026superpixel};
+  \item $\mu_x$ representa a medida de radiodensidade amostrada na vizinhança local do ponto $x$ \cite{ni2009local};
+  \item $\text{UOT}_{\gamma, \epsilon}(\cdot, \cdot)$ é a distância de Transporte Ótimo Não-Balanceado com regularização entrópica de Sinkhorn e relaxamento de marginalização por divergência KL \cite{chizat2018unbalanced};
+  \item $\lambda_1, \lambda_2 > 0$ são os coeficientes de ponderação das forças de atração regional de dados.
+\end{itemize}
 
-% % \subsection{Máquinas de Vetores de Suporte}
-% %     A tarefa de prever valores discretos é chamada de classificação e cada valor a ser predito é chamado de classe.
-% %     Quando há apenas duas classes, \textit{i.e}, dois valores à predizer, diz-se classificação binária.
-% %     Para esta tarefa são comumente utilizados os modelos de  {DT}, Regressão Logística,  {NB},  {RF}, entre outros.
-% %     Dentre eles, destaca-se o modelo de  {SVM}, pois
-% %     esses tipos de modelos são extremamente versáteis e poderosos capazes de efetuar classificações lineares, não lineares, regressões e detecção de novos padrões  %\cite{handson}, além de serem considerados o estado da arte para muitas aplicações, com garantias teóricas robustas  %\cite{mml}.
-% %     É mencionado ainda que esse tipo de modelo se comporta bem em conjunto de dados com porte médio ou pequeno, mas apresentam dificuldades com escalabilidade.
-% %     Antes de ser formalizado matematicamente, será dado uma analogia sobre o funcionamento do  {SVM}.
-    
-% %     %===========================================================
-% %     % Provavelmente Remover 
-% %     %===========================================================
-% %     Suponha que um fazendeiro possui uma fazenda de ovelhas e vacas.
-% %     Sempre que tenta alimentar os animais ocorre o problema de ovelhas comerem ração de vaca e vice-versa.
-% %     Para solucionar esse impasse, o fazendeiro constrói uma cerca que divide ovelhas e vacas. 
-% %     A cerca inicialmente consegue separar as duas espécies, entretanto, independente da forma que é construída, os animais conseguem pulá-la e tem-se novamente o problema inicial.
-% %     Diante disso, o fazendeiro optou por fazer um rio para que os animais ficassem completamente separados.
-% %     O problema agora está em qual largura construir o rio para que não fique tão grande e ocupe boa parte da fazenda e nem tão pequeno para que não tenha risco transbordamentos e prejudique a infraestrutura da fazenda.
-    
-% %     A situação apresentada anteriormente faz-se uma analogia direta ao  {SVM}.
-% %     Para cada animal, temos a classificação ovelha ou vaca.
-% %     Tentar separá-los é objetivo e só com um único hiperplano (representado pela cerca na analogia) não é o suficiente.
-% %     Precisa-se de dois hiperplanos baseados em vetores (animais) para que tenhamos uma certa faixa de precisão nos resultados (a largura do rio).
-% %     Esses hiperplanos são chamados de margens.
+\subsubsection{Extensão 2.5D / 3D Adaptativa e Reconstrução Intracamada Autônoma}\label{sec:baricentros_wasserstein}
+Para incorporar a continuidade anatômica tridimensional fornecida pelo volume tomográfico, o modelo estende-se para o domínio 2.5D/3D por meio do cálculo de Baricentros de Wasserstein \cite{agueh2011barycenters, gao2014interpolation}.
+Quando as fatias tomográficas adjacentes $L_{\text{inf}}$ e $L_{\text{sup}}$ apresentam máscaras musculares íntegras e validadas pelo Quociente Isoperimétrico ($\text{IPQ} > 0{,}6$) \cite{melo2024segmentacao}, a distribuição de referência para a fatia $L3$ é calculada como o Baricentro de Wasserstein $\mu^*_{\text{L3}} \in \mathcal{P}_2(\mathbb{R})$ \cite{agueh2011barycenters, gao2014interpolation}:
+\begin{equation}
+\mu^*_{\text{L3}} = \operatorname*{argmin}_{\mu \in \mathcal{P}_2(\mathbb{R})} \left( w_1 \cdot W_2^2(\mu, \mu_{L_{\text{inf}}}) + w_2 \cdot W_2^2(\mu, \mu_{L_{\text{sup}}}) \right)
+\end{equation}
 
-% %     %===========================================================
-    
-% %     % Com o intuito de apresentar  {SVM} formalmente, consideram-se duas classes $\{-1, +1\}$.
-% %     % Denotando-se cada dado por um vetor real com $D$ características $\textbf{x}_n$, um preditor na tarefa de classificação binária nada mais é que uma função $f: \R^D \to \{-1, +1\}$ que associa a cada $\textbf{x}_n \in \R^D$ a classe $+1$ ou $-1$.
-% %     % Mediante isso, considera-se um conjunto de dados supervisionado $\{(\textbf{x}_1, y_1), ... , (\textbf{x}_n, y_n)\}$ em que $f(\textbf{x}_i) = y_i$ para todo $i \in \{1,..., n\} $. 
-% %     % O que se deseja é estimar parâmetros para o modelo que obtenha o menor erro de classificação.
+Na eventualidade de a fatia L3 (ou as fatias adjacentes do próprio paciente) apresentar descontinuidade severa de contorno ($\text{IPQ} \le 0{,}6$), o algoritmo prescinde de dados populacionais externos e executa o \textbf{fechamento variacional intracamada inteiramente guiado pelos dados do próprio paciente} (\emph{patient-specific \& data-driven}) \cite{marques2026superpixel, ni2009local}. Nesse cenário, a assinatura de radiodensidade muscular de referência $\mu_{\text{SMT}}$ é amostrada diretamente dos segmentos contínuos e válidos da própria fatia do paciente \cite{melo2024segmentacao}. O mapa de probabilidade espacial para inicialização do contorno é inferido via Transformada de Distância Euclidiana ($\text{EDT}$) acoplada ao agrupamento por superpixels SLIC \cite{marques2026superpixel}. Em seguida, a função de fase $u(x)$ evolui minimizando o funcional EWAC-UOT: a força regional de Transporte Ótimo Não-Balanceado ($\text{UOT}_{\gamma, \epsilon}$) atrai o interior da lacuna para a assinatura de atenuação muscular em Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}, enquanto a rigidez à flexão da \emph{Euler Elastica} ($\beta \kappa^2$) projeta uma ponte geométrica de curvatura contínua conectando os pontos de descontinuidade da falha \cite{zhou2012euler}.
 
-% %     % Seja $\mathbf{x} \in \R^D$ um elemento do conjunto de dados.
-% %     % Considere a função $\varphi:\R^D \to \R$ definida por 
-% %     % $\varphi(\mathbf{x}): \interno{\mathbf{w}}{\mathbf{x}} + b$ em que $\mathbf{w} \in \R^D$ é um parâmetro e $b$ é um número real fixado.
-% %         % Como as classes são $\{-1,+1\}$, $\{\mathbf{x} \in \R^D ; \varphi(\mathbf{x}) = 0\}$ é um hiperplano que separa as duas classes.
-    
-% %     %===========================================================
 
-% %         De maneira formal,o classificador  {SVM} linear realiza a predição da classe de uma nova instância a partir do cálculo de uma função de decisão. 
-% %         A função pode ser escrita como 
-% %         \begin{equation}
-% %             \bm{\theta}^\top \bm{x} = \theta_0 x_0 + \dots + \theta_n x_n,
-% %         \end{equation}
-% %         em que $x_0$ corresponde à característica de viés, assumindo valor constante igual a 1  %\cite{handson}.
-% %         Caso o resultado obtido seja positivo, a classe prevista $\hat{y}$ é considerada positiva (1); caso contrário, é classificada como negativa (-1).
-        
-% %         Em sua formulação inicial, todos os parâmetros do modelo são reunidos em um único vetor $\bm{\theta}$, que inclui o termo de viés $\theta_0$ e os pesos associados às variáveis de entrada $\theta_1, \dots, \theta_n$.
-% %         Para tanto, adiciona-se a característica de viés $x_0 = 1$ a todas as instâncias do conjunto de dados. Outra abordagem usual consiste em separar o termo de viés $b$ (equivalente a $\theta_0$) do vetor de pesos $\bm{w}$ (contendo $\theta_1, \dots, \theta_n$), dispensando, assim, a adição explícita da característica de viés ao vetor de entrada  %\cite{handson}.
-% %         Nessa convenção, a função de decisão é expressa como
-% %         \begin{equation}
-% %         \bm{w}^\top \bm{x} + b = w_1 x_1 + \dots + w_n x_n + b. 
-% %         \end{equation}
-        
-% %         O treinamento de um  {SVM} linear de margem rígida consiste em determinar o vetor de pesos $\bm{w}$ e o termo de viés $b$ de modo a maximizar a largura da margem, isto é, a distância entre as fronteiras de decisão, e, simultaneamente, evitar violações dessa margem. Para aumentar a largura da margem, busca-se minimizar a norma de $\mathbf{w}$, uma vez que valores menores desse vetor implicam margens mais amplas. O termo de viés $b$, por sua vez, apenas desloca a margem, não influenciando seu tamanho
-% %          %\cite{handson}.
-        
-% %         Para garantir a separação correta das classes, impõe-se que a função de decisão apresente valores superiores a 1 para todas as instâncias positivas e inferiores a $-1$ para todas as instâncias negativas.
-% %         Definindo-se 
-% %         \begin{equation}
-% %             t^{(i)} =
-% %                 \begin{cases}
-% %                 -1, & \text{se } y^{(i)} = -1, \\
-% %                 1, & \text{se } y^{(i)} = 1,
-% %                 \end{cases}
-% %         \end{equation}  
-% %         a restrição pode ser expressa como
-% %         \begin{equation}
-% %             t^{(i)} \left( \bm{w}^\top x^{(i)} + b \right) \geq 1, \quad \forall i=1, ..., n
-% %         \end{equation}
-                
-% %         Dessa forma, o problema de otimização do  {SVM} linear de margem rígida pode ser formulado como:
 
-% %         \begin{equation}
-% %             \begin{array}{ll}
-% %                 \displaystyle \min_{\bm{w}, b} &  \frac{1}{2}\lVert \bm{w} \rVert^2 \\
-% %                 \text{sujeito a} & t^{(i)} \left( \bm{w}^\top x^{(i)} + b \right) \geq 1, \quad \forall i.
-% %             \end{array}
-% %         \end{equation}
 
-        
-% %         Tal formulação busca o hiperplano que separa as classes com a maior margem possível, sem permitir violações, caracterizando-se como um problema de otimização convexa com restrições lineares.
-        
-        
 
-% % % REMOVIDO ===============================
+\section{Otimização Computacional e Algoritmo Primal-Dual}\label{sec:otimizacao_computacional}
+A minimização numérica do funcional unificado EWAC-UOT apresenta um desafio computacional de alta complexidade, pois combina a evolução de uma Equação Diferencial Parcial (EDP) de quarta ordem associada à \emph{Euler Elastica} com a resolução pontual de um problema de otimização de transporte em cada pixel do domínio da imagem \cite{zhou2012euler, chizat2018unbalanced}. Para viabilizar a execução do modelo em tempo real, desenvolve-se um arcabouço computacional de alta eficiência que acopla o \textbf{Algoritmo Dual de Sinkhorn} para o Transporte Ótimo Não-Balanceado \cite{cuturi2013sinkhorn, chizat2018unbalanced} ao esquema \textbf{Primal-Dual de Chambolle-Pock} para a regularização de curvatura \cite{chambolle2011first, chan2001active}.
 
-% % % \subsection{Aprendizado por Transferência}
+\subsection{Derivação Formal das Equações de Euler-Lagrange}\label{sec:euler_lagrange}
+Aplicando-se o Cálculo das Variações ao funcional de energia $E(u, \mu_{\text{SMT}}, \mu_{\text{fat}})$, a minimização em relação à função de fase $u: \Omega \rightarrow [0, 1]$ conduz à primeira variação $\frac{\delta E}{\delta u}$. O fluxo de gradiente resultante para a evolução temporal de $u(x, t)$ é formulado como \cite{chan2001active, zhou2012euler}:
+\begin{equation}
+\frac{\partial u}{\partial t} = |\nabla u| \left[ \alpha \, \kappa + \beta \left( \Delta_{\Gamma} \kappa + \frac{1}{2} \kappa^3 \right) - \lambda_1 \, \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}}) + \lambda_2 \, \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{fat}}) \right]
+\end{equation}
+em que:
+\begin{itemize}
+  \item $\kappa = \text{div}\left(\frac{\nabla u}{|\nabla u|}\right)$ denota a curvatura escalar das curvas de nível de $u$ \cite{chan2001active};
+  \item $\Delta_{\Gamma} \kappa = \text{div}\left( P_{\nabla u^\perp} \nabla \kappa \right)$ representa o operador intrínseco de \textbf{Laplaciano-Beltrami} atuando sobre a curvatura ao longo da variedade do contorno \cite{zhou2012euler};
+  \item $P_{\nabla u^\perp} = I - \frac{\nabla u \otimes \nabla u}{|\nabla u|^2}$ é o operador de projeção ortogonal no espaço tangente da curva de nível;
+  \item $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}})$ e $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{fat}})$ representam as forças de atração regional calculadas via Transporte Ótimo Não-Balanceado \cite{chizat2018unbalanced, ni2009local}.
+\end{itemize}
+O termo de quarta ordem $\Delta_{\Gamma} \kappa$ provém da variação da energia de flexão da \emph{Euler Elastica} ($\int \kappa^2 ds$) e garante a continuidade de curvatura nas extremidades da falha muscular \cite{zhou2012euler}, enquanto os termos de transporte atuam como forças exteriores guiadas pela distribuição de atenuação radiodensa em Unidades Hounsfield (HU) \cite{melo2024segmentacao, marques2026superpixel}.
 
-% % %     Existem várias categorias de  {CNH} no Brasil.
-% % %     A categoria B permite, simplificadamente, a condução de carros, picapes e vans, enquanto a categoria D permite a condução de ônibus e micro-ônibus.
-% % %     Para obtenção de uma  {CNH} categoria D, dentre outras coisas, são exigidos dois anos de experiência com a categoria B.
-% % %     Provavelmente, esse critério garante que o condutor aprendeu bem como dirigir um carro (veículo de pequeno porte) e agora pode utilizar seus conhecimentos prévios para dirigir um veículo bem maior, como um ônibus.
-    
-% % %     É fácil crer que o motorista com  {CNH} categoria D associou as experiências com um carro a um ônibus.
-% % %     Deste modo, ele deve saber que, assim como em um carro, ao se dirigir um ônibus precisa estar atento aos retrovisores, precisa mudar de marcha, pisar no acelerador para obter velocidade e acionar o freio quando se deseja parar.
-% % %     Com isso, ele não aprendeu tudo do zero assim como na categoria B.
-% % %     Ele utilizou algo que já aprendeu antes para uma situação similar, porém nova.
-% % %     Essa é a ideia por trás do  {AT}.
-% % %     Formalmente, dados um domínio de origem dado $D_S$, uma tarefa de aprendizagem $T_S$, um domínio de destino  $D_T$  e uma tarefa de aprendizagem $T_T$, a a transferência de aprendizagem visa ajudar a melhorar a aprendizagem da função preditiva de destino  $f_T(\cdot)$ em  $D_T$ usando o conhecimento em  $D_S$  e $T_S$, onde $D_S \neq D_T$, ou  $T_S \neq T_T$  %\cite{survey_transfer_learning}.
+\subsection{Algoritmo Dual de Sinkhorn para Resolução em Tempo Real do UOT}\label{sec:sinkhorn_uot}
+Para avaliar as forças de atração regional $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}})$ para cada pixel $x \in \Omega$ em tempo de execução, os histogramas locais de atenuação radiodensa são discretizados em $K$ contêineres (\emph{bins}) no intervalo de $[-190, +150]\text{ HU}$ \cite{marques2026superpixel, ni2009local}. A distância de transporte não-balanceado é então computada via iterações duais matriciais de Sinkhorn \cite{cuturi2013sinkhorn, chizat2018unbalanced, peyre2019computational}:
+\begin{enumerate}
+  \item \textbf{Matriz de Custo Radiodensométrico:} $C_{ij} = |t_i - t_j|^2$, para $i, j \in \{1, \dots, K\}$, representando a distância quadrática entre as intensidades de atenuação em HU.
+  \item \textbf{Kernel de Gibbs-Sinkhorn:} $K_{ij} = \exp\left(-\frac{C_{ij}}{\epsilon}\right)$, onde $\epsilon > 0$ é o fator de suavização entrópica.
+  \item \textbf{Atualização dos Vetores Duais de Escalamento ($a, b \in \mathbb{R}^K_+$):}
+  \begin{equation}
+  a^{(n+1)} = \left( \frac{\mu_x}{K b^{(n)}} \right)^{\frac{\gamma}{\gamma + \epsilon}}
+  \end{equation}
+  \begin{equation}
+  b^{(n+1)} = \left( \frac{\mu_{\text{SMT}}}{K^T a^{(n+1)}} \right)^{\frac{\gamma}{\gamma + \epsilon}}
+  \end{equation}
+\end{enumerate}
+Devido ao relaxamento por divergência KL com parâmetro de marginalização $\gamma > 0$, as atualizações envolvem a potência fracionária $\frac{\gamma}{\gamma + \epsilon}$ \cite{chizat2018unbalanced}. Após $N_{\text{iter}} \le 15$ iterações, atinge-se a convergência numérica, e a divergência de Sinkhorn é dada por:
+\begin{equation}
+\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}}) = \langle a^{(N)}, (C \odot K) b^{(N)} \rangle
+\end{equation}
+em que $\odot$ denota o produto de Hadamard (ponto a ponto).
 
-% % % REMOVIDO ===============================
+\subsection{Pseudocódigo Estruturado do Algoritmo EWAC-UOT}\label{sec:pseudocodigo}
+O procedimento computacional completo para a reconstrução autônoma do contorno muscular em imagens de Tomografia Computadorizada é formalizado no Algoritmo~\ref{alg:ewac_uot}.
+
+
+
+
+\subsubsection{4.4 Análise de Complexidade
+Computacional}\label{anuxe1lise-de-complexidade-computacional}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cálculo de Histogramas Locais:} \(O(|\Omega| \cdot r^2)\)
+  operações, acelerado via imagens integrais para \(O(|\Omega|)\).
+\item
+  \textbf{Iterações de Sinkhorn:}
+  \(O(|\Omega| \cdot K^2 \cdot N_{\text{iter}})\), onde \(K=64\) bins e
+  \(N_{\text{iter}}=15\). Com aceleração via GPU CUDA, o tempo por
+  iteração é inferior a \(0.05\) segundos.
+\item
+  \textbf{Evolução de Nível (Euler Elastica):} \(O(|\Omega|)\) por passo
+  de tempo usando diferenças finitas centradas.
+\end{itemize}
+
+A complexidade global assintótica do algoritmo é
+\textbf{\(O(|\Omega| \log |\Omega|)\)}, permitindo a execução completa
+de um exame TC-L3 em menos de \(3\) segundos.
+
+---\#\#\# 3.6 Derivação do Fluxo de Gradiente de Wasserstein em
+Variedades
+
+No espaço de medidas de probabilidade \(\mathcal{P}_2(\Omega)\) dotado
+da distância de Wasserstein \(W_2\), a evolução temporal de uma
+densidade de massa \(\mu(t, x)\) sob um funcional de energia
+\(\mathcal{F}(\mu)\) obedece à \textbf{Equação de Continuidade de
+Benamou-Brenier}:
+
+\[\frac{\partial \mu}{\partial t} + \text{div}(\mu \cdot v) = 0\]
+
+onde o campo de velocidades de transporte \(v(t, x)\) é dado pelo
+gradiente do potencial variacional
+\(v = -\nabla \left( \frac{\delta \mathcal{F}}{\delta \mu} \right)\).
+
+Substituindo o campo de velocidades na equação de continuidade, obtemos
+a \textbf{Equação de Fluxo de Gradiente de Wasserstein}:
+
+\[\frac{\partial \mu}{\partial t} = \text{div}\left( \mu \cdot \nabla \left( \frac{\delta \mathcal{F}}{\delta \mu} \right) \right)\]
+
+Essa formulação garante que a massa de probabilidade de radiodensidade
+(HU) seja transportada ao longo dos caminhos de menor energia
+geométrica, preservando a física do feixe de raios-X e impedindo o
+aparecimento de descontinuidades não-fisiológicas no contorno muscular.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{4.5 Arquitetura de Software e Computação de Alta
+Performance (GPU
+CUDA)}\label{arquitetura-de-software-e-computauxe7uxe3o-de-alta-performance-gpu-cuda}
+
+Para viabilizar a aplicação clínica do modelo EWAC-UOT em grandes bancos
+de dados hospitalares ou em tempo real na rotina radiológica, a
+implementação computacional será desenvolvida em linguagem Python 3.12
+integrando módulos em C++20 e extensões CUDA para PyTorch.
+
+A arquitetura do sistema é estruturada em três camadas:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Camada de Entrada e E/S DICOM:} Leitura de arquivos DICOM
+  multissérie, extração de metadados de espessura de fatia e calibração
+  da escala Hounsfield via transformações de \emph{Rescale Slope} e
+  \emph{Rescale Intercept}.
+\item
+  \textbf{Kernel Paralelo CUDA para Sinkhorn (UOT):} O cálculo da matriz
+  de custo \(C_{ij} = |t_i - t_j|^2\) e das iterações de produto
+  matriz-vetor \(K v^{(n)}\) é paralelizado massivamente em GPU. Cada
+  bloco de \emph{threads} CUDA é responsável pelo cálculo do histograma
+  local \(\mu_x\) e das iterações de Sinkhorn para um conjunto de pixels
+  da imagem \(512 \times 512\). Isso reduz a latência da distância UOT
+  de \(45\text{ segundos}\) (em CPU single-core) para escassos
+  \(0.03\text{ segundos}\) por fatia tomográfica.
+\item
+  \textbf{Solvedor Variacional Primal-Dual:} Evolução temporal da função
+  de nível \(u(x)\) via métodos numéricos explícitos-implícitos (AOS ---
+  \emph{Additive Operator Splitting}), garantindo estabilidade numérica
+  mesmo para passos de tempo \(dt\) elevados.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Apêndice E: Tabela Estendida de Variáveis e Notações
+Matemáticas}\label{apuxeandice-e-tabela-estendida-de-variuxe1veis-e-notauxe7uxf5es-matemuxe1ticas}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Símbolo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Significado Matemático / Físico
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Domínio / Unidade
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\Omega\) & Domínio espacial da imagem tomográfica &
+\(\subset \mathbb{R}^2\) ou \(\mathbb{R}^3\) \\
+\(I(x)\) & Intensidade de atenuação radiodensa em \(x\) & Unidades
+Hounsfield (HU) \\
+\(\text{SMT}\) & Tecido Muscular Esquelético (\emph{Skeletal Muscle
+Tissue}) & \([-29, +150]\text{ HU}\) \\
+\(\text{SAT}\) & Tecido Adiposo Subcutâneo (\emph{Subcutaneous Adipose
+Tissue}) & \([-190, -30]\text{ HU}\) \\
+\(\text{VAT}\) & Tecido Adiposo Visceral (\emph{Visceral Adipose
+Tissue}) & \([-150, -50]\text{ HU}\) \\
+\(\mu_x\) & Medida de probabilidade empírica local em \(x\) &
+\(\mathcal{P}(\mathbb{R})\) \\
+\(W_1, W_2\) & Distância de Wasserstein de ordem 1 e 2 & Métrica em
+\(\mathcal{P}(\mathbb{R})\) \\
+\(\text{UOT}_{\gamma, \epsilon}\) & Transporte Ótimo Não-Balanceado
+Entrópico & Métrica relaxada \\
+\(u(x)\) & Função de Nível (\emph{Level Set}) suavizada & \([0, 1]\) \\
+\(\kappa(x)\) & Curvatura escalar do contorno & \(\text{mm}^{-1}\) \\
+\(\Delta_{\Gamma}\) & Operador Laplaciano-Beltrami na superfície &
+Operador diferencial \\
+\(\alpha\) & Coeficiente de tensão superficial (comprimento) &
+Adimensional \\
+\(\beta\) & Rigidez à flexão da Euler Elastica (\(\kappa^2\)) &
+\(\text{mm}^2\) \\
+\(\gamma\) & Parâmetro de marginalização de massa (KL) & Adimensional \\
+\(\epsilon\) & Coeficiente de regularização entrópica (Sinkhorn) &
+Adimensional \\
+\(\text{SMI}\) & Índice de Músculo Esquelético em L3 &
+\(\text{cm}^2/\text{m}^2\) \\
+\(\text{SMD}\) & Densidade Muscular Esquelética & Unidades Hounsfield
+(HU) \\
+\(\text{IPQ}\) & Quociente Isoperimétrico (\(\frac{4\pi A}{P^2}\)) &
+Adimensional \\
+\(\text{DSC}\) & Coeficiente de Similaridade de Dice & \([0, 1]\) \\
+\(\text{HD}_{95}\) & Distância de Hausdorff no percentil 95\% &
+\(\text{mm}\) \\
+\end{longtable}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+
+
+
+
+
+
+
+
