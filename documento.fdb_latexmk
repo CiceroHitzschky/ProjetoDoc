@@ -1,22 +1,22 @@
 # Fdb version 4
-["bibtex documento"] 1797994085.76315 "documento.aux" "documento.bbl" "documento" 1797994087.50849 0
+["bibtex documento"] 0 "documento.aux" "documento.bbl" "documento" 0 -1
   "./3-pos-textuais/referencias.bib" 1797991384.6361 22153 57c9bf5556205e7ee599c8fa6963c121 ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1543183680 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "documento.aux" 1797994087.10846 37418 753824555b1392450fdf8940f71e1a71 "pdflatex"
+  "documento.aux" 1797995231.3612 43203 8224bc65463b90e410cf1eea5a334a3a "pdflatex"
   (generated)
   "documento.bbl"
   "documento.blg"
   (rewritten before read)
-["makeindex documento.idx"] 1797994067.59742 "documento.idx" "documento.ind" "documento" 1797994087.50839 0
-  "documento.idx" 1797994086.60797 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex documento.idx"] 0 "documento.idx" "documento.ind" "documento" 0 -1
+  "documento.idx" 1797995230.72534 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "documento.ilg"
   "documento.ind"
   (rewritten before read)
-["pdflatex"] 1797994085.8892 "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" "documento.pdf" "documento" 1797994087.50864 0
+["pdflatex"] 1797995229.93476 "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" "documento.pdf" "documento" 1797995231.85314 2
   "/etc/texmf/web2c/texmf.cnf" 1786572441.53101 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" 1797976690.3226 13018 f15e7204568e510133a634cbbdaf731b ""
+  "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" 1797994284.05259 13016 895795866887408f8db155847d8d4265 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -64,6 +64,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txmiaSTbb.tfm" 1569879884 920 99acdf374993fd46fd345f9cac168080 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txmiaX.tfm" 1634244313 1716 a6b113dfe808a82f532d14b1f370053f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txsys.tfm" 1699567298 1660 d580b6f461bbd2ab53b1fd3851108c0e ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/txfonts/t1xtt.tfm" 1136768653 1384 8943063000d26272532f74ca134dfecd ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb" 1572128992 32409 1452fa0ce4fabfb48acd5d077e296f6d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb" 1572128992 34733 61fa3c01fac511e451670c1b454ff211 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexas.pfb" 1569879884 23767 60f658096ab41f859b518103790fc331 ""
@@ -75,6 +76,7 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb" 1698694482 260277 d8cc942b73ad2a9ea225abf808398c6d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb" 1698694482 286816 82db2bfe6920054b1a43661c07078412 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb" 1698694482 248316 6c047e35119cde1bffb3263909816feb ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb" 1136849748 26301 f08b3c26ea42c3177a262c2ac37d6a91 ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntx-Regular-tlf-ot1.vf" 1583272976 956 44be8e0aea9c6d145fc21c9948a6b4b5 ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxexa.vf" 1487028062 576 6ffe6b42c20f7fbf4391e66fec9eda3f ""
   "/usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxexx.vf" 1699567298 1716 73c8d39d4c3ace9ec98a8f066bb3b494 ""
@@ -217,6 +219,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def" 1678741534 48246 c3eed060aba663f58af3ff756e83f2bd ""
   "/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg" 1678741534 26842 05a01d67d23e805520393a049533b8c0 ""
   "/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty" 1678741534 98531 f79ec363f3014ada2cb766715926ecc9 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg" 1678741534 22906 7a8d9f8766e60f694cdde7648421c2ab ""
   "/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg" 1678741534 5929 0e1d31c98c10fece90f470d5746ecdd6 ""
   "/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg" 1678741534 5594 45ca1ba048c2fa6267d5419cc463d804 ""
   "/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ptm.cfg" 1678741534 12427 02d1873769280609ae2509e963f1fa66 ""
@@ -230,6 +233,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/newtx/ot1minntx.fd" 1698694482 2498 5cbe11c7caf802a0127dc4515daf85ea ""
   "/usr/share/texlive/texmf-dist/tex/latex/newtx/t1minntx.fd" 1698694482 2488 56fe13a519248e783dbce3ab1995ea4e ""
   "/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtlf.fd" 1641850547 2211 2794559346df5bbb0dbf1a757c3cc21f ""
+  "/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd" 1336691118 1500 76616326ae68ec568910194063e7101c ""
   "/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd" 1423006468 1219 06811c362a6c86c10e17f80577d8ceee ""
   "/usr/share/texlive/texmf-dist/tex/latex/newtx/untxexa.fd" 1376004569 558 91031960917530f42e0f8fc4d1db1550 ""
   "/usr/share/texlive/texmf-dist/tex/latex/newtx/untxmia.fd" 1596661975 3832 57dfbcfb6f19c9f63a28ca1bfda0abe2 ""
@@ -268,6 +272,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/xpatch/xpatch.sty" 1585258158 8314 7803f78066c4f9d008405191a4b43073 ""
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc" 1529098226 3124 3813fd4c981d99822890a2861b0d274c ""
+  "/usr/share/texmf/fonts/tfm/fkr/tipa/tipa12.tfm" 1615504778 1904 46161d99aac61180bbec3c8318bccfe2 ""
   "/usr/share/texmf/fonts/tfm/public/tex-gyre/ec-qhvr.tfm" 1480098718 12084 374c5b7e91efcc10472ab8e61f66d36b ""
   "/usr/share/texmf/fonts/tfm/public/tex-gyre/ts1-qtmb.tfm" 1480098718 1608 bde4475c6eb5aa292519d95aa26b6413 ""
   "/usr/share/texmf/fonts/tfm/public/tex-gyre/ts1-qtmr.tfm" 1480098718 1600 20cdf11dab97d5d39e847571f9314407 ""
@@ -284,12 +289,13 @@
   "2-textuais/1-introducao.tex" 1797893522.63671 15266 2d661194da88cfacd4cb7c49ae1fdcd6 ""
   "2-textuais/2-fundamentacao-teorica.tex" 1797994083.82596 33696 144981282a2d09d44168ca9849edbae9 ""
   "2-textuais/2-revisao.tex" 1797976470.74354 31692 d07beff3ae9ebd0f5092e89ce79d1770 ""
+  "2-textuais/3-metodologia.tex" 1797995227.25507 24766 c11bd0d408daaeae9b3282607516d114 ""
   "3-pos-textuais/glossario.tex" 1787263139.53914 1325 bece85bf2ed1bad79d64e9c045f5b991 ""
-  "documento.aux" 1797994087.10846 37418 753824555b1392450fdf8940f71e1a71 "pdflatex"
-  "documento.bbl" 1797994085.88394 10880 4443403f9719ee0df39d6591aa2100e8 "bibtex documento"
-  "documento.ind" 1797994067.69944 0 d41d8cd98f00b204e9800998ecf8427e "makeindex documento.idx"
-  "documento.tex" 1797976690.3226 13018 f15e7204568e510133a634cbbdaf731b ""
-  "documento.toc" 1797994087.11446 4033 643f7b8274e4ff0b60f6b8606d3bd42d "pdflatex"
+  "documento.aux" 1797995231.3612 43203 8224bc65463b90e410cf1eea5a334a3a "pdflatex"
+  "documento.bbl" 1797995148.48279 11328 5f2813b42c6c04f1be7fab7c38c3d118 "bibtex documento"
+  "documento.ind" 0 -1 0 "makeindex documento.idx"
+  "documento.tex" 1797994284.05259 13016 895795866887408f8db155847d8d4265 ""
+  "documento.toc" 1797995231.3682 4808 7d677721b469f4f18d3b1dd115e477f0 "pdflatex"
   "figuras/TC-L3-Frontal-Cima.png" 1797307299.15224 213862 09d2af8a49f5129af90570893fe668b8 ""
   "figuras/TC-L3-segmentada.png" 1797306324.4675 260201 f71ec610bec5cfa42f556d2a184c796c ""
   "lib/logo-ufc.PNG" 1797207034.08122 21822 6640b10a1fcb79ec4e6242ccfd9be051 ""

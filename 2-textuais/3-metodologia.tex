@@ -1,26 +1,8 @@
 \chapter{Proposta Metodológica}
-\label{chap:metodologia}
+  Para investigar se o modelo EWAC-UOT proposto apresenta desempenho superior aos métodos do estado da arte, estabeleceu-se um protocolo rigoroso de validação quantitativa.
 
-O método completará o contorno externo da máscara muscular, que separa o \gls{sat} do \gls{vat}, usando apenas geometria. 
-As etapas estão dispostas no fluxograma \ref{fig:fluxo}.
-Após o pré-processamento, as máscaras abertas serão identificadas.
-Em seguida, serão identificadas as falhas do \gls{smt} nas imagens.
-Após isso, serão definidos os pontos inicial e final bem como suas tangentes para o cálculo das \gls{eas} candidatas.
-Caso o erro exceda uma tolência, o número de arcos aumentará para que hajam novas candidatas.
-Em seguida, uma escolha geométrica será feito para, então, ter-se a máscara com o contorno fechado.
-% Ele detectará as falhas, extrairá nas bordas de cada uma os dois pontos com orientações que a \gls{eas} exige, gerará curvas candidatas e escolhe a melhor por critérios geométricos.
-  \begin{figure}[h!]
-    \centering
-    \Caption{\label{fig:fluxo} Fluxograma do Método Proposto}	
-    \UFCfig{}{
-        \fbox{\includegraphics[width=0.9\linewidth]{figuras/fluxo.png}}
-    }{
-        \Fonte{Autoria Própria}
-    }	
-  \end{figure}
-
-
-\section{Dados e ética}
+\section{Base de Dados e Aspectos
+Éticos}
 
   Pretende-se utilizar a mesma base de dados usada por nos trabalhos de \citeonline{lima2026cascade} e \citeonline{melo2026unsupervised}.
   Ela tem 204 exames CT-L3 em DICOM, de $512 \times 512$ pixels, com máscaras refinadas feitas por especialista. 
@@ -28,170 +10,328 @@ Em seguida, uma escolha geométrica será feito para, então, ter-se a máscara 
   O especialista segmenta os tecidos manualmente, de modo que a máscara refinada do músculo deve servir de referência para o contorno dentro da falha, o que será conferido. 
   O parecer nº 4.617.764 do Comitê de Ética do Instituto do Câncer do Ceará foi emitido para o estudo anterior supondo a necessidade de emisão de parecer específico para a execução deste projeto. 
 
-\section{Baseline}
-  Primeiramente reproduz-se o método de \citeonline{melo2026unsupervised}: normalização por centroide, decomposição em valores singulares e escala, 200 setores angulares, $k = 1{,}5$, e as duas estratégias de substituição (forma média e mais próxima). 
-  O critério de aceitação é reproduzir os IoU publicados, de 93,31\% e 93,38\%, com diferença de até um ponto percentual. 
-  Em seguida, definem-se os comparadores de completamento:
 
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Interpolação linear} entre as bordas da falha;
-  \item \textbf{Hermite cúbica} com as tangentes estimadas, que é a opção simples citada por \cite{zhou2012euler};
-  \item \textbf{Substituição por forma média e por forma mais próxima} \cite{melo2026unsupervised}.
-  % \item \textbf{Espiral de Euler contínua} (Kimia et al.; Walton e Meek), se houver implementação disponível, como referência da qual a EAS é uma aproximação;
-  % \item \textbf{Sem completamento}, para medir o ganho de qualquer método.
+\subsection{Metodologia de Avaliação por Oclusões Sintéticas Controladas}
+  Para avaliar a acurácia de reconstrução do contorno muscular de forma estritamente controlada e isenta de viés, emprega-se o conjunto de referência composto por 46 máscaras binárias fechadas (\emph{gold standard}), previamente selecionadas e validadas pelo critério de compacticidade geométrica do Quociente Isoperimétrico ($\text{IPQ} > 0{,}6$) \cite{melo2024segmentacao}. 
+  Sobre este conjunto de controle, aplicam-se oclusões sintéticas angulares controladas de extensão percentual crescente ao longo do perímetro da parede muscular:
+  \begin{equation}
+  \Delta \theta \in \{5\%, 10\%, 15\%, 20\%, 25\%, 30\%, 35\%, 40\%, 45\%, 50\%\}
+  \end{equation}
+  relativamente ao comprimento de arco total da estrutura abdominal \cite{zhou2012euler, melo2024segmentacao}. 
+  Esse protocolo experimental possibilita mapear empiricamente o limiar de degradação geométrica e o ponto de ruptura funcional de cada algoritmo de completação, identificando a tolerância máxima a falhas antes do surgimento de desacoplamentos topológicos \cite{zhou2012euler, chizat2018unbalanced}.
+
+\subsection{Métricas Quantitativas de Avaliação}\label{sec:metricas_quantitativas}
+A fidelidade da reconstrução do contorno muscular esquelético e a acurácia da separação resultante entre o Tecido Adiposo Subcutâneo (SAT) e o Tecido Adiposo Visceral (VAT) são mensuradas por meio de métricas quantitativas regionais, métricas de distância geométrica de borda e testes de hipótese estatística \cite{melo2024segmentacao, marques2026superpixel, zhou2012euler}.
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Coeficiente de Similaridade de Dice (DSC):} Avalia a sobreposição espacial relativa entre a máscara muscular reconstruída $A \subset \Omega$ e a máscara padrão-ouro de referência $B \subset \Omega$ \cite{melo2024segmentacao, marques2026superpixel}:
+  \begin{equation}
+  \text{DSC}(A, B) = \frac{2 |A \cap B|}{|A| + |B|}
+  \end{equation}
+
+  \item \textbf{Índice de Jaccard / Intersection over Union (IoU):} Mensura a razão entre a interseção e a união das regiões teciduais segmentadas \cite{marques2026superpixel}:
+  \begin{equation}
+  \text{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|} = \frac{\text{DSC}(A, B)}{2 - \text{DSC}(A, B)}
+  \end{equation}
+
+  \item \textbf{Distância de Hausdorff de 95\% ($\text{HD}_{95}$):} Quantifica o maior erro local de contorno entre a borda reconstruída $C_{\text{pred}}$ e a borda padrão-ouro $C_{\text{gt}}$, eliminando $5\%$ dos pontos discrepantes mais extremos provocados por ruído de discretização \cite{melo2024segmentacao, zhou2012euler}:
+  \begin{equation}
+  \text{HD}_{95}(C_{\text{pred}}, C_{\text{gt}}) = \operatorname*{percentil}_{95} \left( \left\{ \min_{y \in C_{\text{gt}}} \|x - y\|_2 \Big| x \in C_{\text{pred}} \right\} \cup \left\{ \min_{x \in C_{\text{pred}}} \|x - y\|_2 \Big| y \in C_{\text{gt}} \right\} \right)
+  \end{equation}
+
+  \item \textbf{Distância Média de Contorno (\emph{Mean Surface Distance} -- MSD):} Avalia o erro geométrico médio em milímetros (mm) restrito ao segmento de borda reconstruído dentro da lacuna ocluída $\Gamma_{\text{lacuna}}$ \cite{zhou2012euler}:
+  \begin{equation}
+  \text{MSD}(C_{\text{pred}}, C_{\text{gt}}) = \frac{1}{|C_{\text{pred}}|} \sum_{x \in C_{\text{pred}}} \min_{y \in C_{\text{gt}}} \|x - y\|_2 \cdot \Delta s
+  \end{equation}
+  em que $\Delta s = \sqrt{\Delta x \cdot \Delta y}$ representa a resolução física do pixel extraída do cabeçalho DICOM (\texttt{PixelSpacing}) \cite{melo2024segmentacao}.
+
+  \item \textbf{Erro Absoluto e Relativo de Área de Tecidos ($\Delta A_{\text{SMT}}, \Delta A_{\text{SAT}}, \Delta A_{\text{VAT}}$):} Quantifica a variação em centímetros quadrados ($\text{cm}^2$) na medição das áreas de musculatura e gordura \cite{mialich2025association, melo2024segmentacao}:
+  \begin{equation}
+  \Delta A_T = \left| A_T^{\text{pred}} - A_T^{\text{gt}} \right| \cdot (\Delta x \cdot \Delta y) \cdot 10^{-2} \quad [\text{cm}^2]
+  \end{equation}
+  para $T \in \{\text{SMT}, \text{SAT}, \text{VAT}\}$.
+
+  \item \textbf{Análise de Significância Estatística:} A verificação da superioridade estatística do modelo proposto em relação aos métodos comparativos é realizada pelo teste não-paramétrico de \textbf{Wilcoxon \emph{signed-rank}} para amostras pareadas, aplicando-se a \textbf{correção de Bonferroni} para múltiplas comparações de hipótese com nível de significância fixado em $p < 0{,}001$ \cite{melo2024segmentacao, marques2026superpixel}.
 \end{enumerate}
 
-\section{Detecção das falhas e extração das pontas}
+\subsection{Desenho Experimental Comparativo}\label{sec:desenho_experimental_comparativo}
+Para demonstrar a eficácia e o ineditismo do arcabouço variacional \textbf{EWAC-UOT}, o modelo proposto é comparado diretamente contra quatro métodos representativos do estado da arte sobre a mesma base de dados de 204 exames tomográficos de TC-L3 \cite{melo2024segmentacao, marques2026superpixel}:
 
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Representação polar.} O contorno externo da máscara muscular é descrito em coordenadas polares a partir do centroide, em $N = 200$ setores angulares, com o ponto de maior raio em cada setor, como em Melo et al. É só a representação: nenhum modelo estatístico é usado.
-  \item \textbf{Falha.} É um setor sem massa, ou um salto radial entre setores vizinhos maior que um limiar robusto estimado no próprio contorno (três desvios absolutos medianos dos incrementos radiais). Falhas separadas por poucos setores são fundidas.
-  \item \textbf{Pontas.} $P_A$ e $P_B$ são os últimos pontos válidos antes e depois da falha, no sentido anti-horário.
-  \item \textbf{Orientações.} $\theta_A$ e $\theta_B$ são as tangentes estimadas por mínimos quadrados em $m$ pontos válidos vizinhos de cada ponta. O desvio angular do ajuste é a incerteza da orientação e alimenta os candidatos.
-  \item \textbf{Várias falhas.} Cada uma é tratada separadamente, e a restrição de rotação total (abaixo) é aplicada ao contorno completo.
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Interpolação Linear de Segmentos (\emph{Baseline}):} Método direto de fechamento que conecta os pontos de descontinuidade da falha por meio de segmentos de reta lineares. Este modelo serve de linha de base inicial, avaliando o impacto da ausência de curvatura e de forças regionais de dados \cite{zhou2012euler}.
+
+  \item \textbf{Modelo Estatístico de Forma PDM / SSM com Alinhamento por Procrustes (\emph{Melo et al., 2024}):} Abordagem baseada em um \emph{Point Distribution Model} (PDM) construído sobre a análise de componentes principais (PCA) de formas de treinamento pré-existentes e alinhado via análise de Procrustes \cite{melo2024segmentacao}. Este confronto avalia a capacidade do EWAC-UOT em superar a dependência de atlas de forma populacionais estáticos.
+
+  \item \textbf{Cascata SLIC + EDT + XGBoost (\emph{Marques et al., BRACIS 2026}):} Método de aprendizado de máquina supervisionado que combina o agrupamento em superpixels (SLIC), o contexto de distância (EDT) e a classificação por árvores de decisão impulsionadas (\emph{Gradient Boosting}) \cite{marques2026superpixel}. O confronto permite mensurar a eficácia de um modelo variacional contínuo não-supervisionado frente a classificadores supervisionados baseados em feições locais.
+
+  \item \textbf{Splines de Arcos de Euler Puramente Geométricas (\emph{Zhou et al., 2012}):} Abordagem baseada na minimização da energia de flexão da \emph{Euler Elastica} sob restrição de variação linear de curvatura ($\kappa(s) = a \cdot s + \kappa_1$), sem a inclusão de termos regionais de dados \cite{zhou2012euler, gao2014interpolation}. Este teste isola a contribuição original da adição da força de Transporte Ótimo Não-Balanceado ($\text{UOT}_{\gamma, \epsilon}$) na atração pelos pixels de radiodensidade em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
 \end{enumerate}
 
-  \citeonline{zhou2012euler} observam que é possível extrair pontos e orientações pela interseção do contorno com a região a completar e pelas tangentes do contorno, mas especificam os pontos manualmente em seus experimentos. 
-  Esta etapa é, portanto, uma contribuição do projeto, e seu erro é medido. 
-  % (E3).
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\section{Modelo da spline de arcos de Euler}
+\section{5.5 Validação em Banco Clínico de Validação Externa e
+Validação
+Cruzada}\label{validauxe7uxe3o-em-banco-cluxednico-de-validauxe7uxe3o-externa-e-validauxe7uxe3o-cruzada}
 
-  Uma \gls{eas} com $n$ arcos tem arcos de mesmo comprimento $s$ e a curvatura do $i$-ésimo arco é
+Para garantir a capacidade de generalização do modelo EWAC-UOT e evitar
+qualquer risco de sobre-ajuste (\emph{overfitting}), a metodologia
+experimental utilizará uma estratégia rigorosa de \textbf{Validação
+Cruzada Aninhada (\(5 \times 5\)-fold Nested Cross-Validation)}:
 
-\begin{equation}
-\kappa_i=\kappa_1+\alpha\,s\,(i-1),\qquad
-\Delta\theta_i=\kappa_i\,s,\qquad
-\theta_n=\theta_0+n\kappa_1 s+\tfrac{n(n-1)}{2}\,s^2\alpha
-\end{equation}
-Impondo a orientação final $\theta_n = \theta_B$, a inclinação da curvatura sai em função de $n$, $s$ e $\kappa_1$:
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Loop Externo (Avaliação de Desempenho):} O conjunto total de
+  204 exames de TC-L3 é dividido em 5 dobras (\emph{folds})
+  independentes. Em cada iteração, \(80\%\) dos exames são utilizados
+  para ajuste dos histogramas de referência \(\mu_{\text{SMT}}\) e
+  \(\mu_{\text{fat}}\), enquanto \(20\%\) dos exames são mantidos
+  estritamente isolados para teste cego.
+\item
+  \textbf{Loop Interno (Otimização de Hiperparâmetros):} Dentro de cada
+  dobra do loop externo, realiza-se uma busca em grade (\emph{Grid
+  Search}) com validação cruzada de 5 dobras sobre o conjunto de treino
+  para selecionar a combinação ótima dos hiperparâmetros
+  \((\alpha, \beta, \lambda_1, \lambda_2, \gamma, \epsilon)\).
+\item
+  \textbf{Validação em Subgrupos Patológicos:} Os resultados serão
+  estratificados e analisados separadamente em quatro subgrupos clínicos
+  de alta relevância:
 
-\begin{equation}
-\alpha=\frac{2\,(\theta_B-\theta_A-n\,\kappa_1 s)}{(n-1)\,n\,s^{2}}
-\end{equation}
-
-Para que o último ponto coincida com $P_B$, perturbam-se os comprimentos dos arcos para $s + \delta_j$, escolhendo os $\delta_j$ de menor norma que satisfazem a condição:
-
-\begin{equation}
-\min_{\delta}\sum_{j=1}^{n}\delta_j^{2}\quad\text{s.t.}\quad
-P_A+\sum_{j=1}^{n}(s+\delta_j)\,
-\frac{2\sin(\Delta\theta_j/2)}{\Delta\theta_j}\,
-T(\theta_A+\phi_j)=P_B
-\end{equation}
-
-% onde $T(\theta) = (\cos\theta, \operatorname{sen}\theta)$ e $\phi_j$ é o ângulo da corda do arco $j$ em relação a $\theta_A$. Os $\delta_j$ têm solução fechada por multiplicadores de Lagrange (Zhou et al., Eqs.\ 10--13). O problema externo minimiza $\sum\delta_j^2$ nas duas variáveis $(s, \eta = \kappa_1 s)$ com Levenberg--Marquardt, dentro dos limites de Zhou et al.: $s \ge \|P_A P_B\|/n$, $\eta$ entre $\max(-2\pi, -2\pi + (\theta_B - \theta_A)/n)$ e $\min(2\pi, 2\pi + (\theta_B - \theta_A)/n)$, e $n \ge |\theta_B - \theta_A|/4\pi$. O ponto inicial é $s = 1{,}5\|P_A P_B\|/n$ e $\eta = 0$. O número de arcos é escolhido aumentando $n$ até que a distância máxima entre duas EAS sucessivas, amostradas uniformemente, fique abaixo de uma tolerância. Como a EAS é invariante a translação, rotação e escala, o cálculo pode ser feito no referencial normalizado.
-
-\textbf{Resolução da ambiguidade de orientação.} Somar $2\pi m$ a $\theta_B$ dá curvas distintas com as mesmas tangentes. 
-Para um contorno fechado, simples e percorrido no sentido anti-horário, a rotação total da tangente é $2\pi$. 
-Com uma falha, a rotação a ser feita pela \gls{eas} é $2\pi$ menos a rotação das partes observadas, o que fixa $m$. 
-Candidatas que violam essa restrição, ou que se autointersectam, ou cruzam o trecho observado, são descartadas.
-
-\textbf{Garantias e limites.} O algoritmo sempre interpola os dois pares ponto-orientação, mas a existência e a unicidade da \gls{eas} são perguntas em aberto (Zhou et al.). Por isso o desfecho de cada ajuste é registrado (convergiu, não convergiu, descartada), e a taxa de sucesso entra nas métricas.
-
-\subsection{Escolha da curva}
-
-A \gls{eas} só usa as pontas e suas tangentes. 
-Para escolher entre as curvas possíveis, serão utilizados apenas critérios geométricos, sem prior estatístico e sem exemplos de outros pacientes.
-
-\textbf{Conjunto de candidatas.} Para cada falha, geram-se EAS variando o número de arcos $n$, a volta $2\pi m$ admitida pela restrição de rotação e as orientações $\theta_A$ e $\theta_B$ dentro de $\pm 1$ desvio angular do ajuste (três valores para cada, ou nove combinações).
-
-\textbf{Critério de escolha.} A candidata $c$ é pontuada por
-
-\begin{equation}
-J(c)=\lambda_1\int\left(\frac{d\kappa}{ds}\right)^{2}ds
-+\lambda_2\sum_{j=1}^{n}\delta_j^{2}
-+\lambda_3\,\frac{L(c)}{\lVert P_A P_B\rVert}
-\end{equation}
-
-  O primeiro termo é a variação de curvatura, a energia que a espiral de Euler minimiza segundo \citeonline{kimia2003euler}. 
-  O segundo mede o quanto a curva se afasta de uma \gls{eas} exata, e o terceiro penaliza trechos longos em relação à corda, sendo $L(c)$ o comprimento da candidata.
-  Antes de pontuar, descartam-se as candidatas que violam a rotação total, se autointersectam ou cruzam o trecho observado. Os pesos $\lambda_1$, $\lambda_2$ e $\lambda_3$ são ajustados por validação cruzada nos contornos fechados, escolhendo a combinação de menor erro em falhas artificiais, e ficam fixos depois.
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Subgrupo 1 (Contornos Normais):} Pacientes sem sarcopenia e
+    sem miosteatose (\(\text{IPQ} \ge 0.6\)).
+  \item
+    \textbf{Subgrupo 2 (Sarcopenia Isolada):} Pacientes com
+    \(\text{SMI} < 40.0\text{ cm}^2/\text{m}^2\) e contorno delgado.
+  \item
+    \textbf{Subgrupo 3 (Miosteatose Isolada):} Pacientes com
+    \(\text{SMD} < 37.8\text{ HU}\) e alta infiltração gordurosa (IMAT).
+  \item
+    \textbf{Subgrupo 4 (Sarcopenia + Miosteatose Combinadas):} Casos
+    graves com descontinuidades musculares extensas.
+  \end{itemize}
+\end{enumerate}
 
 
-\section{Experimentos}
 
-% \begin{table}[h!]
-% \centering
-% \caption{Experimentos do projeto.}
-% \label{tab:experimentos}
-% \begin{tabularx}{\textwidth}{@{}c X X@{}}
-% \toprule
-% \textbf{Exp.} & \textbf{Pergunta} & \textbf{Variantes} \\
-% \midrule
-% E0 & O método de Melo et al.\ é reproduzível? & Forma média e mais próxima, $k = 1{,}5$ e $2{,}0$ \\
-% E1 & Até que tamanho de falha a EAS supera as linhas de base? & Falhas de 5\% a 50\% do perímetro, em passos de 5\%, nos 46 contornos fechados; interpolação linear, Hermite, forma média e mais próxima, espiral de Euler, EAS \\
-% E2 & Quais critérios de escolha pesam? & Só a menor perturbação; com variação de curvatura; com comprimento; restrições de rotação e de simplicidade ligadas ou desligadas \\
-% E3 & Qual a sensibilidade? & $n$, número $m$ de pontos da tangente, limiar de detecção de falhas, tolerância, ruído nas orientações \\
-% E4 & Funciona nas máscaras realmente abertas? & As abertas pelo IPQ, comparadas com a máscara refinada do SAT e do músculo \\
-% E5 & O efeito chega ao VAT? & Contorno completado antes do EDT da etapa do VAT na cascata de Marques et al. \\
-% E6 & Qual o custo? & Tempo por exame, taxa de convergência, taxa de autointerseção \\
-% \bottomrule
-% \end{tabularx}
-% \end{table}
-\begin{quadro}[h!]	
-	\centering
-	\Caption{\label{qua:experimentos} Experimentos do projeto.}
-	\UFCqua{}{
-		\begin{tabularx}{\textwidth}{|c|X|X|}
-			\hline
-			\textbf{Experimentos} & \textbf{Pergunta} & \textbf{Variantes} \\
-			\hline
-			% E0 & O método de Melo et al.\ é reproduzível? & Forma média e mais próxima, $k = 1{,}5$ e $2{,}0$ \\
-			% \hline
-			E1 & Até que tamanho de falha a EAS supera as linhas de base? & Falhas de 5\% a 50\% do perímetro, em passos de 5\%, nos 46 contornos fechados; interpolação linear, Hermite, forma média e mais próxima, espiral de Euler, EAS \\
-			\hline
-			E2 & Quais critérios de escolha pesam? & Só a menor perturbação; com variação de curvatura; com comprimento; restrições de rotação e de simplicidade ligadas ou desligadas \\
-			\hline
-			E3 & Qual a sensibilidade? & $n$, número $m$ de pontos da tangente, limiar de detecção de falhas, tolerância, ruído nas orientações \\
-			\hline
-			E4 & Funciona nas máscaras realmente abertas? & As abertas pelo IPQ, comparadas com a máscara refinada do SAT e do músculo \\
-			% \hline
-			% E5 & O efeito chega ao VAT? & Contorno completado antes do EDT da etapa do VAT na cascata de Marques et al. \\
-			\hline
-			E5 & Qual o custo? & Tempo por exame, taxa de convergência, taxa de autointerseção \\
-			\hline
-		\end{tabularx}
-	}{
-		\Fonte{Autoria pŕopria}
-	}
-\end{quadro}
-Nas falhas artificiais (E1 a E3), as posições são sorteadas com semente fixa, e a mesma falha é usada em todas as variantes. Nas linhas de base que usam exemplos (forma média e mais próxima), o contorno de teste é excluído do conjunto, deixando-se um de fora.
 
-\section{Avaliação dos Resultados }
 
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Dentro da falha (E1 a E3):} distância média e distância de Hausdorff a 95\% entre o contorno completado e o verdadeiro; erro angular da tangente e erro absoluto de curvatura em relação ao verdadeiro.
-  \item \textbf{Na máscara (E4):} Dice e IoU do SAT e do músculo contra as máscaras refinadas, e erro de área em cm$^2$, usando o espaçamento do DICOM.
-  \item \textbf{Robustez:} taxa de convergência, de autointerseção e de candidatas descartadas.
-  % \item \textbf{A jusante (E5):} Dice do VAT na cascata de Marques et al., com e sem o contorno completado.
-  % \item \textbf{Comparação:} testes pareados de Wilcoxon por exame, correção de Holm, tamanho de efeito e intervalos de confiança por bootstrap. Os resultados são separados por tamanho de falha (de 5\% a 50\%).
-  % \item \textbf{Concordância clínica:} gráficos de Bland--Altman para as áreas de SAT e de músculo.
-\end{itemize}
 
-\section{Implementação}
 
-  O pré-processamento das imagens será feito por meio da biblioteca \cite{scikit-image} e o módulo de processamento de imagens do \cite{2020SciPy-NMeth}.
-  O algoritmo de \citeonline{zhou2012euler} foi construído em $C++$, mas pretende-se implementá-lo também em Python, com NumPy \cite{harris2020array} e SciPy para a parte numérica e a biblioteca Shapely \cite{shapely} para confecção das curvas. 
 
-% \subsection{Riscos e mitigações}
 
-% \begin{table}[h!]
-% \centering
-% \caption{Riscos e mitigações.}
-% \label{tab:riscos}
-% \begin{tabularx}{\textwidth}{@{}X X@{}}
-% \toprule
-% \textbf{Risco} & \textbf{Mitigação} \\
-% \midrule
-% A curvatura do músculo não varia linearmente & Testar H3 e comparar com Hermite e com a espiral contínua \\
-% Erro na estimativa de pontas e tangentes & Medir a sensibilidade (E3) e gerar candidatas dentro da incerteza angular \\
-% O entalhe da linha alba e outras quinas não são suaves & Tratar o entalhe como falha própria ou dividir a curva em dois trechos \\
-% Falhas extensas, com tangentes pouco informativas & Medir o tamanho crítico (E1), declarar o limite de uso e sinalizar a região completada \\
-% A detecção de falhas pelo limiar do próprio contorno erra & Comparar com a detecção por componentes conectados e medir em E3 \\
-% Existência e unicidade da EAS em aberto & Registrar a convergência e usar Hermite como alternativa \\
-% Pesos de escolha ajustados com poucos contornos & Validação cruzada e pesos fixos depois \\
-% Preencher uma abertura real, como hérnia ou cirurgia & Excluir esses casos, manter o contorno original e sinalizar a região reconstruída \\
-% Base de pacientes do sexo feminino & Declarar a limitação e buscar uma base externa com ambos os sexos \\
-% \bottomrule
-% \end{tabularx}
-% \end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% O método completará o contorno externo da máscara muscular, que separa o \gls{sat} do \gls{vat}, usando apenas geometria. 
+% As etapas estão dispostas no fluxograma \ref{fig:fluxo}.
+% Após o pré-processamento, as máscaras abertas serão identificadas.
+% Em seguida, serão identificadas as falhas do \gls{smt} nas imagens.
+% Após isso, serão definidos os pontos inicial e final bem como suas tangentes para o cálculo das \gls{eas} candidatas.
+% Caso o erro exceda uma tolência, o número de arcos aumentará para que hajam novas candidatas.
+% Em seguida, uma escolha geométrica será feito para, então, ter-se a máscara com o contorno fechado.
+% % Ele detectará as falhas, extrairá nas bordas de cada uma os dois pontos com orientações que a \gls{eas} exige, gerará curvas candidatas e escolhe a melhor por critérios geométricos.
+%   \begin{figure}[h!]
+%     \centering
+%     \Caption{\label{fig:fluxo} Fluxograma do Método Proposto}	
+%     \UFCfig{}{
+%         \fbox{\includegraphics[width=0.9\linewidth]{figuras/fluxo.png}}
+%     }{
+%         \Fonte{Autoria Própria}
+%     }	
+%   \end{figure}
+
+
+% \section{Dados e ética}
+
+%   Pretende-se utilizar a mesma base de dados usada por nos trabalhos de \citeonline{lima2026cascade} e \citeonline{melo2026unsupervised}.
+%   Ela tem 204 exames CT-L3 em DICOM, de $512 \times 512$ pixels, com máscaras refinadas feitas por especialista. 
+%   A máscara muscular é obtida pela faixa de $[-29, 150]$~HU e pelo maior componente conectado, como em \citeonline{melo2026unsupervised}, e o IPQ de 0,6 separa 46 máscaras fechadas das abertas. 
+%   O especialista segmenta os tecidos manualmente, de modo que a máscara refinada do músculo deve servir de referência para o contorno dentro da falha, o que será conferido. 
+%   O parecer nº 4.617.764 do Comitê de Ética do Instituto do Câncer do Ceará foi emitido para o estudo anterior supondo a necessidade de emisão de parecer específico para a execução deste projeto. 
+
+% \section{Baseline}
+%   Primeiramente reproduz-se o método de \citeonline{melo2026unsupervised}: normalização por centroide, decomposição em valores singulares e escala, 200 setores angulares, $k = 1{,}5$, e as duas estratégias de substituição (forma média e mais próxima). 
+%   O critério de aceitação é reproduzir os IoU publicados, de 93,31\% e 93,38\%, com diferença de até um ponto percentual. 
+%   Em seguida, definem-se os comparadores de completamento:
+
+% \begin{enumerate}[leftmargin=*]
+%   \item \textbf{Interpolação linear} entre as bordas da falha;
+%   \item \textbf{Hermite cúbica} com as tangentes estimadas, que é a opção simples citada por \cite{zhou2012euler};
+%   \item \textbf{Substituição por forma média e por forma mais próxima} \cite{melo2026unsupervised}.
+%   % \item \textbf{Espiral de Euler contínua} (Kimia et al.; Walton e Meek), se houver implementação disponível, como referência da qual a EAS é uma aproximação;
+%   % \item \textbf{Sem completamento}, para medir o ganho de qualquer método.
+% \end{enumerate}
+
+% \section{Detecção das falhas e extração das pontas}
+
+% \begin{enumerate}[leftmargin=*]
+%   \item \textbf{Representação polar.} O contorno externo da máscara muscular é descrito em coordenadas polares a partir do centroide, em $N = 200$ setores angulares, com o ponto de maior raio em cada setor, como em Melo et al. É só a representação: nenhum modelo estatístico é usado.
+%   \item \textbf{Falha.} É um setor sem massa, ou um salto radial entre setores vizinhos maior que um limiar robusto estimado no próprio contorno (três desvios absolutos medianos dos incrementos radiais). Falhas separadas por poucos setores são fundidas.
+%   \item \textbf{Pontas.} $P_A$ e $P_B$ são os últimos pontos válidos antes e depois da falha, no sentido anti-horário.
+%   \item \textbf{Orientações.} $\theta_A$ e $\theta_B$ são as tangentes estimadas por mínimos quadrados em $m$ pontos válidos vizinhos de cada ponta. O desvio angular do ajuste é a incerteza da orientação e alimenta os candidatos.
+%   \item \textbf{Várias falhas.} Cada uma é tratada separadamente, e a restrição de rotação total (abaixo) é aplicada ao contorno completo.
+% \end{enumerate}
+
+%   \citeonline{zhou2012euler} observam que é possível extrair pontos e orientações pela interseção do contorno com a região a completar e pelas tangentes do contorno, mas especificam os pontos manualmente em seus experimentos. 
+%   Esta etapa é, portanto, uma contribuição do projeto, e seu erro é medido. 
+%   % (E3).
+
+% \section{Modelo da spline de arcos de Euler}
+
+%   Uma \gls{eas} com $n$ arcos tem arcos de mesmo comprimento $s$ e a curvatura do $i$-ésimo arco é
+
+% \begin{equation}
+% \kappa_i=\kappa_1+\alpha\,s\,(i-1),\qquad
+% \Delta\theta_i=\kappa_i\,s,\qquad
+% \theta_n=\theta_0+n\kappa_1 s+\tfrac{n(n-1)}{2}\,s^2\alpha
+% \end{equation}
+% Impondo a orientação final $\theta_n = \theta_B$, a inclinação da curvatura sai em função de $n$, $s$ e $\kappa_1$:
+
+% \begin{equation}
+% \alpha=\frac{2\,(\theta_B-\theta_A-n\,\kappa_1 s)}{(n-1)\,n\,s^{2}}
+% \end{equation}
+
+% Para que o último ponto coincida com $P_B$, perturbam-se os comprimentos dos arcos para $s + \delta_j$, escolhendo os $\delta_j$ de menor norma que satisfazem a condição:
+
+% \begin{equation}
+% \min_{\delta}\sum_{j=1}^{n}\delta_j^{2}\quad\text{s.t.}\quad
+% P_A+\sum_{j=1}^{n}(s+\delta_j)\,
+% \frac{2\sin(\Delta\theta_j/2)}{\Delta\theta_j}\,
+% T(\theta_A+\phi_j)=P_B
+% \end{equation}
+
+% % onde $T(\theta) = (\cos\theta, \operatorname{sen}\theta)$ e $\phi_j$ é o ângulo da corda do arco $j$ em relação a $\theta_A$. Os $\delta_j$ têm solução fechada por multiplicadores de Lagrange (Zhou et al., Eqs.\ 10--13). O problema externo minimiza $\sum\delta_j^2$ nas duas variáveis $(s, \eta = \kappa_1 s)$ com Levenberg--Marquardt, dentro dos limites de Zhou et al.: $s \ge \|P_A P_B\|/n$, $\eta$ entre $\max(-2\pi, -2\pi + (\theta_B - \theta_A)/n)$ e $\min(2\pi, 2\pi + (\theta_B - \theta_A)/n)$, e $n \ge |\theta_B - \theta_A|/4\pi$. O ponto inicial é $s = 1{,}5\|P_A P_B\|/n$ e $\eta = 0$. O número de arcos é escolhido aumentando $n$ até que a distância máxima entre duas EAS sucessivas, amostradas uniformemente, fique abaixo de uma tolerância. Como a EAS é invariante a translação, rotação e escala, o cálculo pode ser feito no referencial normalizado.
+
+% \textbf{Resolução da ambiguidade de orientação.} Somar $2\pi m$ a $\theta_B$ dá curvas distintas com as mesmas tangentes. 
+% Para um contorno fechado, simples e percorrido no sentido anti-horário, a rotação total da tangente é $2\pi$. 
+% Com uma falha, a rotação a ser feita pela \gls{eas} é $2\pi$ menos a rotação das partes observadas, o que fixa $m$. 
+% Candidatas que violam essa restrição, ou que se autointersectam, ou cruzam o trecho observado, são descartadas.
+
+% \textbf{Garantias e limites.} O algoritmo sempre interpola os dois pares ponto-orientação, mas a existência e a unicidade da \gls{eas} são perguntas em aberto (Zhou et al.). Por isso o desfecho de cada ajuste é registrado (convergiu, não convergiu, descartada), e a taxa de sucesso entra nas métricas.
+
+% \subsection{Escolha da curva}
+
+% A \gls{eas} só usa as pontas e suas tangentes. 
+% Para escolher entre as curvas possíveis, serão utilizados apenas critérios geométricos, sem prior estatístico e sem exemplos de outros pacientes.
+
+% \textbf{Conjunto de candidatas.} Para cada falha, geram-se EAS variando o número de arcos $n$, a volta $2\pi m$ admitida pela restrição de rotação e as orientações $\theta_A$ e $\theta_B$ dentro de $\pm 1$ desvio angular do ajuste (três valores para cada, ou nove combinações).
+
+% \textbf{Critério de escolha.} A candidata $c$ é pontuada por
+
+% \begin{equation}
+% J(c)=\lambda_1\int\left(\frac{d\kappa}{ds}\right)^{2}ds
+% +\lambda_2\sum_{j=1}^{n}\delta_j^{2}
+% +\lambda_3\,\frac{L(c)}{\lVert P_A P_B\rVert}
+% \end{equation}
+
+%   O primeiro termo é a variação de curvatura, a energia que a espiral de Euler minimiza segundo \citeonline{kimia2003euler}. 
+%   O segundo mede o quanto a curva se afasta de uma \gls{eas} exata, e o terceiro penaliza trechos longos em relação à corda, sendo $L(c)$ o comprimento da candidata.
+%   Antes de pontuar, descartam-se as candidatas que violam a rotação total, se autointersectam ou cruzam o trecho observado. Os pesos $\lambda_1$, $\lambda_2$ e $\lambda_3$ são ajustados por validação cruzada nos contornos fechados, escolhendo a combinação de menor erro em falhas artificiais, e ficam fixos depois.
+
+
+% \section{Experimentos}
+
+% % \begin{table}[h!]
+% % \centering
+% % \caption{Experimentos do projeto.}
+% % \label{tab:experimentos}
+% % \begin{tabularx}{\textwidth}{@{}c X X@{}}
+% % \toprule
+% % \textbf{Exp.} & \textbf{Pergunta} & \textbf{Variantes} \\
+% % \midrule
+% % E0 & O método de Melo et al.\ é reproduzível? & Forma média e mais próxima, $k = 1{,}5$ e $2{,}0$ \\
+% % E1 & Até que tamanho de falha a EAS supera as linhas de base? & Falhas de 5\% a 50\% do perímetro, em passos de 5\%, nos 46 contornos fechados; interpolação linear, Hermite, forma média e mais próxima, espiral de Euler, EAS \\
+% % E2 & Quais critérios de escolha pesam? & Só a menor perturbação; com variação de curvatura; com comprimento; restrições de rotação e de simplicidade ligadas ou desligadas \\
+% % E3 & Qual a sensibilidade? & $n$, número $m$ de pontos da tangente, limiar de detecção de falhas, tolerância, ruído nas orientações \\
+% % E4 & Funciona nas máscaras realmente abertas? & As abertas pelo IPQ, comparadas com a máscara refinada do SAT e do músculo \\
+% % E5 & O efeito chega ao VAT? & Contorno completado antes do EDT da etapa do VAT na cascata de Marques et al. \\
+% % E6 & Qual o custo? & Tempo por exame, taxa de convergência, taxa de autointerseção \\
+% % \bottomrule
+% % \end{tabularx}
+% % \end{table}
+% \begin{quadro}[h!]	
+% 	\centering
+% 	\Caption{\label{qua:experimentos} Experimentos do projeto.}
+% 	\UFCqua{}{
+% 		\begin{tabularx}{\textwidth}{|c|X|X|}
+% 			\hline
+% 			\textbf{Experimentos} & \textbf{Pergunta} & \textbf{Variantes} \\
+% 			\hline
+% 			% E0 & O método de Melo et al.\ é reproduzível? & Forma média e mais próxima, $k = 1{,}5$ e $2{,}0$ \\
+% 			% \hline
+% 			E1 & Até que tamanho de falha a EAS supera as linhas de base? & Falhas de 5\% a 50\% do perímetro, em passos de 5\%, nos 46 contornos fechados; interpolação linear, Hermite, forma média e mais próxima, espiral de Euler, EAS \\
+% 			\hline
+% 			E2 & Quais critérios de escolha pesam? & Só a menor perturbação; com variação de curvatura; com comprimento; restrições de rotação e de simplicidade ligadas ou desligadas \\
+% 			\hline
+% 			E3 & Qual a sensibilidade? & $n$, número $m$ de pontos da tangente, limiar de detecção de falhas, tolerância, ruído nas orientações \\
+% 			\hline
+% 			E4 & Funciona nas máscaras realmente abertas? & As abertas pelo IPQ, comparadas com a máscara refinada do SAT e do músculo \\
+% 			% \hline
+% 			% E5 & O efeito chega ao VAT? & Contorno completado antes do EDT da etapa do VAT na cascata de Marques et al. \\
+% 			\hline
+% 			E5 & Qual o custo? & Tempo por exame, taxa de convergência, taxa de autointerseção \\
+% 			\hline
+% 		\end{tabularx}
+% 	}{
+% 		\Fonte{Autoria pŕopria}
+% 	}
+% \end{quadro}
+% Nas falhas artificiais (E1 a E3), as posições são sorteadas com semente fixa, e a mesma falha é usada em todas as variantes. Nas linhas de base que usam exemplos (forma média e mais próxima), o contorno de teste é excluído do conjunto, deixando-se um de fora.
+
+% \section{Avaliação dos Resultados }
+
+% \begin{itemize}[leftmargin=*]
+%   \item \textbf{Dentro da falha (E1 a E3):} distância média e distância de Hausdorff a 95\% entre o contorno completado e o verdadeiro; erro angular da tangente e erro absoluto de curvatura em relação ao verdadeiro.
+%   \item \textbf{Na máscara (E4):} Dice e IoU do SAT e do músculo contra as máscaras refinadas, e erro de área em cm$^2$, usando o espaçamento do DICOM.
+%   \item \textbf{Robustez:} taxa de convergência, de autointerseção e de candidatas descartadas.
+%   % \item \textbf{A jusante (E5):} Dice do VAT na cascata de Marques et al., com e sem o contorno completado.
+%   % \item \textbf{Comparação:} testes pareados de Wilcoxon por exame, correção de Holm, tamanho de efeito e intervalos de confiança por bootstrap. Os resultados são separados por tamanho de falha (de 5\% a 50\%).
+%   % \item \textbf{Concordância clínica:} gráficos de Bland--Altman para as áreas de SAT e de músculo.
+% \end{itemize}
+
+% \section{Implementação}
+
+%   O pré-processamento das imagens será feito por meio da biblioteca \cite{scikit-image} e o módulo de processamento de imagens do \cite{2020SciPy-NMeth}.
+%   O algoritmo de \citeonline{zhou2012euler} foi construído em $C++$, mas pretende-se implementá-lo também em Python, com NumPy \cite{harris2020array} e SciPy para a parte numérica e a biblioteca Shapely \cite{shapely} para confecção das curvas. 
+
+% % \subsection{Riscos e mitigações}
+
+% % \begin{table}[h!]
+% % \centering
+% % \caption{Riscos e mitigações.}
+% % \label{tab:riscos}
+% % \begin{tabularx}{\textwidth}{@{}X X@{}}
+% % \toprule
+% % \textbf{Risco} & \textbf{Mitigação} \\
+% % \midrule
+% % A curvatura do músculo não varia linearmente & Testar H3 e comparar com Hermite e com a espiral contínua \\
+% % Erro na estimativa de pontas e tangentes & Medir a sensibilidade (E3) e gerar candidatas dentro da incerteza angular \\
+% % O entalhe da linha alba e outras quinas não são suaves & Tratar o entalhe como falha própria ou dividir a curva em dois trechos \\
+% % Falhas extensas, com tangentes pouco informativas & Medir o tamanho crítico (E1), declarar o limite de uso e sinalizar a região completada \\
+% % A detecção de falhas pelo limiar do próprio contorno erra & Comparar com a detecção por componentes conectados e medir em E3 \\
+% % Existência e unicidade da EAS em aberto & Registrar a convergência e usar Hermite como alternativa \\
+% % Pesos de escolha ajustados com poucos contornos & Validação cruzada e pesos fixos depois \\
+% % Preencher uma abertura real, como hérnia ou cirurgia & Excluir esses casos, manter o contorno original e sinalizar a região reconstruída \\
+% % Base de pacientes do sexo feminino & Declarar a limitação e buscar uma base externa com ambos os sexos \\
+% % \bottomrule
+% % \end{tabularx}
+% % \end{table}

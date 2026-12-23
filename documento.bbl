@@ -94,8 +94,12 @@
 {KLETTE, R.; ROSENFELD, A. \textbf{Digital Geometry: Geometric Methods for Digital Image Analysis}. San Francisco, CA: Morgan Kaufmann, 2004.}
 
 \bibitem[Marques \textit{et al.} 2026]{marques2026superpixel}
-\abntrefinfo{Marques \textit{et al.}}{MARQUES \textit{et al.}}{2026}
+\abntrefinfo{Marques \textit{et al.}}{MARQUES \textit{et al.}}{2026a}
 {MARQUES, A. \textit{et al.} Automated body composition analysis in l3 computed tomography via superpixel cascade classification and euclidean distance transform. In:  \textbf{Proceedings of the Brazilian Conference on Intelligent Systems (BRACIS 2026)}. [S.l.]: Springer, 2026. p. 101--115.}
+
+\bibitem[Marques \textit{et al.} 2026]{lima2026cascade}
+\abntrefinfo{Marques \textit{et al.}}{MARQUES \textit{et al.}}{2026b}
+{MARQUES, A. L.~d. L.; NASCIMENTO, A.~D. C.; BEZERRA, P. O.~D. S.; VERDE, S. M.~M. L.; ARAUJO, T.~P. de. Cascade-based machine learning for skeletal muscle and adipose tissue segmentation in ct images with coarse annotations. In:  SPRINGER. \textbf{Brazilian Conference on Intelligent Systems}. [S.l.], 2026. p. 3--17.}
 
 \bibitem[Melo \textit{et al.} 2024]{melo2024segmentacao}
 \abntrefinfo{Melo \textit{et al.}}{MELO \textit{et al.}}{2024}
