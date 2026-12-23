@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  23 DEC 2026 16:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  23 DEC 2026 16:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1474,14 +1474,14 @@ Overfull \hbox (9.18506pt too wide) in paragraph at lines 7--7
 
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
 (Font)              scaled to size 12.0pt on input line 12.
-) [2
+[2
 
-] [3] (./2-textuais/1-introducao.tex
+]) [3] (./2-textuais/1-introducao.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 12.0pt on input line 4.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 14.
-<figuras/TC-L3-Frontal-Cima.png, id=98, 913.4125pt x 311.1625pt>
+<figuras/TC-L3-Frontal-Cima.png, id=102, 913.4125pt x 311.1625pt>
 File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
 Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 14.
@@ -1500,7 +1500,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./figuras/TC-L3-Frontal-Cima.png (PNG copy)>]
-<figuras/TC-L3-segmentada.png, id=134, 670.505pt x 488.82625pt>
+<figuras/TC-L3-segmentada.png, id=138, 670.505pt x 488.82625pt>
 File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
 Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 48.
@@ -1553,22 +1553,19 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
  [21]) (./2-textuais/4-Cronograma.tex [22]
-LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 30.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 73.
+LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 75.
  [23
 
-]
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.0pt on input line 70.
-LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
-(Font)              scaled to size 10.0pt on input line 72.
- [24]) (./documento.bbl [25]
+]) (./documento.bbl [24]
 bibitemlist
 LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
 (Font)              scaled to size 12.0pt on input line 73.
-[26
+[25
 
-] [27]) [28]
+] [26]) [27]
 
 Package glossaries Warning: No \printglossary or \printglossaries found. 
 (Remove \makeglossaries if you don't want any glossaries.) 
@@ -1584,21 +1581,21 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 37135 strings out of 474222
- 617562 string characters out of 5748733
- 1985975 words of memory out of 5000000
- 58383 multiletter control sequences out of 15000+600000
- 663354 words of font info for 289 fonts, out of 8000000 for 9000
+ 37128 strings out of 474222
+ 617433 string characters out of 5748733
+ 1957975 words of memory out of 5000000
+ 58382 multiletter control sequences out of 15000+600000
+ 662738 words of font info for 285 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,20n,120p,2419b,752s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,20n,120p,2419b,748s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{glo:tc} has been referenced but does not exist, replaced by a fixed one
 
 </usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexas.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on documento.pdf (29 pages, 869084 bytes).
+Output written on documento.pdf (28 pages, 867016 bytes).
 PDF statistics:
- 861 PDF objects out of 1000 (max. 8388607)
- 788 compressed objects within 8 object streams
+ 866 PDF objects out of 1000 (max. 8388607)
+ 794 compressed objects within 8 object streams
  139 named destinations out of 1000 (max. 500000)
- 39696 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 37664 words of extra memory for PDF output out of 42996 (max. 10000000)
 

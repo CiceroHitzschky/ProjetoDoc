@@ -1,14 +1,14 @@
 
 	
-\chapter{Cronograma de trabalho}
+\chapter{Hipóteses, Cronograma e Declaração do uso de IA}
 
-\subsection{Hipóteses Formais da Tese}\label{sec:hipoteses_formais}
+\section{Hipóteses Formais da Tese}\label{sec:hipoteses_formais}
 Para guiar o desenvolvimento metodológico e a validação experimental ao longo do doutorado, formalizam-se as seguintes hipóteses de pesquisa, fundamentadas na Teoria de Transporte Ótimo Não-Balanceado e no Cálculo Variacional \cite{chizat2018unbalanced, zhou2012euler, melo2024segmentacao}:
 
 \begin{enumerate}[label=\textbf{H\arabic*:}]
   \item \textbf{Superioridade Quantitativa e Invariância Topológica (Hipótese Principal):} A reconstrução variacional do contorno muscular abdominal em fatias TC-L3, formulada via fluxo de gradiente de Transporte Ótimo Não-Balanceado (EWAC-UOT), atinge Coeficiente de Similaridade de Dice $\text{DSC} \ge 95{,}0\%$ na separação tecidual entre SAT e VAT, superando de forma estatisticamente significativa ($p < 0{,}001$, no teste pareado de Wilcoxon com correção de Holm-Bonferroni) o modelo estatístico de forma PDM/SSM de \citeonline{melo2024segmentacao} e a cascata supervisionada por superpixels de \citeonline{marques2026superpixel}.
 
-  \item \textbf{Tolerância Extensiva a Oclusões e Preservação Geométrica (Hipótese Secundária):} Enquanto métodos baseados em interpolação puramente geométrica por curvatura (\emph{Splines} de Arcos de Euler) sofrem degradação estrutural abrupta em oclusões superiores a $20\%$ do perímetro \cite{zhou2012euler}, o modelo EWAC-UOT mantém a estabilidade do contorno e a precisão de borda sub-centimétrica ($\text{HD}_{95} \le 5{,}0\text{ mm}$ e $\text{MSD} \le 2{,}5\text{ mm}$) em falhas sintéticas de até $35\%$ a $40\%$ do perímetro muscular, devido à força atratora contínua do campo de radiodensidade em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
+  \item \textbf{Tolerância Extensiva a Oclusões e Preservação Geométrica (Hipótese Secundária):} Enquanto métodos baseados em interpolação puramente geométrica por curvatura (\emph{Splines} de Arcos de Euler) sofrem degradação estrutural abrupta em oclusões superiores a $20\%$ do perímetro \cite{zhou2012euler}, o modelo EWAC-UOT mantém a estabilidade do contorno e a precisão de borda sub-centimétrica ($\text{HD}_{95} \le 5{,}0\text{ mm}$ e $\text{MSD} \le 2{,}5\text{ mm}$) em falhas sintéticas de até $35\%$ a $40\%$ do perímetro muscular, devido à força atratora contínua do campo de radiodensidade em HU \cite{chizat2018unbalanced, ni2009local}.
 
   \item \textbf{Robustez Radiodensométrica sob Miosteatose Severa (Hipótese Terciária):} Em razão da topologia fraca e da insensibilidade a oscilações locais induzidas pela distância $W_1$ com relaxamento por divergência KL \cite{chizat2018unbalanced, ni2009local}, o modelo EWAC-UOT apresenta uma taxa de degradação relativa de desempenho em Dice $\le 2{,}5\%$ ao processar fatias tomográficas com miosteatose severa ($\text{SMD} < 37{,}8\text{ HU}$) \cite{mialich2025association}, apresentando resiliência estatisticamente superior aos classificadores locais baseados em limiares radiodensométricos rígidos e superpixels \cite{marques2026superpixel}.
 \end{enumerate}
@@ -18,46 +18,49 @@ Para guiar o desenvolvimento metodológico e a validação experimental ao longo
 % A qualificação, no 4º semestre, ocorre com o completamento por \gls{eas} já implementado e avaliado em falhas artificiais, e a escolha por critérios geométricos e a validação em máscaras abertas vêm depois. 
 % Espera-se que cada etapa principal gere um artigo.
 
-{\footnotesize
-\renewcommand{\arraystretch}{0.9}
-\setlength{\extrarowheight}{-3pt}
-\setlength{\LTpre}{4pt}
-\setlength{\LTpost}{4pt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{8cm}|*{8}{c|}}
-    \caption{Cronograma de atividades.} \\
-    \hline
-    Atividades & \multicolumn{8}{c|}{Período (semestres)} \\ \cline{2-9}
-    & 1º & 2º & 3º & 4º & 5º & 6º & 7º & 8º \\ \hline
-    \endfirsthead
+% {\footnotesize
+% \renewcommand{\arraystretch}{0.9}
+% \setlength{\extrarowheight}{-3pt}
+% \setlength{\LTpre}{4pt}
+% \setlength{\LTpost}{4pt}
+% \begin{longtable}{|>{\raggedright\arraybackslash}p{8cm}|*{8}{c|}}
+%     \caption{Cronograma de atividades.} \\
+%     \hline
+%     Atividades & \multicolumn{8}{c|}{Período (semestres)} \\ \cline{2-9}
+%     & 1º & 2º & 3º & 4º & 5º & 6º & 7º & 8º \\ \hline
+%     \endfirsthead
 
-    \multicolumn{9}{c}{{\tablename\ \thetable{} -- continuação}} \\
-    \hline
-    Atividades & \multicolumn{8}{c|}{Período} \\ \cline{2-9}
-    & 1º & 2º & 3º & 4º & 5º & 6º & 7º & 8º \\ \hline
-    \endhead
+%     \multicolumn{9}{c}{{\tablename\ \thetable{} -- continuação}} \\
+%     \hline
+%     Atividades & \multicolumn{8}{c|}{Período} \\ \cline{2-9}
+%     & 1º & 2º & 3º & 4º & 5º & 6º & 7º & 8º \\ \hline
+%     \endhead
 
-    \hline
-    \multicolumn{9}{r}{{Continua...}} \\
-    \endfoot
+%     \hline
+%     \multicolumn{9}{r}{{Continua...}} \\
+%     \endfoot
 
-    \hline
-    \endlastfoot
+%     \hline
+%     \endlastfoot
 
-    Cumprimento de créditos em disciplinas & X & X & X & X& & & & \\ \hline
-    Revisão bibliográfica sistematizada e aprofundada & X & X & X & & & & & \\ \hline
-    Reprodução do método de Melo et al. e linhas de base & & X & X & & & & & \\ \hline
-    Detecção de falhas, extração das pontas e implementação da EAS & & X & X & X & & & & \\ \hline
-    Critérios de escolha da curva e limites do método & & & & X & X & & & \\ \hline
-    Exame de qualificação de doutorado & & & & X & & & & \\ \hline
-    Experimentos com falhas artificiais (E1 a E3) & & & & X & X & X & & \\ \hline
-    Experimentos com máscaras abertas e efeito no VAT (E4, E5) & & & & & X & X & X & \\ \hline
-    Redação de artigos científicos & & & & X & X & X & X & X \\ \hline
-    Redação da tese & & & & & & & X & X \\ \hline
-    Defesa da tese & & & & & & & & X \\ \hline
-\end{longtable}}
+%     Cumprimento de créditos em disciplinas & X & X & X & X& & & & \\ \hline
+%     Revisão bibliográfica sistematizada e aprofundada & X & X & X & & & & & \\ \hline
+%     Reprodução do método de Melo et al. e linhas de base & & X & X & & & & & \\ \hline
+%     Detecção de falhas, extração das pontas e implementação da EAS & & X & X & X & & & & \\ \hline
+%     Critérios de escolha da curva e limites do método & & & & X & X & & & \\ \hline
+%     Exame de qualificação de doutorado & & & & X & & & & \\ \hline
+%     Experimentos com falhas artificiais (E1 a E3) & & & & X & X & X & & \\ \hline
+%     Experimentos com máscaras abertas e efeito no VAT (E4, E5) & & & & & X & X & X & \\ \hline
+%     Redação de artigos científicos & & & & X & X & X & X & X \\ \hline
+%     Redação da tese & & & & & & & X & X \\ \hline
+%     Defesa da tese & & & & & & & & X \\ \hline
+% \end{longtable}}
 
-Os artigos previstos são: artigo 1 (EAS básica), ao fim do 4º semestre; artigo 2 (escolha da curva e limites), no 6º semestre; e artigo 3 (validação em máscaras abertas e efeito no VAT), no 8º semestre.
+% Os artigos previstos são: artigo 1 (EAS básica), ao fim do 4º semestre; artigo 2 (escolha da curva e limites), no 6º semestre; e artigo 3 (validação em máscaras abertas e efeito no VAT), no 8º semestre.
 
+\section{Cronograma}
+  O plano cobre 48 meses (8 semestres), com início previsto em 2027. 
+  Os semestres e marcos podem ser ajustados ao calendário do programa. 
 {\footnotesize
 \renewcommand{\arraystretch}{0.95}
 \setlength{\extrarowheight}{-2pt}
@@ -110,3 +113,9 @@ Escrita da versão final da Tese de Doutorado & & & & & & & X & X \\
 \hline
 \end{longtable}
 }
+
+
+\section{Declaração do Uso de Inteligência Artificial Generativa}
+
+Declaro que utilizei inteligência artificial generativa (o assistente Claude, da Anthropic) na confecção e refinamento deste projeto. 
+A ferramenta foi usada para organizar a estrutura do texto, melhorando a coesão ortográfica bem como na realização de alguns cálculos e códigos em LaTeX sempre sob minha supervisão.

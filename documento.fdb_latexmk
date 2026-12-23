@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex documento"] 1798052691.54177 "documento.aux" "documento.bbl" "documento" 1798052693.33548 0
+["bibtex documento"] 1798053218.15499 "documento.aux" "documento.bbl" "documento" 1798053409.09157 0
   "./3-pos-textuais/referencias.bib" 1797991384.6361 22153 57c9bf5556205e7ee599c8fa6963c121 ""
   "./abntex2-alf.bst" 1798041117.8854 60017 3b51cdd6cea6d2ade27a37634fb8ed25 ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
-  "documento.aux" 1798052692.86155 35773 3f45ae8d92059c1500d11dc1e351deed "pdflatex"
+  "documento.aux" 1798053408.67634 36736 9bb7eca12b6196526cc81591a3a0c257 "pdflatex"
   (generated)
   "documento.bbl"
   "documento.blg"
   (rewritten before read)
-["makeindex documento.idx"] 1798052687.73729 "documento.idx" "documento.ind" "documento" 1798052693.33538 0
-  "documento.idx" 1798052692.3209 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex documento.idx"] 1798053216.07122 "documento.idx" "documento.ind" "documento" 1798053409.09147 0
+  "documento.idx" 1798053408.08534 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "documento.ilg"
   "documento.ind"
   (rewritten before read)
-["pdflatex"] 1798052691.64504 "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" "documento.pdf" "documento" 1798052693.33562 0
+["pdflatex"] 1798053407.35555 "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" "documento.pdf" "documento" 1798053409.09171 0
   "/etc/texmf/web2c/texmf.cnf" 1786572441.53101 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/cicero_hitzschky/Área de trabalho/ComputacaoDoutorado/Texto/documento.tex" 1798040824.63382 13080 5c8f7f32258fb43b3fe379687c534cc6 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
@@ -287,14 +287,14 @@
   "2-textuais/1-introducao.tex" 1798042912.83079 15630 0db20d59756605f2f52cf2ebcb8d5888 ""
   "2-textuais/2-fundamentacao-teorica.tex" 1798052687.53219 32107 85e2c6a69eefba464cb5253c540a4517 ""
   "2-textuais/2-revisao.tex" 1798045899.43514 31750 ce6ea859b5f85ce22ef8dad64ddaaef2 ""
-  "2-textuais/3-metodologia.tex" 1797996435.5749 24810 12d2f726bcca0b3577442b1d798600a8 ""
-  "2-textuais/4-Cronograma.tex" 1797997036.85446 6935 d5c0e3a08f23e783d625b4395044bae1 ""
+  "2-textuais/3-metodologia.tex" 1798052774.15264 24804 e7d9fee16c7b1b0047ca0bd75e395d3f ""
+  "2-textuais/4-Cronograma.tex" 1798053407.15726 7570 7388ed379ed9afcbe65407460c479442 ""
   "3-pos-textuais/glossario.tex" 1787263139.53914 1325 bece85bf2ed1bad79d64e9c045f5b991 ""
-  "documento.aux" 1798052692.86155 35773 3f45ae8d92059c1500d11dc1e351deed "pdflatex"
-  "documento.bbl" 1798052691.64086 11068 b9f0bb3e40262123c44ebc60f3505b71 "bibtex documento"
-  "documento.ind" 1798052687.84655 0 d41d8cd98f00b204e9800998ecf8427e "makeindex documento.idx"
+  "documento.aux" 1798053408.67634 36736 9bb7eca12b6196526cc81591a3a0c257 "pdflatex"
+  "documento.bbl" 1798053218.25138 11068 b9f0bb3e40262123c44ebc60f3505b71 "bibtex documento"
+  "documento.ind" 1798053216.19012 0 d41d8cd98f00b204e9800998ecf8427e "makeindex documento.idx"
   "documento.tex" 1798040824.63382 13080 5c8f7f32258fb43b3fe379687c534cc6 ""
-  "documento.toc" 1798052692.86755 3847 d20555d5a1f70e4cd44dbd8159e53870 "pdflatex"
+  "documento.toc" 1798053408.68334 4035 f95d9a5776d8302f7ba8a87b411bdea6 "pdflatex"
   "figuras/TC-L3-Frontal-Cima.png" 1797307299.15224 213862 09d2af8a49f5129af90570893fe668b8 ""
   "figuras/TC-L3-segmentada.png" 1797306324.4675 260201 f71ec610bec5cfa42f556d2a184c796c ""
   "lib/logo-ufc.PNG" 1797207034.08122 21822 6640b10a1fcb79ec4e6242ccfd9be051 ""

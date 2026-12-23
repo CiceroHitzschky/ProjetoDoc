@@ -11,7 +11,7 @@
   O parecer nº 4.617.764 do Comitê de Ética do Instituto do Câncer do Ceará foi emitido para o estudo anterior supondo a necessidade de emisão de parecer específico para a execução deste projeto. 
 
 
-\subsection{Metodologia de Avaliação por Oclusões Sintéticas Controladas}
+\section{Metodologia de Avaliação por Oclusões Sintéticas Controladas}
   Para avaliar a acurácia de reconstrução do contorno muscular de forma estritamente controlada e isenta de viés, emprega-se o conjunto de referência composto por 46 máscaras binárias fechadas (\emph{gold standard}), previamente selecionadas e validadas pelo critério de compacticidade geométrica do Quociente Isoperimétrico ($\text{IPQ} > 0{,}6$) \cite{melo2024segmentacao}. 
   Sobre este conjunto de controle, aplicam-se oclusões sintéticas angulares controladas de extensão percentual crescente ao longo do perímetro da parede muscular:
   \begin{equation}
@@ -20,7 +20,7 @@
   relativamente ao comprimento de arco total da estrutura abdominal \cite{zhou2012euler, melo2024segmentacao}. 
   Esse protocolo experimental possibilita mapear empiricamente o limiar de degradação geométrica e o ponto de ruptura funcional de cada algoritmo de completação, identificando a tolerância máxima a falhas antes do surgimento de desacoplamentos topológicos \cite{zhou2012euler, chizat2018unbalanced}.
 
-\subsection{Métricas Quantitativas de Avaliação}\label{sec:metricas_quantitativas}
+\section{Métricas Quantitativas de Avaliação}\label{sec:metricas_quantitativas}
 A fidelidade da reconstrução do contorno muscular esquelético e a acurácia da separação resultante entre o SAT e o VAT são mensuradas por meio de métricas quantitativas regionais, métricas de distância geométrica de borda e testes de hipótese estatística \cite{melo2024segmentacao, marques2026superpixel, zhou2012euler}.
 
 \begin{enumerate}[label=\arabic*.]
