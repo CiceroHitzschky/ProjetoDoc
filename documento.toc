@@ -2,43 +2,45 @@
 \babel@toc {brazil}{}\relax 
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{3}{chapter.1}%
-\contentsline {section}{\numberline {1.1}O Papel Estrutural do Tecido Muscular Esquelético }{3}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Importância Clínica da Qualidade Muscular e o Problema Físico-Anatômico das Máscaras Abertas}{5}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Objetivos Geral e Específicos}{6}{section.1.3}%
-\contentsline {subsubsection}{\numberline {1.3.0.1}1.5 Revisão Fisiológica e Metabólica da Sarcopenia e Miosteatose em Oncologia}{6}{subsubsection.1.3.0.1}%
-\contentsline {subsubsection}{\numberline {1.3.0.2}2.6 Limitações das Técnicas Clássicas de Processamento de Imagens}{8}{subsubsection.1.3.0.2}%
+\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{4}{chapter.1}%
+\contentsline {section}{\numberline {1.1}O Papel Estrutural do Tecido Muscular Esquelético }{4}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Importância Clínica da Qualidade Muscular e o Problema Físico-Anatômico das Máscaras Abertas}{6}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objetivos Geral e Específicos}{7}{section.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.0.1}1.5 Revisão Fisiológica e Metabólica da Sarcopenia e Miosteatose em Oncologia}{8}{subsubsection.1.3.0.1}%
+\contentsline {subsubsection}{\numberline {1.3.0.2}2.6 Limitações das Técnicas Clássicas de Processamento de Imagens}{9}{subsubsection.1.3.0.2}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Análise de \citeonline {melo2026unsupervised}}{9}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Limitações}{9}{subsection.2.1.1}%
-\contentsline {section}{\numberline {2.2}Análise de \citeonline {marques2026superpixel}}{10}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Limitações}{10}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3} Análise de \citeonline {zhou2012euler}}{11}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Limitações}{11}{subsection.2.3.1}%
-\contentsline {section}{\numberline {2.4} Análise de \citeonline {gao2014interpolation}}{12}{section.2.4}%
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Análise de \citeonline {melo2026unsupervised}}{10}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Limitações}{10}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Análise de \citeonline {marques2026superpixel}}{11}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Limitações}{11}{subsection.2.2.1}%
+\contentsline {section}{\numberline {2.3} Análise de \citeonline {zhou2012euler}}{12}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Limitações}{12}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4} Análise de \citeonline {gao2014interpolation}}{13}{section.2.4}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Fundamentação Teórica e Modelo Proposto}}{14}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Teoria do Transporte Ótimo}{14}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Representação de Imagens como Medida de Probabilidade}{15}{section.3.2}%
-\contentsline {paragraph}{\numberline {3.2.0.0.1}Propriedades Matemáticas Fundamentais para a Tese:}{16}{paragraph.3.2.0.0.1}%
-\contentsline {section}{\numberline {3.3}Generalização para o Transporte Ótimo Não-Balanceado}{16}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Formulação Variacional por Transporte Ótimo Não-Balanceado (UOT)}{16}{subsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.1.1}Unificação Variacional: O Funcional EWAC-UOT}{17}{subsubsection.3.3.1.1}%
-\contentsline {subsubsection}{\numberline {3.3.1.2}Extensão 2.5D / 3D Adaptativa e Reconstrução Intracamada Autônoma}{18}{subsubsection.3.3.1.2}%
-\contentsline {section}{\numberline {3.4}Otimização Computacional e Algoritmo Primal-Dual}{19}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Derivação Formal das Equações de Euler-Lagrange}{19}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Algoritmo Dual de Sinkhorn para Resolução em Tempo Real do UOT}{20}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Pseudocódigo Estruturado do Algoritmo EWAC-UOT}{20}{subsection.3.4.3}%
-\contentsline {subsubsection}{\numberline {3.4.3.1}4.4 Análise de Complexidade Computacional}{20}{subsubsection.3.4.3.1}%
-\contentsline {subsubsection}{\numberline {3.4.3.2}4.5 Arquitetura de Software e Computação de Alta Performance (GPU CUDA)}{21}{subsubsection.3.4.3.2}%
-\contentsline {subsubsection}{\numberline {3.4.3.3}Apêndice E: Tabela Estendida de Variáveis e Notações Matemáticas}{22}{subsubsection.3.4.3.3}%
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Fundamentação Teórica e Modelo Proposto}}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Teoria do Transporte Ótimo}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Representação de Imagens como Medida de Probabilidade}{16}{section.3.2}%
+\contentsline {paragraph}{\numberline {3.2.0.0.1}Propriedades Matemáticas Fundamentais para a Tese:}{17}{paragraph.3.2.0.0.1}%
+\contentsline {section}{\numberline {3.3}Generalização para o Transporte Ótimo Não-Balanceado}{17}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Formulação Variacional por Transporte Ótimo Não-Balanceado (UOT)}{17}{subsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.1.1}Unificação Variacional: O Funcional EWAC-UOT}{18}{subsubsection.3.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.3.1.2}Extensão 2.5D / 3D Adaptativa e Reconstrução Intracamada Autônoma}{19}{subsubsection.3.3.1.2}%
+\contentsline {section}{\numberline {3.4}Otimização Computacional e Algoritmo Primal-Dual}{20}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Derivação Formal das Equações de Euler-Lagrange}{20}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Algoritmo Dual de Sinkhorn para Resolução em Tempo Real do UOT}{21}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Pseudocódigo Estruturado do Algoritmo EWAC-UOT}{22}{subsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.3.1}4.4 Análise de Complexidade Computacional}{22}{subsubsection.3.4.3.1}%
+\contentsline {subsubsection}{\numberline {3.4.3.2}4.5 Arquitetura de Software e Computação de Alta Performance (GPU CUDA)}{23}{subsubsection.3.4.3.2}%
+\contentsline {subsubsection}{\numberline {3.4.3.3}Apêndice E: Tabela Estendida de Variáveis e Notações Matemáticas}{23}{subsubsection.3.4.3.3}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Proposta Metodológica}}{24}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Base de Dados e Aspectos Éticos}{24}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Metodologia de Avaliação por Oclusões Sintéticas Controladas}{24}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Métricas Quantitativas de Avaliação}{24}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Desenho Experimental Comparativo}{26}{subsection.4.1.3}%
-\contentsline {section}{\numberline {4.2}5.5 Validação em Banco Clínico de Validação Externa e Validação Cruzada}{27}{section.4.2}%
+\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Proposta Metodológica}}{26}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Base de Dados e Aspectos Éticos}{26}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Metodologia de Avaliação por Oclusões Sintéticas Controladas}{26}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Métricas Quantitativas de Avaliação}{27}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Desenho Experimental Comparativo}{28}{subsection.4.1.3}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Cronograma de trabalho}}{29}{chapter.5}%
+\contentsline {subsection}{\numberline {5.0.1}Hipóteses Formais da Tese}{29}{subsection.5.0.1}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{29}{section*.6}%
+\contentsline {chapter}{\MakeTextUppercase []{REFER\^ENCIAS}}{32}{section*.6}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  23 DEC 2026 00:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  23 DEC 2026 00:37
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1467,26 +1467,21 @@ l.287 	\imprimirfolhaderosto{}
 
 
 
-]
-No file documento.toc.
+] (./documento.toc
+Overfull \hbox (9.18506pt too wide) in paragraph at lines 7--7
+ [][] [][]\T1/ntxtlf/b/n/12 (-20) Importância Clí-nica da Qua-li-dade Mus-cu-lar e o Pro-blema Físico-Anatômico 
+ []
+
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
+(Font)              scaled to size 12.0pt on input line 9.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
+(Font)              scaled to size 12.0pt on input line 13.
 [2
 
-] (./2-textuais/1-introducao.tex
-
-LaTeX Warning: Citation `mourtzakis2008practical' on page 3 undefined on input line 4.
-
-
-LaTeX Warning: Citation `caan2018association' on page 3 undefined on input line 5.
-
-
-LaTeX Warning: Citation `bradshaw2019association' on page 3 undefined on input line 5.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 3 undefined on input line 5.
-
+]) [3] (./2-textuais/1-introducao.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 13.
-<figuras/TC-L3-Frontal-Cima.png, id=25, 913.4125pt x 311.1625pt>
+<figuras/TC-L3-Frontal-Cima.png, id=126, 913.4125pt x 311.1625pt>
 File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
 Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
@@ -1495,51 +1490,17 @@ File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
 Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
 (pdftex.def)             Requested size: 373.24269pt x 127.14539pt.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 13.
-
-LaTeX Warning: Citation `steele2021segmentation' on page 3 undefined on input line 13.
-
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 3 undefined on input line 16.
-
-
-LaTeX Warning: Reference `fig:tc-l3-front-cima' on page 3 undefined on input line 16.
-
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 8.8pt on input line 18.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 6.6pt on input line 18.
-
-LaTeX Warning: Citation `mourtzakis2008practical' on page 3 undefined on input line 18.
-
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 3 undefined on input line 18.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 3 undefined on input line 18.
-
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 12.0pt on input line 23.
-
-LaTeX Warning: Reference `fig:tc-l3-ground truth' on page 3 undefined on input line 23.
-
-
-LaTeX Warning: Citation `steele2021segmentation' on page 3 undefined on input line 23.
-
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
-(Font)              scaled to size 12.0pt on input line 31.
-
-LaTeX Warning: Reference `fig:tc-l3-ground truth' on page 3 undefined on input line 31.
-
-[3
+ [4
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./figuras/TC-L3-Frontal-Cima.png (PNG copy)>]
-
-LaTeX Warning: Reference `fig:tc-l3-ground truth' on page 4 undefined on input line 35.
-
-<figuras/TC-L3-segmentada.png, id=40, 670.505pt x 488.82625pt>
+<figuras/TC-L3-segmentada.png, id=159, 670.505pt x 488.82625pt>
 File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
 Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
@@ -1548,284 +1509,42 @@ File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
 Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
 (pdftex.def)             Requested size: 226.56764pt x 165.17685pt.
-
-LaTeX Warning: Citation `steele2021segmentation' on page 4 undefined on input line 47.
-
-
-LaTeX Warning: Citation `steele2021segmentation' on page 4 undefined on input line 50.
-
 LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 55.
-(/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
+ (/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
 )
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
 (Font)              scaled to size 12.0pt on input line 55.
-
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 4 undefined on input line 69.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 4 undefined on input line 77.
-
-[4{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figuras/TC-L3-segmentada.png>]
-
-LaTeX Warning: Citation `mialich2025association' on page 5 undefined on input line 80.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 5 undefined on input line 97.
-
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 5 undefined on input line 114.
-
-
-LaTeX Warning: Citation `gonzalez2018digital' on page 5 undefined on input line 115.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 5 undefined on input line 115.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 5 undefined on input line 115.
-
-
-LaTeX Warning: Citation `mourtzakis2008practical' on page 5 undefined on input line 117.
-
-
-LaTeX Warning: Citation `caan2018association' on page 5 undefined on input line 117.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 5 undefined on input line 117.
-
-[5]
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 6 undefined on input line 125.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 6 undefined on input line 126.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 6 undefined on input line 127.
-
-[6]
+ [5{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figuras/TC-L3-segmentada.png>] [6] [7]
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 8.8pt on input line 179.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 6.6pt on input line 179.
- [7]) (./2-textuais/2-revisao.tex [8]
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 9 undefined on input line 4.
-
+ [8]) (./2-textuais/2-revisao.tex [9]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\citeonline ' on input line 4.
 
-
-LaTeX Warning: Citation `cootes1995active' on page 9 undefined on input line 17.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 9 undefined on input line 17.
-
-
-LaTeX Warning: Citation `dryden2016statistical' on page 9 undefined on input line 21.
-
-
-LaTeX Warning: Citation `dryden2016statistical' on page 9 undefined on input line 27.
-
-
-LaTeX Warning: Citation `fletcher2004principal' on page 9 undefined on input line 27.
-
-
-LaTeX Warning: Citation `srivastava2011shape' on page 9 undefined on input line 28.
-
-[9
+[10
 
 ]
-
-LaTeX Warning: Citation `peura1997efficiency' on page 10 undefined on input line 33.
-
-
-LaTeX Warning: Citation `klette2004digital' on page 10 undefined on input line 33.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 10 undefined on input line 34.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 10 undefined on input line 42.
-
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\citeonline ' on input line 42.
 
-
-LaTeX Warning: Citation `marques2026superpixel' on page 10 undefined on input line 44.
-
-
-LaTeX Warning: Citation `gonzalez2018digital' on page 10 undefined on input line 55.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 10 undefined on input line 55.
-
-
-LaTeX Warning: Citation `dryden2016statistical' on page 10 undefined on input line 56.
-
-
-LaTeX Warning: Citation `fletcher2004principal' on page 10 undefined on input line 56.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 10 undefined on input line 57.
-
-[10]
-
-LaTeX Warning: Citation `achanta2012slic' on page 11 undefined on input line 59.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 11 undefined on input line 59.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 11 undefined on input line 60.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 11 undefined on input line 63.
-
+[11]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\citeonline ' on input line 63.
 
-
-LaTeX Warning: Citation `zhou2012euler' on page 11 undefined on input line 65.
-
-
-LaTeX Warning: Citation `gonzalez2018digital' on page 11 undefined on input line 77.
-
-
-LaTeX Warning: Citation `mourtzakis2008practical' on page 11 undefined on input line 78.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 11 undefined on input line 78.
-
-
-LaTeX Warning: Citation `gonzalez2018digital' on page 11 undefined on input line 81.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 11 undefined on input line 82.
-
-[11]
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 91.
-
+[12]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\citeonline ' on input line 91.
 
+[13]) (./2-textuais/2-fundamentacao-teorica.tex [14] [15
 
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 93.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 94.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 99.
-
-
-LaTeX Warning: Citation `santambrogio2015optimal' on page 12 undefined on input line 99.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 101.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 102.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 103.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 104.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 12 undefined on input line 106.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 107.
-
-
-LaTeX Warning: Citation `agueh2011barycenters' on page 12 undefined on input line 107.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 12 undefined on input line 107.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 12 undefined on input line 108.
-
-
-LaTeX Warning: Citation `ni2009local' on page 12 undefined on input line 108.
-
-[12]) (./2-textuais/2-fundamentacao-teorica.tex [13]
-
-LaTeX Warning: Citation `surveyoptimal' on page 14 undefined on input line 98.
-
-
-LaTeX Warning: Citation `cayley1882monge' on page 14 undefined on input line 99.
-
-
-LaTeX Warning: Citation `surveyoptimal' on page 14 undefined on input line 101.
-
-
-LaTeX Warning: Citation `church1940p' on page 14 undefined on input line 103.
-
-
-LaTeX Warning: Citation `surveyoptimal' on page 14 undefined on input line 104.
-
-
-LaTeX Warning: Citation `villani2009optimal' on page 14 undefined on input line 112.
-
-[14
-
-]
-
-LaTeX Warning: Reference `def:esperanÃ§a_wasserstein' on page 15 undefined on input line 132.
-
-
-LaTeX Warning: Citation `villani2009optimal' on page 15 undefined on input line 140.
-
-
-LaTeX Warning: Citation `kak2001principles' on page 15 undefined on input line 149.
-
-
-LaTeX Warning: Citation `ni2007wasserstein' on page 15 undefined on input line 151.
-
-
-LaTeX Warning: Citation `villani2009optimal' on page 15 undefined on input line 165.
-
-[15]
-
-LaTeX Warning: Citation `gao2014interpolation' on page 16 undefined on input line 205.
-
-
-LaTeX Warning: Citation `santambrogio2015optimal' on page 16 undefined on input line 205.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 16 undefined on input line 206.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 16 undefined on input line 206.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 16 undefined on input line 206.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 16 undefined on input line 206.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 16 undefined on input line 208.
-
-
-LaTeX Warning: Citation `frogner2015learning' on page 16 undefined on input line 208.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 16 undefined on input line 209.
-
-
-LaTeX Warning: Citation `cuturi2013sinkhorn' on page 16 undefined on input line 209.
-
+] [16] [17]
 
 LaTeX Font Warning: Command \small invalid in math mode on input line 212.
 
@@ -1836,863 +1555,45 @@ Overfull \hbox (1.96165pt too wide) detected at line 214
 $[][]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 ^^V; ^^W\LMS/ntxsy/m/n/12 º \U/ntxmia/m/it/12 = [] []$  
  []
 
-[16]
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 17 undefined on input line 218.
-
-
-LaTeX Warning: Citation `cuturi2013sinkhorn' on page 17 undefined on input line 220.
-
-
-LaTeX Warning: Citation `peyre2019computational' on page 17 undefined on input line 220.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 17 undefined on input line 223.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 17 undefined on input line 223.
-
-
-LaTeX Warning: Citation `ni2009local' on page 17 undefined on input line 223.
-
-
-LaTeX Warning: Citation `chan2001active' on page 17 undefined on input line 228.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 17 undefined on input line 228.
-
 
 Overfull \hbox (3.27635pt too wide) detected at line 236
 $[][]$  
  []
 
-[17]
+[18] [19] [20]
 
-LaTeX Warning: Citation `chan2001active' on page 18 undefined on input line 239.
+LaTeX Warning: Reference `alg:ewac_uot' on page 21 undefined on input line 299.
 
-
-LaTeX Warning: Citation `zhou2012euler' on page 18 undefined on input line 241.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 18 undefined on input line 242.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 18 undefined on input line 242.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 18 undefined on input line 243.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 18 undefined on input line 243.
-
-
-LaTeX Warning: Citation `ni2009local' on page 18 undefined on input line 244.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 18 undefined on input line 245.
-
-
-LaTeX Warning: Citation `agueh2011barycenters' on page 18 undefined on input line 250.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 18 undefined on input line 250.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 18 undefined on input line 251.
-
-
-LaTeX Warning: Citation `agueh2011barycenters' on page 18 undefined on input line 251.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 18 undefined on input line 251.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 18 undefined on input line 256.
-
-
-LaTeX Warning: Citation `ni2009local' on page 18 undefined on input line 256.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 18 undefined on input line 256.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 18 undefined on input line 256.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 18 undefined on input line 256.
-
-
-LaTeX Warning: Citation `ni2009local' on page 18 undefined on input line 256.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 18 undefined on input line 256.
-
-[18]
-
-LaTeX Warning: Citation `zhou2012euler' on page 19 undefined on input line 263.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 19 undefined on input line 263.
-
-
-LaTeX Warning: Citation `cuturi2013sinkhorn' on page 19 undefined on input line 263.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 19 undefined on input line 263.
-
-
-LaTeX Warning: Citation `chambolle2011first' on page 19 undefined on input line 263.
-
-
-LaTeX Warning: Citation `chan2001active' on page 19 undefined on input line 263.
-
-
-LaTeX Warning: Citation `chan2001active' on page 19 undefined on input line 266.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 19 undefined on input line 266.
-
-
-LaTeX Warning: Citation `chan2001active' on page 19 undefined on input line 272.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 19 undefined on input line 273.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 19 undefined on input line 275.
-
-
-LaTeX Warning: Citation `ni2009local' on page 19 undefined on input line 275.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 19 undefined on input line 277.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 19 undefined on input line 277.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 19 undefined on input line 277.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 19 undefined on input line 280.
-
-
-LaTeX Warning: Citation `ni2009local' on page 19 undefined on input line 280.
-
-
-LaTeX Warning: Citation `cuturi2013sinkhorn' on page 19 undefined on input line 280.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 19 undefined on input line 280.
-
-
-LaTeX Warning: Citation `peyre2019computational' on page 19 undefined on input line 280.
-
-[19]
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 20 undefined on input line 292.
-
-
-LaTeX Warning: Reference `alg:ewac_uot' on page 20 undefined on input line 299.
-
-[20] [21] [22]) (./2-textuais/3-metodologia.tex [23]
-
-LaTeX Warning: Citation `lima2026cascade' on page 24 undefined on input line 7.
-
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 24 undefined on input line 7.
-
-
-LaTeX Warning: Citation `melo2026unsupervised' on page 24 undefined on input line 9.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 24 undefined on input line 15.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 24 undefined on input line 20.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 24 undefined on input line 20.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 24 undefined on input line 21.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 24 undefined on input line 21.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 24 undefined on input line 24.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 24 undefined on input line 24.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 24 undefined on input line 24.
-
-[24
+[21] [22] [23] [24]) (./2-textuais/3-metodologia.tex [25] [26
 
 ]
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 25 undefined on input line 27.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 25 undefined on input line 27.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 25 undefined on input line 32.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 25 undefined on input line 37.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 25 undefined on input line 37.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 39.
-
-LaTeX Font Info:    Trying to load font information for T3+ntxtlf on input line 39.
-LaTeX Font Info:    No file T3ntxtlf.fd. on input line 39.
-
-LaTeX Font Warning: Font shape `T3/ntxtlf/m/n' undefined
-(Font)              using `T3/cmr/m/n' instead on input line 39.
-
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
-File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
-)
-
-LaTeX Warning: Command \| invalid in math mode on input line 39.
-
-./2-textuais/3-metodologia.tex:39: Argument of \T3\| has an extra }.
-<inserted text> 
-                \par 
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-./2-textuais/3-metodologia.tex:39: Paragraph ended before \T3\| was complete.
-<to be read again> 
-                   \par 
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-./2-textuais/3-metodologia.tex:39: Missing $ inserted.
-<inserted text> 
-                $
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:39: Missing } inserted.
-<inserted text> 
-                }
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Missing } inserted.
-<inserted text> 
-                }
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Missing \right. inserted.
-<inserted text> 
-                \right .
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Missing \right. inserted.
-<inserted text> 
-                \right .
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Underfull \hbox (badness 10000) detected at line 39
-$[][]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 C[]; C[]\LMS/ntxsy/m/n/12 º \U/ntxmia/m/it/12 = [] []$
- []
-
-./2-textuais/3-metodologia.tex:39: Extra }, or forgotten $.
-<recently read> }
-                 
-l.39 ...ft( \left\{ \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \Big| x \in C_{\t...
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 39.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 39.
-
-./2-textuais/3-metodologia.tex:39: Argument of \T3\| has an extra }.
-<inserted text> 
-                \par 
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-./2-textuais/3-metodologia.tex:39: Paragraph ended before \T3\| was complete.
-<to be read again> 
-                   \par 
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-./2-textuais/3-metodologia.tex:39: Missing $ inserted.
-<inserted text> 
-                $
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:39: Missing } inserted.
-<inserted text> 
-                }
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Missing } inserted.
-<inserted text> 
-                }
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Display math should end with $$.
-<to be read again> 
-                   \tex_par:D 
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-The `$' that I just saw supposedly matches a previous `$$'.
-So I shall assume that you typed `$$' both times.
-
-./2-textuais/3-metodologia.tex:39: Extra }, or forgotten \endgroup.
-\par ...m \@noitemerr {\@@par }\fi \else {\@@par }
-                                                  \fi 
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-./2-textuais/3-metodologia.tex:39: Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.39 ...ft\{ \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \Big| x \in C_{\text{pre...
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-./2-textuais/3-metodologia.tex:39: Missing $ inserted.
-<inserted text> 
-                $
-l.39 ...\in C_{\text{gt}}} \|x - y\|_2 \Big| x \in
-                                                   C_{\text{pred}} \right\} ...
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:39: Extra \right.
-\rbrace ->\delimiter "5267309 
-                              
-l.39 ...y\|_2 \Big| x \in C_{\text{pred}} \right\}
-                                                   \cup \left\{ \min_{x \in ...
-I'm ignoring a \right that had no matching \left.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 39.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 39.
-
-./2-textuais/3-metodologia.tex:39: Argument of \T3\| has an extra }.
-<inserted text> 
-                \par 
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-./2-textuais/3-metodologia.tex:39: Paragraph ended before \T3\| was complete.
-<to be read again> 
-                   \par 
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-./2-textuais/3-metodologia.tex:39: Missing $ inserted.
-<inserted text> 
-                $
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:39: Missing } inserted.
-<inserted text> 
-                }
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Missing } inserted.
-<inserted text> 
-                }
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Missing \right. inserted.
-<inserted text> 
-                \right .
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:39: Extra }, or forgotten \endgroup.
-\par ...m \@noitemerr {\@@par }\fi \else {\@@par }
-                                                  \fi 
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-./2-textuais/3-metodologia.tex:39: Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.39 ...p \left\{ \min_{x \in C_{\text{pred}}} \|x
-                                                   - y\|_2 \Big| y \in C_{\t...
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-./2-textuais/3-metodologia.tex:39: Argument of \T3\| has an extra }.
-<inserted text> 
-                \par 
-l.39 ...\{ \min_{x \in C_{\text{pred}}} \|x - y\|_
-                                                  2 \Big| y \in C_{\text{gt}...
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-./2-textuais/3-metodologia.tex:39: Paragraph ended before \T3\| was complete.
-<to be read again> 
-                   \par 
-l.39 ...\{ \min_{x \in C_{\text{pred}}} \|x - y\|_
-                                                  2 \Big| y \in C_{\text{gt}...
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-./2-textuais/3-metodologia.tex:39: Missing $ inserted.
-<inserted text> 
-                $
-l.39 ...n C_{\text{pred}}} \|x - y\|_2 \Big| y \in
-                                                   C_{\text{gt}} \right\} \r...
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:39: Extra \right.
-\rbrace ->\delimiter "5267309 
-                              
-l.39 ...- y\|_2 \Big| y \in C_{\text{gt}} \right\}
-                                                   \right)
-I'm ignoring a \right that had no matching \left.
-
-./2-textuais/3-metodologia.tex:39: Extra \right.
-l.39 ...\Big| y \in C_{\text{gt}} \right\} \right)
-                                                  
-I'm ignoring a \right that had no matching \left.
-
-./2-textuais/3-metodologia.tex:40: Extra }, or forgotten \endgroup.
-\endmathdisplay@fleqn ...kip \@mathmargin \egroup 
-                                                  \ifnum \badness <\inf@bad ...
-l.40   \end{equation}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-Overfull \hbox (27.792pt too wide) detected at line 40
-  []
- []
-
-./2-textuais/3-metodologia.tex:40: Missing $ inserted.
-<inserted text> 
-                $
-l.40   \end{equation}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:40: Display math should end with $$.
-<to be read again> 
-                   \endgroup 
-l.40   \end{equation}
-                     
-The `$' that I just saw supposedly matches a previous `$$'.
-So I shall assume that you typed `$$' both times.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 25 undefined on input line 42.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 44.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 44.
-
-./2-textuais/3-metodologia.tex:44: Argument of \T3\| has an extra }.
-<inserted text> 
-                \par 
-l.44 ...ext{pred}}} \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \cdot \Delta s
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-./2-textuais/3-metodologia.tex:44: Paragraph ended before \T3\| was complete.
-<to be read again> 
-                   \par 
-l.44 ...ext{pred}}} \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \cdot \Delta s
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-./2-textuais/3-metodologia.tex:44: Missing $ inserted.
-<inserted text> 
-                $
-l.44 ...ext{pred}}} \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \cdot \Delta s
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:44: Missing } inserted.
-<inserted text> 
-                }
-l.44 ...ext{pred}}} \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \cdot \Delta s
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:44: Missing } inserted.
-<inserted text> 
-                }
-l.44 ...ext{pred}}} \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \cdot \Delta s
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Underfull \hbox (badness 10000) detected at line 44
-$[]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 C[]; C[]\LMS/ntxsy/m/n/12 º \U/ntxmia/m/it/12 = [] [] [] []$
- []
-
-./2-textuais/3-metodologia.tex:44: Extra }, or forgotten $.
-<recently read> }
-                 
-l.44 ...ext{pred}}} \min_{y \in C_{\text{gt}}} \|x
-                                                   - y\|_2 \cdot \Delta s
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 44.
-
-
-LaTeX Warning: Command \| invalid in math mode on input line 44.
-
-./2-textuais/3-metodologia.tex:44: Argument of \T3\| has an extra }.
-<inserted text> 
-                \par 
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-
-Runaway argument?
-./2-textuais/3-metodologia.tex:44: Paragraph ended before \T3\| was complete.
-<to be read again> 
-                   \par 
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-
-./2-textuais/3-metodologia.tex:44: Missing $ inserted.
-<inserted text> 
-                $
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:44: Missing } inserted.
-<inserted text> 
-                }
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:44: Missing } inserted.
-<inserted text> 
-                }
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:44: Display math should end with $$.
-<to be read again> 
-                   \tex_par:D 
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-The `$' that I just saw supposedly matches a previous `$$'.
-So I shall assume that you typed `$$' both times.
-
-./2-textuais/3-metodologia.tex:44: Extra }, or forgotten \endgroup.
-\par ...m \@noitemerr {\@@par }\fi \else {\@@par }
-                                                  \fi 
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-./2-textuais/3-metodologia.tex:44: Extra }, or forgotten \endgroup.
-<recently read> }
-                 
-l.44 ...d}}} \min_{y \in C_{\text{gt}}} \|x - y\|_
-                                                  2 \cdot \Delta s
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-./2-textuais/3-metodologia.tex:44: Missing $ inserted.
-<inserted text> 
-                $
-l.44 ...in_{y \in C_{\text{gt}}} \|x - y\|_2 \cdot
-                                                   \Delta s
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-./2-textuais/3-metodologia.tex:45: Extra }, or forgotten \endgroup.
-\endmathdisplay@fleqn ...kip \@mathmargin \egroup 
-                                                  \ifnum \badness <\inf@bad ...
-l.45   \end{equation}
-                     
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-Overfull \hbox (27.792pt too wide) detected at line 45
-  []
- []
-
-./2-textuais/3-metodologia.tex:45: Missing $ inserted.
-<inserted text> 
-                $
-l.45   \end{equation}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-./2-textuais/3-metodologia.tex:45: Display math should end with $$.
-<to be read again> 
-                   \endgroup 
-l.45   \end{equation}
-                     
-The `$' that I just saw supposedly matches a previous `$$'.
-So I shall assume that you typed `$$' both times.
-
-[25]
-LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 46.
+LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 49.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
 File: t1ntxtt.fd 2012/04/20 v3.1
 )
 LaTeX Font Info:    Font shape `T1/ntxtt/m/n' will be
-(Font)              scaled to size 12.0pt on input line 46.
+(Font)              scaled to size 12.0pt on input line 49.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ntxtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+ [27]) (./2-textuais/4-Cronograma.tex [28]
+LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 30.
+ [29
 
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 26 undefined on input line 46.
-
-
-LaTeX Warning: Citation `mialich2025association' on page 26 undefined on input line 48.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 26 undefined on input line 48.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 26 undefined on input line 54.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 26 undefined on input line 54.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 26 undefined on input line 58.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 26 undefined on input line 58.
-
-
-LaTeX Warning: Citation `zhou2012euler' on page 26 undefined on input line 61.
-
-
-LaTeX Warning: Citation `melo2024segmentacao' on page 26 undefined on input line 63.
-
-
-LaTeX Warning: Citation `marques2026superpixel' on page 26 undefined on input line 65.
-
-[26]
-
-LaTeX Warning: Citation `zhou2012euler' on page 27 undefined on input line 67.
-
-
-LaTeX Warning: Citation `gao2014interpolation' on page 27 undefined on input line 67.
-
-
-LaTeX Warning: Citation `chizat2018unbalanced' on page 27 undefined on input line 67.
-
-
-LaTeX Warning: Citation `ni2009local' on page 27 undefined on input line 67.
-
-[27]) (./documento.bbl [28]
+]
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 70.
+LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
+(Font)              scaled to size 10.0pt on input line 72.
+ [30]) (./documento.bbl [31]
 bibitemlist
 LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
 (Font)              scaled to size 12.0pt on input line 78.
-[29
+[32
 
-] [30]) [31]
+] [33]) [34]
 
 Package glossaries Warning: No \printglossary or \printglossaries found. 
 (Remove \makeglossaries if you don't want any glossaries.) 
@@ -2708,31 +1609,25 @@ L3 programming layer <2020/03/25>
  ***********
 
 
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
-
 LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 37221 strings out of 474222
- 619335 string characters out of 5748733
- 1943975 words of memory out of 5000000
- 58480 multiletter control sequences out of 15000+600000
- 657920 words of font info for 269 fonts, out of 8000000 for 9000
+ 37200 strings out of 474222
+ 618758 string characters out of 5748733
+ 1985975 words of memory out of 5000000
+ 58409 multiletter control sequences out of 15000+600000
+ 663801 words of font info for 293 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,20n,120p,2419b,780s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,20n,120p,2419b,752s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{glo:tc} has been referenced but does not exist, replaced by a fixed one
 
 </usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexas.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on documento.pdf (32 pages, 871406 bytes).
+Output written on documento.pdf (35 pages, 898238 bytes).
 PDF statistics:
- 518 PDF objects out of 1000 (max. 8388607)
- 445 compressed objects within 5 object streams
- 165 named destinations out of 1000 (max. 500000)
- 33608 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 968 PDF objects out of 1000 (max. 8388607)
+ 888 compressed objects within 9 object streams
+ 170 named destinations out of 1000 (max. 500000)
+ 39760 words of extra memory for PDF output out of 42996 (max. 10000000)
 

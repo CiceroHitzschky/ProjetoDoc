@@ -1,48 +1,22 @@
-% \chapter{Planejamento da Pesquisa}
-% \vspace*{-0.5cm}
-% {\footnotesize
-% \renewcommand{\arraystretch}{0.9}
-% \setlength{\extrarowheight}{-3pt}
-% \setlength{\LTpre}{4pt}
-% \setlength{\LTpost}{4pt}
-% \begin{longtable}{|>{\raggedright\arraybackslash}p{8cm}|*{8}{c|}}
-%     \caption{Cronograma de atividades.} \\
-%     \hline
-%     Atividades & \multicolumn{8}{c|}{Período (semestres)} \\ \cline{2-9}
-%     & 1º & 2º & 3º & 4º & 5º & 6º & 7º & 8º \\ \hline
-%     \endfirsthead
-
-%     \multicolumn{9}{c}{{\tablename\ \thetable{} -- continuação}} \\
-%     \hline
-%     Atividades & \multicolumn{8}{c|}{Período} \\ \cline{2-9}
-%     & 1º & 2º & 3º & 4º & 5º & 6º & 7º & 8º \\ \hline
-%     \endhead
-
-%     \hline
-%     \multicolumn{9}{r}{{Continua...}} \\
-%     \endfoot
-
-%     \hline
-%     \endlastfoot
-
-%     Cumprimento de Créditos em Disciplinas & X & X & X & & & & & \\ \hline
-%     Revisão Bibliográfica Sistematizada e Aprofundada & X & X & X & & & & & \\ \hline
-%     Desenvolvimento Teórico & & X & X & X & & & & \\ \hline
-%     Exame de Qualificação de Doutorado & & & & X & & & & \\ \hline
-%     Elaboração dos algoritmos Bootstrap usando Python ou R & & & & & X & X & & \\ \hline
-%     Simulação e Aplicação Empírica aos Dados Longitudinais & & & & & X & X & X & \\ \hline
-%     Redação de Artigos Científicos & & & & & & X & X & X \\ \hline
-%     Redação do trabalho & & X & X & X & X & X & X & \\ \hline
-%     Defesa do trabalho & & & & & & & & X \\ \hline
-% \end{longtable}}
-
 
 	
 \chapter{Cronograma de trabalho}
 
-Este projeto prevê uma pesquisa de 8 semestres (48 meses). 
-A qualificação, no 4º semestre, ocorre com o completamento por \gls{eas} já implementado e avaliado em falhas artificiais, e a escolha por critérios geométricos e a validação em máscaras abertas vêm depois. 
-Espera-se que cada etapa principal gere um artigo.
+\subsection{Hipóteses Formais da Tese}\label{sec:hipoteses_formais}
+Para guiar o desenvolvimento metodológico e a validação experimental ao longo do doutorado, formalizam-se as seguintes hipóteses de pesquisa, fundamentadas na Teoria de Transporte Ótimo Não-Balanceado e no Cálculo Variacional \cite{chizat2018unbalanced, zhou2012euler, melo2024segmentacao}:
+
+\begin{enumerate}[label=\textbf{H\arabic*:}]
+  \item \textbf{Superioridade Quantitativa e Invariância Topológica (Hipótese Principal):} A reconstrução variacional do contorno muscular abdominal em fatias TC-L3, formulada via fluxo de gradiente de Transporte Ótimo Não-Balanceado (EWAC-UOT), atinge Coeficiente de Similaridade de Dice $\text{DSC} \ge 95{,}0\%$ na separação tecidual entre SAT e VAT, superando de forma estatisticamente significativa ($p < 0{,}001$, no teste pareado de Wilcoxon com correção de Holm-Bonferroni) o modelo estatístico de forma PDM/SSM de \citeonline{melo2024segmentacao} e a cascata supervisionada por superpixels de \citeonline{marques2026superpixel}.
+
+  \item \textbf{Tolerância Extensiva a Oclusões e Preservação Geométrica (Hipótese Secundária):} Enquanto métodos baseados em interpolação puramente geométrica por curvatura (\emph{Splines} de Arcos de Euler) sofrem degradação estrutural abrupta em oclusões superiores a $20\%$ do perímetro \cite{zhou2012euler}, o modelo EWAC-UOT mantém a estabilidade do contorno e a precisão de borda sub-centimétrica ($\text{HD}_{95} \le 5{,}0\text{ mm}$ e $\text{MSD} \le 2{,}5\text{ mm}$) em falhas sintéticas de até $35\%$ a $40\%$ do perímetro muscular, devido à força atratora contínua do campo de radiodensidade em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
+
+  \item \textbf{Robustez Radiodensométrica sob Miosteatose Severa (Hipótese Terciária):} Em razão da topologia fraca e da insensibilidade a oscilações locais induzidas pela distância $W_1$ com relaxamento por divergência KL \cite{chizat2018unbalanced, ni2009local}, o modelo EWAC-UOT apresenta uma taxa de degradação relativa de desempenho em Dice $\le 2{,}5\%$ ao processar fatias tomográficas com miosteatose severa ($\text{SMD} < 37{,}8\text{ HU}$) \cite{mialich2025association}, apresentando resiliência estatisticamente superior aos classificadores locais baseados em limiares radiodensométricos rígidos e superpixels \cite{marques2026superpixel}.
+\end{enumerate}
+
+
+% Este projeto prevê uma pesquisa de 8 semestres (48 meses). 
+% A qualificação, no 4º semestre, ocorre com o completamento por \gls{eas} já implementado e avaliado em falhas artificiais, e a escolha por critérios geométricos e a validação em máscaras abertas vêm depois. 
+% Espera-se que cada etapa principal gere um artigo.
 
 {\footnotesize
 \renewcommand{\arraystretch}{0.9}
@@ -83,3 +57,56 @@ Espera-se que cada etapa principal gere um artigo.
 \end{longtable}}
 
 Os artigos previstos são: artigo 1 (EAS básica), ao fim do 4º semestre; artigo 2 (escolha da curva e limites), no 6º semestre; e artigo 3 (validação em máscaras abertas e efeito no VAT), no 8º semestre.
+
+{\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\extrarowheight}{-2pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{7.5cm}|*{8}{c|}}
+\caption{Cronograma de atividades estipulado para os quatro anos de doutorado.}
+\label{tab:cronograma} \\
+\hline
+\textbf{Atividades} & \multicolumn{8}{c|}{\textbf{Período (Semestres)}} \\
+\cline{2-9}
+ & \textbf{1º} & \textbf{2º} & \textbf{3º} & \textbf{4º} & \textbf{5º} & \textbf{6º} & \textbf{7º} & \textbf{8º} \\
+\hline
+\endfirsthead
+\multicolumn{9}{c}{{\tablename\ \thetable{} -- continuação}} \\
+\hline
+\textbf{Atividades} & \multicolumn{8}{c|}{\textbf{Período (Semestres)}} \\
+\cline{2-9}
+ & \textbf{1º} & \textbf{2º} & \textbf{3º} & \textbf{4º} & \textbf{5º} & \textbf{6º} & \textbf{7º} & \textbf{8º} \\
+\hline
+\endhead
+\hline
+\multicolumn{9}{r}{{Continua na próxima página...}} \\
+\endfoot
+\hline
+\endlastfoot
+Cumprimento de créditos em disciplinas de pós-graduação & X & X & X & X & & & & \\
+\hline
+Revisão bibliográfica sistematizada (PDI, Transporte Ótimo e Cálculo Variacional) & X & X & X & & & & & \\
+\hline
+Reprodução das linhas de base (\citeonline{melo2024segmentacao}, \citeonline{marques2026superpixel}, \citeonline{zhou2012euler}) & & X & X & & & & & \\
+\hline
+Formulação teórica e implementação do modelo EWAC-UOT (Euler Elastica + Sinkhorn UOT) & & & X & X & & & & \\
+\hline
+Desenvolvimento do resolvedor Primal-Dual e acoplamento 2.5D por Baricentros de Wasserstein & & & & X & X & & & \\
+\hline
+\textbf{Exame de Qualificação de Doutorado} & & & & \textbf{X} & & & & \\
+\hline
+Experimentos E1--E3: Estresse sob oclusões sintéticas angulares em máscaras padrão-ouro & & & & & X & X & & \\
+\hline
+Experimentos E4--E5: Reconstrução em exames reais TC-L3 e impacto na quantificação SAT/VAT & & & & & & X & X & \\
+\hline
+Análise de significância estatística pareada (Friedman e Wilcoxon com Holm-Bonferroni) & & & & & & X & X & \\
+\hline
+Redação e submissão de artigos científicos em periódicos/conferências & & & & X & X & X & X & X \\
+\hline
+Escrita da versão final da Tese de Doutorado & & & & & & & X & X \\
+\hline
+\textbf{Defesa Pública da Tese de Doutorado} & & & & & & & & \textbf{X} \\
+\hline
+\end{longtable}
+}
