@@ -24,45 +24,45 @@ Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 | Em caso de dúvidas ou problemas com este estilo procure |
 | http://www.abntex.net.br/                               |
 +---------------------------------------------------------+
-You've used 39 entries,
-            6714 wiz_defined-function locations,
-            1415 strings with 16393 characters,
-and the built_in function-call counts, 36209 in all, are:
-= -- 2880
-> -- 1322
-< -- 194
-+ -- 665
-- -- 388
-* -- 2694
-:= -- 4548
-add.period$ -- 122
-call.type$ -- 41
-change.case$ -- 448
-chr.to.int$ -- 120
-cite$ -- 34
-duplicate$ -- 1939
-empty$ -- 2499
-format.name$ -- 1957
-if$ -- 8533
+You've used 38 entries,
+            6701 wiz_defined-function locations,
+            1406 strings with 16239 characters,
+and the built_in function-call counts, 35106 in all, are:
+= -- 2747
+> -- 1289
+< -- 190
++ -- 653
+- -- 378
+* -- 2623
+:= -- 4433
+add.period$ -- 119
+call.type$ -- 40
+change.case$ -- 375
+chr.to.int$ -- 116
+cite$ -- 33
+duplicate$ -- 1891
+empty$ -- 2437
+format.name$ -- 1910
+if$ -- 8255
 int.to.chr$ -- 6
 int.to.str$ -- 3
-missing$ -- 716
-newline$ -- 167
-num.names$ -- 170
-pop$ -- 846
+missing$ -- 698
+newline$ -- 162
+num.names$ -- 165
+pop$ -- 833
 preamble$ -- 1
-purify$ -- 160
+purify$ -- 156
 quote$ -- 0
-skip$ -- 2282
+skip$ -- 2227
 stack$ -- 1
-substring$ -- 1533
-swap$ -- 1008
-text.length$ -- 67
+substring$ -- 1483
+swap$ -- 980
+text.length$ -- 64
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 10
 warning$ -- 0
-while$ -- 278
+while$ -- 269
 width$ -- 0
-write$ -- 577
+write$ -- 559
 (There was 1 warning)

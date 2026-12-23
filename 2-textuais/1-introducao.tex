@@ -2,7 +2,8 @@
 
     A quantificação automatizada da composição corporal humana a partir de imagens de \gls{tc} consolidou-se na última década como um dos biomarcadores quantitativos mais determinantes e preditivos na oncologia clínica moderna. 
     Os trabalhos desenvolvidos por \citeonline{mourtzakis2008practical},
-    \citeonline{caan2018association},\citeonline{bradshaw2019association} e \citeonline{ mialich2025association} mostram que a quantidade absoluta de massa muscular esquelética e a qualidade tecidual caracterizada pelo grau de infiltração gordurosa (miosteatose) exercem impacto direto sobre a sobrevida global dos pacientes, a taxa de recorrência tumoral, a toxicidade de regimes quimioterápicos e o tempo de internamento hospitalar.
+    \citeonline{caan2018association}, 
+    \citeonline{bradshaw2019association} e \citeonline{ mialich2025association} mostram que a quantidade absoluta de massa muscular esquelética e a qualidade tecidual caracterizada pelo grau de infiltração gordurosa (miosteatose) exercem impacto direto sobre a sobrevida global dos pacientes, a taxa de recorrência tumoral, a toxicidade de regimes quimioterápicos e o tempo de internamento hospitalar.
     \begin{figure}[h!]
 	\centering
 	\Caption{\label{fig:tc-l3-front-cima} Tomografia Computadorizada na Altura da Terceira Vértebra Lombar}	
@@ -13,7 +14,7 @@
 	}	
     \end{figure}
 
-    Como estabelecido formalmente por \citeonline{melo2026unsupervised}, o padrão-ouro anatômico não invasivo para a avaliação da composição corporal consiste no processamento de imagens de \gls{tc} na altura axial da terceira vértebra lombar (L3) apresentada ao lado direito na figura \ref{fig:tc-l3-front-cima}. 
+    Como estabelecido por \citeonline{melo2026unsupervised}, o padrão-ouro anatômico não invasivo para a avaliação da composição corporal consiste no processamento de imagens de \gls{tc} na altura axial da terceira vértebra lombar (L3) apresentada ao lado direito na figura \ref{fig:tc-l3-front-cima}. 
     A área da secção transversal dos tecidos na fatia L3
     (\(A_{\text{L3}}\), expressa em \(\text{cm}^2\)) apresenta uma correlação matemática linear de altíssima fidelidade com o volume total de massa magra e gordura de todo o organismo humano \cite{mourtzakis2008practical,melo2026unsupervised,marques2026superpixel}.
 
@@ -66,7 +67,7 @@
     \textbf{Ar e Cavidades Gasosas:} \(-1000 \text{ HU}\)
     \end{itemize}
 
-    Embora o SMT (\([-29, +150]\text{ HU}\)) possa ser binarizado em relação aos tecidos gordurosos por limiarização direta \citeonline{melo2026unsupervised}, os compartimentos adiposos SAT e VAT compartilham exatamente a mesma faixa de radiodensidade em Unidades Hounsfield. 
+    Embora o SMT (\([-29, +150]\text{ HU}\)) possa ser binarizado em relação aos tecidos gordurosos por limiarização direta \citeonline{melo2026unsupervised}, os compartimentos adiposos SAT e VAT compartilham exatamente a mesma faixa de radiodensidade em HU. 
     Da mesma forma, o tecido muscular compartilha sua faixa de atenuação com órgãos viscerais densos como fígado, rins e baço. 
     Portanto, é topologicamente impossível discriminar o SAT do VAT sem determinar com precisão milimétrica a fronteira da parede
 muscular externa.
@@ -74,14 +75,14 @@ muscular externa.
 \section{Importância Clínica da Qualidade Muscular e o Problema Físico-Anatômico das Máscaras
 Abertas}
 
-    Conforme demonstrado por \citeonline{mialich2025association}Mialich et al.~(2025), a medição isolada da quantidade de músculo (Índice de Músculo Esquelético -- SMI, com ponto de corte em \(\text{SMI} < 40.0\text{ cm}^2/\text{m}^2\)) é insuficiente para um prognóstico completo se não for acompanhada da medição da densidade radiológica do músculo (SMD, com ponto de corte em\(\text{SMD} < 37.8\text{ HU}\)). 
+    Conforme demonstrado por \citeonline{mialich2025association}, a medição isolada da quantidade de músculo (Índice de Músculo Esquelético -- SMI, com ponto de corte em \(\text{SMI} < 40.0\text{ cm}^2/\text{m}^2\)) é insuficiente para um prognóstico completo se não for acompanhada da medição da densidade radiológica do músculo (SMD, com ponto de corte em \(\text{SMD} < 37.8\text{ HU}\)). 
     A redução da densidade radiológica muscular expressa a presença de miosteatose o que deflagra processos inflamatórios sistêmicos e resistência à insulina.
 
-    Além disso, \citeonline{mialich2025association} também estabeleceram a forte correlação estatística entre os parâmetros quantitativos derivados da TC-L3 e o Ângulo de Fase (PhA) obtido por Análise de Bioimpedância Elétrica (BIA), bem como com indicadores de capacidade funcional como a Força de Preensão Manual (HGS) e o Índice de Qualidade Muscular (\(\text{MQI}_{\text{CT}} = \text{HGS} / \text{SMI}\)). 
+    Além disso, os autores também estabeleceram uma forte correlação estatística entre os parâmetros quantitativos derivados da TC-L3 e o Ângulo de Fase (PhA) obtido por Análise de Bioimpedância Elétrica (BIA), bem como com indicadores de capacidade funcional como a Força de Preensão Manual (HGS) e o Índice de Qualidade Muscular (\(\text{MQI}_{\text{CT}} = \text{HGS} / \text{SMI}\)). 
     Tais achados sublinham que erros no delineamento do contorno muscular em TC-L3 não representam apenas pequenas imprecisões geométricas, mas sim perturbações significativas no cálculo de biomarcadores clínicos que orientam decisões terapêuticas de vida ou morte em oncologia.
 
     Em condições anatômicas ideais, a limiarização da faixa de HU do SMT resulta em uma máscara binária fechada, regular e simplesmente conectada. 
-    Todavia, na prática clínica cotidiana com pacientes oncológicos, perturbações físicas, tomográficas e metabólicas causam descontinuidades severas no contorno muscular:
+    Todavia, na prática clínica cotidiana com pacientes oncológicos, perturbações físicas, tomográficas e metabólicas causam descontinuidades severas no contorno muscular, tais como:
 
     \begin{enumerate}
     \def\labelenumi{\arabic{enumi}.}
@@ -119,7 +120,8 @@ Abertas}
 \section{Objetivos Geral e Específicos}
 \label{objetivos-da-tese-de-doutorado}
 
-    Diante a problemática exposta esta proposta de tese de doutorado tem como objetivo geral formular, provar matematicamente e validar experimentalmente um novo paradigma variacional não-paramétrico denominado Contornos Ativos de Wasserstein Não-Balanceados Guiados por Geometria de Euler para a reconstrução robusta de contornos musculares abertos em TC-L3.
+    Diante da problemática exposta, a tese de doutorado terá como objetivo geral formular, provar matematicamente e validar experimentalmente um novo paradigma variacional não-paramétrico denominado, previamente, por Contornos Ativos de Wasserstein com Regularização de Euler-Elastica via Transporte Ótimo Não-Balanceado (EWAC-UOT) 
+    para a reconstrução robusta de contornos musculares abertos em TC-L3.
     Para alcançar o objetivo geral, pretende-se atingir os seguintes objetivos específicos:
     \begin{enumerate}
         \item Superar a rigidez paramétrica e a assunção Gaussiana dos Modelos Estatísticos de Forma (SSM/PDM) propostos por \citeonline{melo2026unsupervised}, eliminando a necessidade de \emph{landmarks} discretos e alinhamento por Procrustes.
@@ -128,107 +130,109 @@ Abertas}
         \item Expandir a formulação variacional para o domínio volumétrico 2.5D/3D através da interpolação de Baricentros de Wasserstein entre distribuições de fatias tomográficas adjacentes (L2 e L4).
     \end{enumerate}
     
+    Nos capítulos seguintes serão apresentados uma revisão bibliográfica, as fundamentações teóricas, a metodologia que será empregada, cronograma, hipóteses e referências.
+    
 
-\subsubsection{1.5 Revisão Fisiológica e Metabólica da Sarcopenia e
-Miosteatose em
-Oncologia}\label{revisuxe3o-fisioluxf3gica-e-metabuxf3lica-da-sarcopenia-e-miosteatose-em-oncologia}
+% \subsubsection{1.5 Revisão Fisiológica e Metabólica da Sarcopenia e
+% Miosteatose em
+% Oncologia}\label{revisuxe3o-fisioluxf3gica-e-metabuxf3lica-da-sarcopenia-e-miosteatose-em-oncologia}
 
-Para além dos aspectos computacionais, o arcabouço variacional
-desenvolvido nesta tese fundamenta-se nas propriedades metabólicas dos
-tecidos corporais. Conforme detalhado em
-\emph{Medico\_Association\_skeletal\_muscle.pdf} (Mialich et al., 2025),
-a degradação da musculatura em pacientes oncológicos manifesta-se
-através de duas dimensões independentes, porém complementares:
+% Para além dos aspectos computacionais, o arcabouço variacional
+% desenvolvido nesta tese fundamenta-se nas propriedades metabólicas dos
+% tecidos corporais. Conforme detalhado em
+% \emph{Medico\_Association\_skeletal\_muscle.pdf} (Mialich et al., 2025),
+% a degradação da musculatura em pacientes oncológicos manifesta-se
+% através de duas dimensões independentes, porém complementares:
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Dimensão Quantitativa (Sarcopenia / Depleção Muscular):}
-  Medida pelo Índice de Músculo Esquelético em L3
-  (\(\text{SMI} = \text{Área SMT (cm}^2\text{)} / \text{Altura}^2 \text{ (m}^2\text{)}\)).
-  Em mulheres com câncer de mama, o ponto de corte estabelecido por Caan
-  et al.~(2018) para definição de sarcopenia é
-  \(\text{SMI} < 40.0\text{ cm}^2/\text{m}^2\). A sarcopenia está
-  diretamente ligada ao aumento da toxicidade por quimioterápicos, uma
-  vez que a dosagem dos fármacos é habitualmente calculada pela área de
-  superfície corporal (BSA), a qual superestima a capacidade metabólica
-  de pacientes com pouca massa magra.
-\item
-  \textbf{Dimensão Qualitativa (Miosteatose / Degradação da Densidade
-  Radiológica):} Medida pela Densidade Muscular Esquelética
-  (\(\text{SMD}\), expressa em Unidades Hounsfield). O ponto de corte
-  adotado por Caan et al.~(2018) e Mialich et al.~(2025) é
-  \(\text{SMD} < 37.8\text{ HU}\). A miosteatose reflete o acúmulo de
-  lipídios inter e intramiociáticos (IMAT), os quais provocam a queda do
-  sinal radiodenso em TC.
-\end{enumerate}
+% \begin{enumerate}
+% \def\labelenumi{\arabic{enumi}.}
+% \tightlist
+% \item
+%   \textbf{Dimensão Quantitativa (Sarcopenia / Depleção Muscular):}
+%   Medida pelo Índice de Músculo Esquelético em L3
+%   (\(\text{SMI} = \text{Área SMT (cm}^2\text{)} / \text{Altura}^2 \text{ (m}^2\text{)}\)).
+%   Em mulheres com câncer de mama, o ponto de corte estabelecido por Caan
+%   et al.~(2018) para definição de sarcopenia é
+%   \(\text{SMI} < 40.0\text{ cm}^2/\text{m}^2\). A sarcopenia está
+%   diretamente ligada ao aumento da toxicidade por quimioterápicos, uma
+%   vez que a dosagem dos fármacos é habitualmente calculada pela área de
+%   superfície corporal (BSA), a qual superestima a capacidade metabólica
+%   de pacientes com pouca massa magra.
+% \item
+%   \textbf{Dimensão Qualitativa (Miosteatose / Degradação da Densidade
+%   Radiológica):} Medida pela Densidade Muscular Esquelética
+%   (\(\text{SMD}\), expressa em Unidades Hounsfield). O ponto de corte
+%   adotado por Caan et al.~(2018) e Mialich et al.~(2025) é
+%   \(\text{SMD} < 37.8\text{ HU}\). A miosteatose reflete o acúmulo de
+%   lipídios inter e intramiociáticos (IMAT), os quais provocam a queda do
+%   sinal radiodenso em TC.
+% \end{enumerate}
 
-A estimativa do volume total de tecido muscular magra
-(\(V_{\text{ME}}\)) ou tecido adiposo visceral (\(V_{\text{TAV}}\)) em
-todo o corpo é modelada pela relação linear estabelecida por Mourtzakis
-et al.~(2008) e citada por Melo et
-al.~(\emph{artigo\_dissertação\_Gabriel.pdf}):
+% A estimativa do volume total de tecido muscular magra
+% (\(V_{\text{ME}}\)) ou tecido adiposo visceral (\(V_{\text{TAV}}\)) em
+% todo o corpo é modelada pela relação linear estabelecida por Mourtzakis
+% et al.~(2008) e citada por Melo et
+% al.~(\emph{artigo\_dissertação\_Gabriel.pdf}):
 
-\[V = \alpha \cdot A_{\text{L3}} + \beta\]
+% \[V = \alpha \cdot A_{\text{L3}} + \beta\]
 
-onde \(A_{\text{L3}}\) é a área da secção transversal medida na TC-L3.
+% onde \(A_{\text{L3}}\) é a área da secção transversal medida na TC-L3.
 
-Adicionalmente, os índices funcionais de qualidade muscular incorporados
-na avaliação prognóstica incluem: - \textbf{Índice de Qualidade Muscular
-por TC (\(\text{MQI}_{\text{CT}}\)):} Razão entre a força de preensão
-manual (HGS, em kg) e o índice de massa muscular esquelética
-(\(\text{SMI}\)), com limiar de normalidade em
-\(\text{MQI}_{\text{CT}} \ge 0.14\text{ kg}/\text{cm}^2\). -
-\textbf{Índice de Força-Radiodensidade Muscular (\(\text{SMRi}\)):}
-Razão entre a força de preensão manual (HGS, em kg) e a densidade
-muscular (\(\text{SMD}\)), com limiar em
-\(\text{SMRi} \ge 0.27\text{ kg}/\text{HU}\).
+% Adicionalmente, os índices funcionais de qualidade muscular incorporados
+% na avaliação prognóstica incluem: - \textbf{Índice de Qualidade Muscular
+% por TC (\(\text{MQI}_{\text{CT}}\)):} Razão entre a força de preensão
+% manual (HGS, em kg) e o índice de massa muscular esquelética
+% (\(\text{SMI}\)), com limiar de normalidade em
+% \(\text{MQI}_{\text{CT}} \ge 0.14\text{ kg}/\text{cm}^2\). -
+% \textbf{Índice de Força-Radiodensidade Muscular (\(\text{SMRi}\)):}
+% Razão entre a força de preensão manual (HGS, em kg) e a densidade
+% muscular (\(\text{SMD}\)), com limiar em
+% \(\text{SMRi} \ge 0.27\text{ kg}/\text{HU}\).
 
-Quando o contorno muscular em TC-L3 é rompido por artefatos ou
-miosteatose, o erro na medição de \(A_{\text{L3}}\) encadeia erros
-sistemáticos nos cálculos de \(V\), \(\text{SMI}\),
-\(\text{MQI}_{\text{CT}}\) e \(\text{SMRi}\). Portanto, a reconstrução
-precisa do contorno promovida pelo modelo EWAC-UOT traduz-se diretamente
-em maior confiabilidade para os biomarcadores oncológicos.
+% Quando o contorno muscular em TC-L3 é rompido por artefatos ou
+% miosteatose, o erro na medição de \(A_{\text{L3}}\) encadeia erros
+% sistemáticos nos cálculos de \(V\), \(\text{SMI}\),
+% \(\text{MQI}_{\text{CT}}\) e \(\text{SMRi}\). Portanto, a reconstrução
+% precisa do contorno promovida pelo modelo EWAC-UOT traduz-se diretamente
+% em maior confiabilidade para os biomarcadores oncológicos.
 
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+% \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsubsection{2.6 Limitações das Técnicas Clássicas de Processamento de
-Imagens}\label{limitauxe7uxf5es-das-tuxe9cnicas-cluxe1ssicas-de-processamento-de-imagens}
+% \subsubsection{2.6 Limitações das Técnicas Clássicas de Processamento de
+% Imagens}\label{limitauxe7uxf5es-das-tuxe9cnicas-cluxe1ssicas-de-processamento-de-imagens}
 
-Como revisado nos capítulos de morfologia matemática e filtragem no
-domínio espacial de Gonzalez \& Woods (\emph{Processamento Digital de
-Imagens.pdf}), técnicas tradicionais de visão computacional tentam
-fechar contornos abertos por meio das seguintes operações:
+% Como revisado nos capítulos de morfologia matemática e filtragem no
+% domínio espacial de Gonzalez \& Woods (\emph{Processamento Digital de
+% Imagens.pdf}), técnicas tradicionais de visão computacional tentam
+% fechar contornos abertos por meio das seguintes operações:
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Fechamento Morfológico
-  (\(A \bullet B = (A \oplus B) \ominus B\)):} A dilatação seguida de
-  erosão com um elemento estruturante circular \(B_r\) de raio \(r\). Se
-  a falha muscular tiver largura \(w > 2r\), o fechamento falha em unir
-  as pontas. Se \(r\) for aumentado para suprimir falhas grandes, a
-  dilatação invade o tecido adiposo subcutâneo e visceral, destruindo a
-  geometria precisa dos tecidos e arredondando cantos anatômicos agudos.
-\item
-  \textbf{Filtros Passa-Baixas e Suavização Gaussiana
-  (\(G_\sigma * I\)):} A convolução com um filtro Gaussiano desfaz o
-  ruído de alta frequência, mas desfoque e desvia as bordas musculares
-  delgadas, reduzindo o gradiente de atenuação \(\nabla I\) necessário
-  para a detecção de bordas por serpentes (\emph{snakes}) clássicas
-  (Kass et al., Mumford-Shah).
-\item
-  \textbf{Algoritmos de Transformada de Distância e Watershed:} A
-  binarização seguida de Watershed causa sobre-segmentação
-  (\emph{over-segmentation}) catastrófica na presença de miosteatose,
-  criando centenas de bacias de atração espúrias dentro da parede
-  muscular.
-\end{enumerate}
+% \begin{enumerate}
+% \def\labelenumi{\arabic{enumi}.}
+% \tightlist
+% \item
+%   \textbf{Fechamento Morfológico
+%   (\(A \bullet B = (A \oplus B) \ominus B\)):} A dilatação seguida de
+%   erosão com um elemento estruturante circular \(B_r\) de raio \(r\). Se
+%   a falha muscular tiver largura \(w > 2r\), o fechamento falha em unir
+%   as pontas. Se \(r\) for aumentado para suprimir falhas grandes, a
+%   dilatação invade o tecido adiposo subcutâneo e visceral, destruindo a
+%   geometria precisa dos tecidos e arredondando cantos anatômicos agudos.
+% \item
+%   \textbf{Filtros Passa-Baixas e Suavização Gaussiana
+%   (\(G_\sigma * I\)):} A convolução com um filtro Gaussiano desfaz o
+%   ruído de alta frequência, mas desfoque e desvia as bordas musculares
+%   delgadas, reduzindo o gradiente de atenuação \(\nabla I\) necessário
+%   para a detecção de bordas por serpentes (\emph{snakes}) clássicas
+%   (Kass et al., Mumford-Shah).
+% \item
+%   \textbf{Algoritmos de Transformada de Distância e Watershed:} A
+%   binarização seguida de Watershed causa sobre-segmentação
+%   (\emph{over-segmentation}) catastrófica na presença de miosteatose,
+%   criando centenas de bacias de atração espúrias dentro da parede
+%   muscular.
+% \end{enumerate}
 
-Essa análise ratifica a necessidade de abandonarmos técnicas heurísticas
-ou puramente locais em favor da \textbf{Otimização Convexa com
-Transporte Ótimo de Wasserstein}.
+% Essa análise ratifica a necessidade de abandonarmos técnicas heurísticas
+% ou puramente locais em favor da \textbf{Otimização Convexa com
+% Transporte Ótimo de Wasserstein}.
 

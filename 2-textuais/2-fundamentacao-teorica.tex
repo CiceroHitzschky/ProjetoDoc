@@ -1,5 +1,8 @@
 \chapter{Fundamentação Teórica e Modelo Proposto}
-
+  Neste capítulo será apresentado a fundamentação teórica necessária para a formulação do modelo proposto.
+  Inicia com a apresentação da teoria do transporte ótimo iniciada por Monge e aprimorada por Kantorovich.
+  Em seguida, é mostrado como atribuir esses conceitos à imagens.
+  Por fim, algumas propriedades desejáveis dos espaços são exibidas e o modelo é formulado.
 
 
 % \subsection{Espaços Métricos}
@@ -96,11 +99,11 @@
     A teoria do TO tem ganhado destaque nos últimos anos entre cientistas da computação devido à sua eficácia em tarefas de modelagem, principalmente as que utilizam ferramentas de aprendizagem automática
     uma vez que disponibiliza ferramentas poderosas para comparar distribuições de probabilidade e realizar mapeamentos que minimizam funções de custo
     \cite{surveyoptimal}.
-    Essa teoria teve suas origens com um problema apesentado pelo Geômetra Francês Gaspard Monge que pode ser encontrado em  \cite{cayley1882monge}.    
+    Essa teoria teve suas origens com um problema apesentado pelo Geômetra Francês Gaspard Monge  \cite{cayley1882monge}.    
     A formulação original proposta por Monge consistia em, dada uma certa área, transportar uma quantidade de terra para outra área equivalente com o menor custo de transporte possível. 
     Vale ressaltar que o interesse era de encontrar a forma ótima de fazê-lo sem percorrer todas as possibilidades e encontrar aquela que satisfizesse o menor esforço \cite{surveyoptimal}.
 	
-	Embora Monge tenha apresentado o problema do Transporte de Terra em 1781, os avanços desta pesquisa foram significativos com a nova formulação apresentada pelo matemático russo Leonid Vitaliyevich Kantorovich em 1942 \cite{church1940p}.
+	Embora Monge tenha apresentado o problema do transportar de terra em 1781, os avanços desta pesquisa foram significativos com a nova formulação apresentada pelo matemático russo Leonid Vitaliyevich Kantorovich em 1940 \cite{church1940p}.
 	Nesse sentido,  \citeonline{surveyoptimal} relatam que
 		
 	\begin{citacao}
@@ -110,7 +113,7 @@
 	\end{citacao}
     
     O livro de \citeonline{villani2009optimal} apresenta uma perspectiva geral do tranporte ótimo. 
-    Nele, estão expostos as definições adiante até o fim desta seção, salvo menção contrária.
+    Nele, estão expostos as definições adiante até o fim desta seção.
     Denotando a $\sigma$-álgebra de Borel por $\mathcal{B}$, sejam $(\mathcal{X}, \mathcal{B}, \mu)$ e $(\mathcal{Y},\mathcal{B}, \nu)$ dois espaços de probabilidade, 
     acoplar as medidas $\mu$ e $\nu$ significa estabelecer um espaço de probabilidade maior $(\Omega,\mathcal{B},\mathbb{P})$ tal que existam duas variáveis aleatórias
     $X$ e $Y$ em que a distribuição de $X$ é exatamente $\mu$ e a distribuição de $Y$ é exatamente $\nu$, ou seja, $F_X =\mu$ e $F_Y =\nu$.
@@ -151,10 +154,10 @@ Nesse sentido,
 \citeonline{ni2007wasserstein} propõe que, em vez de comparar intensidades de cinza de forma pontual 
 (método altamente vulnerável a perturbações estocásticas e
 que exige filtros de suavização Gaussiana arbitrários), associa-se a cada vizinhança espacial local
-$B_r(x) = \{y \in \Omega; |y - x|_2 \leq r\}$
+$B_r(x) = \{y \in \Omega; ||y - x||_2 \leq r\}$
 centrado no pixel \(x\) uma medida de probabilidade empírica
-contínua \(\mu_x \in \mathcal{P}(\mathbb{R})\):
-\[\mu_x(t) = \frac{1}{|B_r(x)|} \int_{B_r(x)} \delta(t - I(y)) \, dy\]
+contínua \(\mu_x \) tal que:
+\[\mu_x(t) = \frac{1}{||B_r(x)||} \int_{B_r(x)} \delta(t - I(y)) \, dy\]
 em que  \(\delta(\cdot)\) é a distribuição delta de Dirac e
 \(t \in \mathbb{R}\) representa o domínio contínuo dos níveis de
 atenuação em HU. 
@@ -164,49 +167,26 @@ a distribuição completa dos valores de densidade tecidual ao redor do ponto \(
 
 Pela dualidade de Kantorovich-Rubinstein \cite{villani2009optimal}, como a variável
 estocástica de atenuação radiodensa habita a reta real \(\mathbb{R}\), a
-distância \(W_1\) admite uma formulação analítica exata em termos das Funções de Distribuição Acumulada, denotadas por
+distância \(W_1\) admite uma formulação analítica exata em termos das Funções de Distribuição Acumulada:
+\begin{equation}
+W_1(\mu, \nu) = \int_{-\infty}^{+\infty} |F_{\mu}(t) - F_{\nu}(t)| \, dt  
+\end{equation}
+em que 
 \(F_{\mu}(t) = \int_{-\infty}^t d\mu(s)\) e
-\(F_{\nu}(t) = \int_{-\infty}^t d\nu(s)\):
+\(F_{\nu}(t) = \int_{-\infty}^t d\nu(s)\).
 
-\[W_1(\mu, \nu) = \int_{-\infty}^{+\infty} |F_{\mu}(t) - F_{\nu}(t)| \, dt.\]
+A formulação do termo de dados baseada na distância de Wasserstein de ordem 1 ($W_1$) confere importantes propriedades teóricas e computacionais ao modelo variacional \cite{ni2009local}. Primeiramente, por metrização da topologia fraca das medidas de probabilidade, o trabalho mecânico de transporte entre distribuições de radiodensidade admite representação em forma fechada via integração da diferença absoluta entre as Funções de Distribuição Acumulada (CDFs) \cite{ni2009local}. 
+Essa propriedade assegura que sequências de histogramas locais ruidosos $\mu^{(k)}$ convirjam fracamente para a distribuição de referência $\mu$, conferindo ao modelo uma robustez intrínseca contra oscilações de alta frequência e ruídos teciduais sem a necessidade de suavização prévia por filtros de borramento \cite{ni2009local}.
 
-\paragraph{Propriedades Matemáticas Fundamentais para a
-Tese:}\label{propriedades-matemuxe1ticas-fundamentais-para-a-tese}
+Adicionalmente, a integração da métrica $W_1$ em funcionais variacionais de contornos ativos permite relaxar o domínio de busca binário não-convexo $\{0, 1\}$ para o conjunto convexo de Funções de Variação Limitada $BV(\Omega; [0, 1])$ \cite{ni2009local}. Esse relaxamento contínuo garante a convexidade do funcional em relação à função de fase e assegura a convergência para um minimizador global, prevenindo a retenção em mínimos locais espúrios comum em esquemas de evolução não-convexos \cite{ni2009local}.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Metrização da Topologia Fraca (\(w^*\)):} A métrica de
-  Wasserstein mede a quantidade de trabalho mecânico (massa de
-  probabilidade multiplicada pela distância de deslocamento no espaço de
-  intensidades) necessária para transformar a distribuição \(\mu\) na
-  distribuição \(\nu\). Como demonstrado por Ni et
-  al.~(\emph{Wasserstein.pdf}), \(W_1\) induz a topologia fraca de
-  medidas, o que significa que se uma sequência de histogramas ruidosos
-  \(\mu^{(k)}\) converge fracamente para \(\mu\), então
-  \(W_1(\mu^{(k)}, \nu) \rightarrow W_1(\mu, \nu)\). Isso garante
-  \textbf{imunidade matemática absoluta contra ruídos de alta
-  frequência} sem borrar as bordas anatômicas.
-\item
-  \textbf{Convexidade Global do Funcional de Energia:} A integração da
-  distância \(W_1\) em funcionais variacionais de contornos ativos sem
-  bordas permite relaxar o espaço de busca discreto \(\{0, 1\}\) no
-  espaço convexo de Funções de Variação Limitada \(BV(\Omega; [0, 1])\).
-\end{enumerate}
+\section{Formulação Variacional por Transporte Ótimo Não-Balanceado (UOT)}
 
+  O problema clássico de Monge-Kantorovich exige a restrição estrita de conservação de massa entre as medidas de probabilidade da imagem \cite{gao2014interpolation, santambrogio2015optimal}, \textit{i.e}, $\int_{\Omega} d\mu = \int_{\Omega} d\nu = 1$.
+  Contudo, na \gls{tc} de pacientes com alteração de composição corporal, o contorno muscular interrompido por artefatos ou atenuação apresenta perda severa de volume (sarcopenia, $\text{SMI} < 40.0\text{ cm}^2/\text{m}^2$) ou infiltração gordurosa intramuscular (miosteatose, $\text{SMD} < 37.8\text{ HU}$) \cite{mialich2025association, melo2024segmentacao}. Essas condições fisiopatológicas causam uma aparente variação da massa radiodensa no intervalo característico do tecido muscular esquelético ($-29 \text{ a } +150\text{ HU}$) \cite{mialich2025association, marques2026superpixel}. 
 
-
-
-
-\section{Generalização para o Transporte Ótimo Não-Balanceado}
-
-\subsection{Formulação Variacional por Transporte Ótimo Não-Balanceado (UOT)}
-O problema clássico de Monge-Kantorovich exige a restrição estrita de conservação de massa entre as medidas de probabilidade da imagem \cite{gao2014interpolation, santambrogio2015optimal}, \textit{i.e}, $\int_{\Omega} d\mu = \int_{\Omega} d\nu = 1$.
-Contudo, na \gls{tc} de pacientes com alteração de composição corporal, o contorno muscular interrompido por artefatos ou atenuação apresenta perda severa de volume (sarcopenia, $\text{SMI} < 40.0\text{ cm}^2/\text{m}^2$) ou infiltração gordurosa intramuscular (miosteatose, $\text{SMD} < 37.8\text{ HU}$) \cite{mialich2025association, melo2024segmentacao}. Essas condições fisiopatológicas causam uma aparente variação da massa radiodensa no intervalo característico do tecido muscular esquelético ($-29 \text{ a } +150\text{ HU}$) \cite{mialich2025association, marques2026superpixel}. 
-
-Nesse sentido, forçar a conservação estrita de massa em uma lacuna muscular aberta induz acoplamentos forçados e distorções artificiais no plano de transporte $\pi$ \cite{chizat2018unbalanced, frogner2015learning}.
-Para superar essa limitação, a formulação do termo de atração aos dados do modelo EWAC-UOT fundamenta-se na Teoria de Transporte Ótimo Não-Balanceado (\emph{Unbalanced Optimal Transport} -- UOT) combinada à regularização entrópica de Sinkhorn \cite{chizat2018unbalanced, cuturi2013sinkhorn}.
+  Nesse sentido, forçar a conservação estrita de massa em uma lacuna muscular aberta pode induzir acoplamentos forçados e distorções artificiais no plano de transporte $\pi$ \cite{chizat2018unbalanced, frogner2015learning}.
+  Para superar essa limitação, a formulação do termo de atração aos dados do modelo EWAC-UOT fundamenta-se na Teoria de Transporte Ótimo Não-Balanceado (\emph{Unbalanced Optimal Transport} -- UOT) combinada à regularização entrópica de Sinkhorn \cite{chizat2018unbalanced, cuturi2013sinkhorn}.
 Dessa forma, as restrições marginais rígidas do transporte clássico são relaxadas por meio de penalidades de Divergência de Kullback-Leibler (KL) desnormalizada:
 \begin{equation}
 \small
@@ -219,15 +199,16 @@ em que:
   \item $\gamma > 0$ é o parâmetro de marginalização que controla a rigidez do relaxamento da conservação de massa (penalizando a criação e destruição de massa radiodensa);
   \item $\epsilon > 0$ é o coeficiente de regularização entrópica de Sinkhorn, garantindo estrita convexidade e permitindo a resolução numérico-computacional rápida via algoritmos de ponto fixo matricial \cite{cuturi2013sinkhorn, peyre2019computational}.
 \end{itemize}
-\subsubsection{Unificação Variacional: O Funcional EWAC-UOT}\label{sec:unificacao_ewac_uot}
-O arcabouço metodológico proposto nesta proposta de tese fundamenta-se na unificação variacional da energia de suavidade e curvatura da Euler Elastica, fundamentada nos princípios de curvatura linearmente variante das Splines de Arcos de Euler \cite{zhou2012euler}, com a energia regional de dados orientada pela Teoria de Transporte Ótimo Não-Balanceado (UOT) \cite{chizat2018unbalanced, ni2009local}. 
+
+\section{O Funcional EWAC-UOT}
+  O arcabouço metodológico que será desenvolvido fundamenta-se na unificação variacional da energia de regularização geométrica da \emph{Euler Elastica},  cuja atenuação de curvatura baseia-se nos princípios de variação linear das \emph{Splines} de Arcos de Euler \cite{zhou2012euler}, com o termo de atração regional de dados formulado pela Teoria de Transporte Ótimo Não-Balanceado (UOT) \cite{chizat2018unbalanced, ni2009local}. Essa formulação origina o modelo de Contornos Ativos de Wasserstein com Regularização de Euler-Elastica (EWAC-UOT), garantindo a continuidade de curvatura e a estabilidade estocástica na reconstrução de contornos teciduais degradados \cite{chan2001active, ni2009local}.
+
 O contorno muscular abdominal é representado de forma implícita pelo conjunto de nível de valor constante de uma função de fase suavizada 
 $u: \Omega \rightarrow [0,1]$, 
 na qual $u(x) = 1$ denota a região interna correspondente ao SMT ($\Omega_{\text{SMT}}$) e 
 $u(x) = 0$ 
 caracteriza o fundo adiposo e visceral ($\Omega_{\text{fat}}$) \cite{chan2001active, melo2024segmentacao}. 
-
-Diante o exposto, o Funcional de Energia Total dos Contornos Ativos de Wasserstein Guiados por Geometria de Euler (EWAC-UOT) é formulado como:
+Diante o exposto, o Funcional EWAC-UOT é formulado como:
 \begin{equation}
 \begin{aligned}
 E(u, \mu_{\text{SMT}}, \mu_{\text{fat}}) &= \underbrace{\int_{\Omega} \left( \alpha + \beta \, \left( \text{div}\left(\frac{\nabla u}{|\nabla u|}\right) \right)^2 \right) |\nabla u| \, dx}_{\text{Energia Geométrica de Euler Elastica (Comprimento e Curvatura)}} \\
@@ -246,205 +227,150 @@ em que:
   \item $\lambda_1, \lambda_2 > 0$ são os coeficientes de ponderação das forças de atração regional de dados.
 \end{itemize}
 
-\subsubsection{Extensão 2.5D / 3D Adaptativa e Reconstrução Intracamada Autônoma}\label{sec:baricentros_wasserstein}
-Para incorporar a continuidade anatômica tridimensional fornecida pelo volume tomográfico, o modelo estende-se para o domínio 2.5D/3D por meio do cálculo de Baricentros de Wasserstein \cite{agueh2011barycenters, gao2014interpolation}.
-Quando as fatias tomográficas adjacentes $L_{\text{inf}}$ e $L_{\text{sup}}$ apresentam máscaras musculares íntegras e validadas pelo Quociente Isoperimétrico ($\text{IPQ} > 0{,}6$) \cite{melo2024segmentacao}, a distribuição de referência para a fatia $L3$ é calculada como o Baricentro de Wasserstein $\mu^*_{\text{L3}} \in \mathcal{P}_2(\mathbb{R})$ \cite{agueh2011barycenters, gao2014interpolation}:
+Para incorporar a continuidade anatômica tridimensional fornecida pelo volume tomográfico, o algoritmo operá sob um esquema estocástico de duas etapas \cite{gao2014interpolation, melo2024segmentacao}.
+
+\subsection{Cenário A (Acoplamento Volumétrico 2.5D):} Quando as fatias tomográficas adjacentes ($L_{\text{inf}}$ e $L_{\text{sup}}$) apresentam contornos musculares íntegros, validados pelo Quociente Isoperimétrico ($\text{IPQ} > 0{,}6$) \cite{melo2024segmentacao}, a distribuição muscular de referência para a fatia intermédia $L3$ é inferida via Baricentro de Wasserstein $\mu^*_{\text{L3}}$ \cite{gao2014interpolation}:
 \begin{equation}
 \mu^*_{\text{L3}} = \operatorname*{argmin}_{\mu \in \mathcal{P}_2(\mathbb{R})} \left( w_1 \cdot W_2^2(\mu, \mu_{L_{\text{inf}}}) + w_2 \cdot W_2^2(\mu, \mu_{L_{\text{sup}}}) \right)
 \end{equation}
+em que $w_1, w_2$ denotam os pesos de interpolação espacial ao longo do eixo volumétrico \cite{gao2014interpolation}.
 
-Na eventualidade de a fatia L3 (ou as fatias adjacentes do próprio paciente) apresentar descontinuidade severa de contorno ($\text{IPQ} \le 0{,}6$), o algoritmo prescinde de dados populacionais externos e executa o \textbf{fechamento variacional intracamada inteiramente guiado pelos dados do próprio paciente} (\emph{patient-specific \& data-driven}) \cite{marques2026superpixel, ni2009local}. Nesse cenário, a assinatura de radiodensidade muscular de referência $\mu_{\text{SMT}}$ é amostrada diretamente dos segmentos contínuos e válidos da própria fatia do paciente \cite{melo2024segmentacao}. O mapa de probabilidade espacial para inicialização do contorno é inferido via Transformada de Distância Euclidiana ($\text{EDT}$) acoplada ao agrupamento por superpixels SLIC \cite{marques2026superpixel}. Em seguida, a função de fase $u(x)$ evolui minimizando o funcional EWAC-UOT: a força regional de Transporte Ótimo Não-Balanceado ($\text{UOT}_{\gamma, \epsilon}$) atrai o interior da lacuna para a assinatura de atenuação muscular em Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}, enquanto a rigidez à flexão da \emph{Euler Elastica} ($\beta \kappa^2$) projeta uma ponte geométrica de curvatura contínua conectando os pontos de descontinuidade da falha \cite{zhou2012euler}.
-
-
+\subsection{Cenário B (Fechamento Intracamada \emph{Patient-Specific} 2D):} Diante de descontinuidades severas na fatia $L3$ ou nas adjacentes ($\text{IPQ} \le 0{,}6$), o algoritmo prescinde de dados populacionais externos e executa a reconstrução baseada exclusivamente no próprio exame do paciente \cite{marques2026superpixel, ni2009local}. 
+A assinatura de radiodensidade $\mu_{\text{SMT}}$ é amostrada diretamente dos trechos muscularmente válidos da própria fatia \cite{melo2024segmentacao}. O mapa espacial inicial é determinado via agrupamento por superpixels SLIC integrado à Transformada de Distância Euclidiana ($\text{EDT}$) \cite{marques2026superpixel}. Por fim, a função de fase $u(x)$ evolui sob o funcional EWAC-UOT: a atração por Transporte Ótimo Não-Balanceado ($\text{UOT}_{\gamma, \epsilon}$) preenche a lacuna com pixels na faixa em Hounsfield (HU) \cite{ni2009local}, enquanto a rigidez à flexão da \emph{Euler Elastica} ($\beta \kappa^2$) projeta uma ponte geométrica de curvatura contínua sobre a falha \cite{zhou2012euler}.
 
 
 
 \section{Otimização Computacional e Algoritmo Primal-Dual}\label{sec:otimizacao_computacional}
-A minimização numérica do funcional unificado EWAC-UOT apresenta um desafio computacional de alta complexidade, pois combina a evolução de uma Equação Diferencial Parcial (EDP) de quarta ordem associada à \emph{Euler Elastica} com a resolução pontual de um problema de otimização de transporte em cada pixel do domínio da imagem \cite{zhou2012euler, chizat2018unbalanced}. Para viabilizar a execução do modelo em tempo real, desenvolve-se um arcabouço computacional de alta eficiência que acopla o \textbf{Algoritmo Dual de Sinkhorn} para o Transporte Ótimo Não-Balanceado \cite{cuturi2013sinkhorn, chizat2018unbalanced} ao esquema \textbf{Primal-Dual de Chambolle-Pock} para a regularização de curvatura \cite{chambolle2011first, chan2001active}.
+
+A minimização do funcional unificado EWAC-UOT exige a resolução de uma Equação Diferencial Parcial (EDP) de quarta ordem associada à \emph{Euler Elastica}, acoplada à otimização do Transporte Ótimo Não-Balanceado em cada pixel \cite{zhou2012euler, chizat2018unbalanced}. Para garantir a estabilidade numérica e evitar as severas restrições de tempo do critério CFL ($\Delta t \propto \Delta x^4$) \cite{ni2009local}, adota-se uma estratégia de desacoplamento computacional: o termo de curvatura é resolvido pelo algoritmo \textbf{Primal-Dual de Chambolle-Pock} \cite{chambolle2011first, ni2009local}, enquanto as forças regionais de dados são atualizadas eficientemente via \textbf{Algoritmo Dual de Sinkhorn} com regularização entrópica \cite{cuturi2013sinkhorn, chizat2018unbalanced}.
 
 \subsection{Derivação Formal das Equações de Euler-Lagrange}\label{sec:euler_lagrange}
-Aplicando-se o Cálculo das Variações ao funcional de energia $E(u, \mu_{\text{SMT}}, \mu_{\text{fat}})$, a minimização em relação à função de fase $u: \Omega \rightarrow [0, 1]$ conduz à primeira variação $\frac{\delta E}{\delta u}$. O fluxo de gradiente resultante para a evolução temporal de $u(x, t)$ é formulado como \cite{chan2001active, zhou2012euler}:
+
+Aplicando o Cálculo das Variações ao funcional $E(u, \mu_{\text{SMT}}, \mu_{\text{fat}})$, a minimização em relação à função de fase $u: \Omega \rightarrow [0, 1]$ conduz ao fluxo de gradiente para a evolução temporal de $u(x, t)$ \cite{chan2001active, zhou2012euler}:
 \begin{equation}
 \frac{\partial u}{\partial t} = |\nabla u| \left[ \alpha \, \kappa + \beta \left( \Delta_{\Gamma} \kappa + \frac{1}{2} \kappa^3 \right) - \lambda_1 \, \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}}) + \lambda_2 \, \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{fat}}) \right]
 \end{equation}
 em que:
-\begin{itemize}
-  \item $\kappa = \text{div}\left(\frac{\nabla u}{|\nabla u|}\right)$ denota a curvatura escalar das curvas de nível de $u$ \cite{chan2001active};
-  \item $\Delta_{\Gamma} \kappa = \text{div}\left( P_{\nabla u^\perp} \nabla \kappa \right)$ representa o operador intrínseco de \textbf{Laplaciano-Beltrami} atuando sobre a curvatura ao longo da variedade do contorno \cite{zhou2012euler};
-  \item $P_{\nabla u^\perp} = I - \frac{\nabla u \otimes \nabla u}{|\nabla u|^2}$ é o operador de projeção ortogonal no espaço tangente da curva de nível;
-  \item $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}})$ e $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{fat}})$ representam as forças de atração regional calculadas via Transporte Ótimo Não-Balanceado \cite{chizat2018unbalanced, ni2009local}.
+\begin{itemize}[leftmargin=*]
+  \item $\kappa = \text{div}\left(\frac{\nabla u}{|\nabla u|}\right)$ denota a curvatura escalar das curvas de nível de $u$ \cite{chan2001active, ni2009local};
+  \item $\Delta_{\Gamma} \kappa = \text{div}\left( P_{\nabla u^\perp} \nabla \kappa \right)$ é o operador de \textbf{Laplaciano-Beltrami} intrínseco ao contorno, com $P_{\nabla u^\perp} = I - \frac{\nabla u \otimes \nabla u}{|\nabla u|^2}$ atuando como projetor ortogonal no espaço tangente \cite{zhou2012euler};
+  \item $\text{UOT}_{\gamma, \epsilon}(\cdot, \cdot)$ denota a força de atração regional calculada via transporte ótimo não-balanceado nos histogramas em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
 \end{itemize}
-O termo de quarta ordem $\Delta_{\Gamma} \kappa$ provém da variação da energia de flexão da \emph{Euler Elastica} ($\int \kappa^2 ds$) e garante a continuidade de curvatura nas extremidades da falha muscular \cite{zhou2012euler}, enquanto os termos de transporte atuam como forças exteriores guiadas pela distribuição de atenuação radiodensa em Unidades Hounsfield (HU) \cite{melo2024segmentacao, marques2026superpixel}.
-
-\subsection{Algoritmo Dual de Sinkhorn para Resolução em Tempo Real do UOT}\label{sec:sinkhorn_uot}
-Para avaliar as forças de atração regional $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}})$ para cada pixel $x \in \Omega$ em tempo de execução, os histogramas locais de atenuação radiodensa são discretizados em $K$ contêineres (\emph{bins}) no intervalo de $[-190, +150]\text{ HU}$ \cite{marques2026superpixel, ni2009local}. A distância de transporte não-balanceado é então computada via iterações duais matriciais de Sinkhorn \cite{cuturi2013sinkhorn, chizat2018unbalanced, peyre2019computational}:
-\begin{enumerate}
-  \item \textbf{Matriz de Custo Radiodensométrico:} $C_{ij} = |t_i - t_j|^2$, para $i, j \in \{1, \dots, K\}$, representando a distância quadrática entre as intensidades de atenuação em HU.
-  \item \textbf{Kernel de Gibbs-Sinkhorn:} $K_{ij} = \exp\left(-\frac{C_{ij}}{\epsilon}\right)$, onde $\epsilon > 0$ é o fator de suavização entrópica.
-  \item \textbf{Atualização dos Vetores Duais de Escalamento ($a, b \in \mathbb{R}^K_+$):}
-  \begin{equation}
-  a^{(n+1)} = \left( \frac{\mu_x}{K b^{(n)}} \right)^{\frac{\gamma}{\gamma + \epsilon}}
-  \end{equation}
-  \begin{equation}
-  b^{(n+1)} = \left( \frac{\mu_{\text{SMT}}}{K^T a^{(n+1)}} \right)^{\frac{\gamma}{\gamma + \epsilon}}
-  \end{equation}
-\end{enumerate}
-Devido ao relaxamento por divergência KL com parâmetro de marginalização $\gamma > 0$, as atualizações envolvem a potência fracionária $\frac{\gamma}{\gamma + \epsilon}$ \cite{chizat2018unbalanced}. Após $N_{\text{iter}} \le 15$ iterações, atinge-se a convergência numérica, e a divergência de Sinkhorn é dada por:
-\begin{equation}
-\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}}) = \langle a^{(N)}, (C \odot K) b^{(N)} \rangle
-\end{equation}
-em que $\odot$ denota o produto de Hadamard (ponto a ponto).
-
-\subsection{Pseudocódigo Estruturado do Algoritmo EWAC-UOT}\label{sec:pseudocodigo}
-O procedimento computacional completo para a reconstrução autônoma do contorno muscular em imagens de Tomografia Computadorizada é formalizado no Algoritmo~\ref{alg:ewac_uot}.
+O termo de quarta ordem $\Delta_{\Gamma} \kappa$ provém da variação da energia de flexão ($\int \kappa^2 ds$) e impõe a continuidade $G^1/G^2$ nas extremidades da falha muscular \cite{zhou2012euler}, enquanto os termos de transporte atuam como forças externas que atraem o contorno para as assinaturas radiodensométricas teciduais \cite{melo2024segmentacao, marques2026superpixel}.
 
 
+% \begin{algorithm}[h!]
+% \caption{Algoritmo de Contornos Ativos de Wasserstein Não-Balanceados (EWAC-UOT)}
+% \label{alg:algoritmo_ewac_uot}
+% \begin{algorithmic}[1]
+% \Require Imagem TC-L3 ($I$), Fatias Adjacentes ($L_2, L_4$), Máscara Inicial ($u_0$), Parâmetros ($\alpha, \beta, \lambda_1, \lambda_2, \gamma, \epsilon, \text{Tol}, \text{MaxIter}$)
+% \Ensure Função de Nível Otimizada ($u_{\text{final}}$), Contorno Fechado Muscular ($C$)
+
+% \State \textbf{Pré-processamento:} converter DICOM para HU; isolar músculo em $[-29, +150]$ HU
+% \State \textbf{Baricentro 3D:} extrair $\mu_{L_2}$, $\mu_{L_4}$; calcular $\mu_{L3}^*$ via $W_2$
+% \State \textbf{Histogramas:} definir $\mu_{\text{SMT}}$ (fusão de $\mu_{L3}^*$ e pixels confiáveis) e $\mu_{\text{fat}}$ (SAT/VAT)
+% \State $\text{iter} \leftarrow 0$
+% \While{$\text{iter} < \text{MaxIter}$ \textbf{e} $\|u^{(k+1)} - u^{(k)}\|_F > \text{Tol}$}
+%   \For{cada pixel $x \in \Omega$}
+%     \State Calcular histograma local $\mu_x$ em $B_r(x)$
+%     \State $\text{UOT}_{\text{SMT}} \leftarrow \text{Sinkhorn}(\mu_x, \mu_{\text{SMT}})$
+%     \State $\text{UOT}_{\text{fat}} \leftarrow \text{Sinkhorn}(\mu_x, \mu_{\text{fat}})$
+%   \EndFor
+%   \State $\kappa \leftarrow \text{div}(\nabla u / |\nabla u|)$
+%   \State $\Delta_{\Gamma}\kappa \leftarrow \text{div}(P_{\nabla u^\perp} \nabla \kappa)$
+%   \State $u^{(k+1)} \leftarrow u^{(k)} + \Delta t \, |\nabla u| \left[ \alpha \kappa + \beta (\Delta_{\Gamma}\kappa + \tfrac{1}{2}\kappa^3) - \lambda_1 \text{UOT}_{\text{SMT}} + \lambda_2 \text{UOT}_{\text{fat}} \right]$
+%   \State Re-inicializar $u$ como função distância assinada ($|\nabla u| = 1$)
+%   \State $\text{iter} \leftarrow \text{iter} + 1$
+% \EndWhile
+% \State \Return $C = \{x \in \Omega \mid u_{\text{final}}(x) = 0{,}5\}$
+% \end{algorithmic}
+% \end{algorithm}
 
 
-\subsubsection{4.4 Análise de Complexidade
-Computacional}\label{anuxe1lise-de-complexidade-computacional}
+% \subsection{Algoritmo Dual de Sinkhorn para Resolução em Tempo Real do UOT}\label{sec:sinkhorn_uot}
+% Para avaliar as forças de atração regional $\text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}})$ para cada pixel $x \in \Omega$ em tempo de execução, os histogramas locais de atenuação radiodensa são discretizados em $K$ contêineres (\emph{bins}) no intervalo de $[-190, +150]\text{ HU}$ \cite{marques2026superpixel, ni2009local}. A distância de transporte não-balanceado é então computada via iterações duais matriciais de Sinkhorn \cite{cuturi2013sinkhorn, chizat2018unbalanced, peyre2019computational}:
+% \begin{enumerate}
+%   \item \textbf{Matriz de Custo Radiodensométrico:} $C_{ij} = |t_i - t_j|^2$, para $i, j \in \{1, \dots, K\}$, representando a distância quadrática entre as intensidades de atenuação em HU.
+%   \item \textbf{Kernel de Gibbs-Sinkhorn:} $K_{ij} = \exp\left(-\frac{C_{ij}}{\epsilon}\right)$, onde $\epsilon > 0$ é o fator de suavização entrópica.
+%   \item \textbf{Atualização dos Vetores Duais de Escalamento ($a, b \in \mathbb{R}^K_+$):}
+%   \begin{equation}
+%   a^{(n+1)} = \left( \frac{\mu_x}{K b^{(n)}} \right)^{\frac{\gamma}{\gamma + \epsilon}}
+%   \end{equation}
+%   \begin{equation}
+%   b^{(n+1)} = \left( \frac{\mu_{\text{SMT}}}{K^T a^{(n+1)}} \right)^{\frac{\gamma}{\gamma + \epsilon}}
+%   \end{equation}
+% \end{enumerate}
+% Devido ao relaxamento por divergência KL com parâmetro de marginalização $\gamma > 0$, as atualizações envolvem a potência fracionária $\frac{\gamma}{\gamma + \epsilon}$ \cite{chizat2018unbalanced}. Após $N_{\text{iter}} \le 15$ iterações, atinge-se a convergência numérica, e a divergência de Sinkhorn é dada por:
+% \begin{equation}
+% \text{UOT}_{\gamma, \epsilon}(\mu_x, \mu_{\text{SMT}}) = \langle a^{(N)}, (C \odot K) b^{(N)} \rangle
+% \end{equation}
+% em que $\odot$ denota o produto de Hadamard (ponto a ponto).
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Cálculo de Histogramas Locais:} \(O(|\Omega| \cdot r^2)\)
-  operações, acelerado via imagens integrais para \(O(|\Omega|)\).
-\item
-  \textbf{Iterações de Sinkhorn:}
-  \(O(|\Omega| \cdot K^2 \cdot N_{\text{iter}})\), onde \(K=64\) bins e
-  \(N_{\text{iter}}=15\). Com aceleração via GPU CUDA, o tempo por
-  iteração é inferior a \(0.05\) segundos.
-\item
-  \textbf{Evolução de Nível (Euler Elastica):} \(O(|\Omega|)\) por passo
-  de tempo usando diferenças finitas centradas.
-\end{itemize}
+% \subsection{Pseudocódigo Estruturado do Algoritmo EWAC-UOT}\label{sec:pseudocodigo}
+% O procedimento computacional completo para a reconstrução autônoma do contorno muscular em imagens de Tomografia Computadorizada é formalizado no Algoritmo~\ref{alg:ewac_uot}.
 
-A complexidade global assintótica do algoritmo é
-\textbf{\(O(|\Omega| \log |\Omega|)\)}, permitindo a execução completa
-de um exame TC-L3 em menos de \(3\) segundos.
 
----\#\#\# 3.6 Derivação do Fluxo de Gradiente de Wasserstein em
-Variedades
 
-No espaço de medidas de probabilidade \(\mathcal{P}_2(\Omega)\) dotado
-da distância de Wasserstein \(W_2\), a evolução temporal de uma
-densidade de massa \(\mu(t, x)\) sob um funcional de energia
-\(\mathcal{F}(\mu)\) obedece à \textbf{Equação de Continuidade de
-Benamou-Brenier}:
 
-\[\frac{\partial \mu}{\partial t} + \text{div}(\mu \cdot v) = 0\]
 
-onde o campo de velocidades de transporte \(v(t, x)\) é dado pelo
-gradiente do potencial variacional
-\(v = -\nabla \left( \frac{\delta \mathcal{F}}{\delta \mu} \right)\).
+% \subsubsection{Apêndice E: Tabela Estendida de Variáveis e Notações
+% Matemáticas}\label{apuxeandice-e-tabela-estendida-de-variuxe1veis-e-notauxe7uxf5es-matemuxe1ticas}
 
-Substituindo o campo de velocidades na equação de continuidade, obtemos
-a \textbf{Equação de Fluxo de Gradiente de Wasserstein}:
+% \begin{longtable}[]{@{}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+%   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+% \toprule\noalign{}
+% \begin{minipage}[b]{\linewidth}\raggedright
+% Símbolo
+% \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+% Significado Matemático / Físico
+% \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+% Domínio / Unidade
+% \end{minipage} \\
+% \midrule\noalign{}
+% \endhead
+% \bottomrule\noalign{}
+% \endlastfoot
+% \(\Omega\) & Domínio espacial da imagem tomográfica &
+% \(\subset \mathbb{R}^2\) ou \(\mathbb{R}^3\) \\
+% \(I(x)\) & Intensidade de atenuação radiodensa em \(x\) & Unidades
+% Hounsfield (HU) \\
+% \(\text{SMT}\) & Tecido Muscular Esquelético (\emph{Skeletal Muscle
+% Tissue}) & \([-29, +150]\text{ HU}\) \\
+% \(\text{SAT}\) & Tecido Adiposo Subcutâneo (\emph{Subcutaneous Adipose
+% Tissue}) & \([-190, -30]\text{ HU}\) \\
+% \(\text{VAT}\) & Tecido Adiposo Visceral (\emph{Visceral Adipose
+% Tissue}) & \([-150, -50]\text{ HU}\) \\
+% \(\mu_x\) & Medida de probabilidade empírica local em \(x\) &
+% \(\mathcal{P}(\mathbb{R})\) \\
+% \(W_1, W_2\) & Distância de Wasserstein de ordem 1 e 2 & Métrica em
+% \(\mathcal{P}(\mathbb{R})\) \\
+% \(\text{UOT}_{\gamma, \epsilon}\) & Transporte Ótimo Não-Balanceado
+% Entrópico & Métrica relaxada \\
+% \(u(x)\) & Função de Nível (\emph{Level Set}) suavizada & \([0, 1]\) \\
+% \(\kappa(x)\) & Curvatura escalar do contorno & \(\text{mm}^{-1}\) \\
+% \(\Delta_{\Gamma}\) & Operador Laplaciano-Beltrami na superfície &
+% Operador diferencial \\
+% \(\alpha\) & Coeficiente de tensão superficial (comprimento) &
+% Adimensional \\
+% \(\beta\) & Rigidez à flexão da Euler Elastica (\(\kappa^2\)) &
+% \(\text{mm}^2\) \\
+% \(\gamma\) & Parâmetro de marginalização de massa (KL) & Adimensional \\
+% \(\epsilon\) & Coeficiente de regularização entrópica (Sinkhorn) &
+% Adimensional \\
+% \(\text{SMI}\) & Índice de Músculo Esquelético em L3 &
+% \(\text{cm}^2/\text{m}^2\) \\
+% \(\text{SMD}\) & Densidade Muscular Esquelética & Unidades Hounsfield
+% (HU) \\
+% \(\text{IPQ}\) & Quociente Isoperimétrico (\(\frac{4\pi A}{P^2}\)) &
+% Adimensional \\
+% \(\text{DSC}\) & Coeficiente de Similaridade de Dice & \([0, 1]\) \\
+% \(\text{HD}_{95}\) & Distância de Hausdorff no percentil 95\% &
+% \(\text{mm}\) \\
+% \end{longtable}
 
-\[\frac{\partial \mu}{\partial t} = \text{div}\left( \mu \cdot \nabla \left( \frac{\delta \mathcal{F}}{\delta \mu} \right) \right)\]
-
-Essa formulação garante que a massa de probabilidade de radiodensidade
-(HU) seja transportada ao longo dos caminhos de menor energia
-geométrica, preservando a física do feixe de raios-X e impedindo o
-aparecimento de descontinuidades não-fisiológicas no contorno muscular.
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\subsubsection{4.5 Arquitetura de Software e Computação de Alta
-Performance (GPU
-CUDA)}\label{arquitetura-de-software-e-computauxe7uxe3o-de-alta-performance-gpu-cuda}
-
-Para viabilizar a aplicação clínica do modelo EWAC-UOT em grandes bancos
-de dados hospitalares ou em tempo real na rotina radiológica, a
-implementação computacional será desenvolvida em linguagem Python 3.12
-integrando módulos em C++20 e extensões CUDA para PyTorch.
-
-A arquitetura do sistema é estruturada em três camadas:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Camada de Entrada e E/S DICOM:} Leitura de arquivos DICOM
-  multissérie, extração de metadados de espessura de fatia e calibração
-  da escala Hounsfield via transformações de \emph{Rescale Slope} e
-  \emph{Rescale Intercept}.
-\item
-  \textbf{Kernel Paralelo CUDA para Sinkhorn (UOT):} O cálculo da matriz
-  de custo \(C_{ij} = |t_i - t_j|^2\) e das iterações de produto
-  matriz-vetor \(K v^{(n)}\) é paralelizado massivamente em GPU. Cada
-  bloco de \emph{threads} CUDA é responsável pelo cálculo do histograma
-  local \(\mu_x\) e das iterações de Sinkhorn para um conjunto de pixels
-  da imagem \(512 \times 512\). Isso reduz a latência da distância UOT
-  de \(45\text{ segundos}\) (em CPU single-core) para escassos
-  \(0.03\text{ segundos}\) por fatia tomográfica.
-\item
-  \textbf{Solvedor Variacional Primal-Dual:} Evolução temporal da função
-  de nível \(u(x)\) via métodos numéricos explícitos-implícitos (AOS ---
-  \emph{Additive Operator Splitting}), garantindo estabilidade numérica
-  mesmo para passos de tempo \(dt\) elevados.
-\end{enumerate}
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\subsubsection{Apêndice E: Tabela Estendida de Variáveis e Notações
-Matemáticas}\label{apuxeandice-e-tabela-estendida-de-variuxe1veis-e-notauxe7uxf5es-matemuxe1ticas}
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Símbolo
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Significado Matemático / Físico
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Domínio / Unidade
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\(\Omega\) & Domínio espacial da imagem tomográfica &
-\(\subset \mathbb{R}^2\) ou \(\mathbb{R}^3\) \\
-\(I(x)\) & Intensidade de atenuação radiodensa em \(x\) & Unidades
-Hounsfield (HU) \\
-\(\text{SMT}\) & Tecido Muscular Esquelético (\emph{Skeletal Muscle
-Tissue}) & \([-29, +150]\text{ HU}\) \\
-\(\text{SAT}\) & Tecido Adiposo Subcutâneo (\emph{Subcutaneous Adipose
-Tissue}) & \([-190, -30]\text{ HU}\) \\
-\(\text{VAT}\) & Tecido Adiposo Visceral (\emph{Visceral Adipose
-Tissue}) & \([-150, -50]\text{ HU}\) \\
-\(\mu_x\) & Medida de probabilidade empírica local em \(x\) &
-\(\mathcal{P}(\mathbb{R})\) \\
-\(W_1, W_2\) & Distância de Wasserstein de ordem 1 e 2 & Métrica em
-\(\mathcal{P}(\mathbb{R})\) \\
-\(\text{UOT}_{\gamma, \epsilon}\) & Transporte Ótimo Não-Balanceado
-Entrópico & Métrica relaxada \\
-\(u(x)\) & Função de Nível (\emph{Level Set}) suavizada & \([0, 1]\) \\
-\(\kappa(x)\) & Curvatura escalar do contorno & \(\text{mm}^{-1}\) \\
-\(\Delta_{\Gamma}\) & Operador Laplaciano-Beltrami na superfície &
-Operador diferencial \\
-\(\alpha\) & Coeficiente de tensão superficial (comprimento) &
-Adimensional \\
-\(\beta\) & Rigidez à flexão da Euler Elastica (\(\kappa^2\)) &
-\(\text{mm}^2\) \\
-\(\gamma\) & Parâmetro de marginalização de massa (KL) & Adimensional \\
-\(\epsilon\) & Coeficiente de regularização entrópica (Sinkhorn) &
-Adimensional \\
-\(\text{SMI}\) & Índice de Músculo Esquelético em L3 &
-\(\text{cm}^2/\text{m}^2\) \\
-\(\text{SMD}\) & Densidade Muscular Esquelética & Unidades Hounsfield
-(HU) \\
-\(\text{IPQ}\) & Quociente Isoperimétrico (\(\frac{4\pi A}{P^2}\)) &
-Adimensional \\
-\(\text{DSC}\) & Coeficiente de Similaridade de Dice & \([0, 1]\) \\
-\(\text{HD}_{95}\) & Distância de Hausdorff no percentil 95\% &
-\(\text{mm}\) \\
-\end{longtable}
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+% \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 
 

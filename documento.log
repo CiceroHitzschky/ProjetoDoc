@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  23 DEC 2026 00:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.8.20)  23 DEC 2026 16:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1276,12 +1276,12 @@ LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
 ) (/usr/share/texlive/texmf-dist/tex/latex/doublestroke/dsfont.sty
 Package: dsfont 1995/08/01 v0.1 Double stroke roman fonts
 ))
-LaTeX Font Info:    Trying to load font information for T1+ntxtlf on input line 283.
+LaTeX Font Info:    Trying to load font information for T1+ntxtlf on input line 282.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtlf.fd
 File: t1ntxtlf.fd 2021/05/24 v1.1 font definition file for T1/ntx/tlf
 )
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 12.0pt on input line 283.
+(Font)              scaled to size 12.0pt on input line 282.
 
 
 LaTeX Warning: Unused global option(s):
@@ -1290,55 +1290,55 @@ LaTeX Warning: Unused global option(s):
 (./documento.aux)
 \openout1 = `documento.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 283.
-LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line 283.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 282.
+LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line 282.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 283.
-LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 283.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 282.
+LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 282.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 283.
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 283.
-LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line 283.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 282.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 282.
+LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line 282.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 283.
-LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input line 283.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 282.
+LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input line 282.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 283.
-LaTeX Font Info:    Checking defaults for T3/cmr/m/n on input line 283.
-LaTeX Font Info:    Trying to load font information for T3+cmr on input line 283.
+LaTeX Font Info:    ... okay on input line 282.
+LaTeX Font Info:    Checking defaults for T3/cmr/m/n on input line 282.
+LaTeX Font Info:    Trying to load font information for T3+cmr on input line 282.
  (/usr/share/texmf/tex/latex/tipa/t3cmr.fd
 File: t3cmr.fd 2001/12/31 TIPA font definitions
 )
-LaTeX Font Info:    ... okay on input line 283.
-Package hyperref Info: Link coloring OFF on input line 283.
+LaTeX Font Info:    ... okay on input line 282.
+Package hyperref Info: Link coloring OFF on input line 282.
 \myptabbox=\box86
 \myptabboxwidth=\skip316
-LaTeX Info: Command `\dddot' is already robust on input line 283.
-LaTeX Info: Command `\ddddot' is already robust on input line 283.
+LaTeX Info: Command `\dddot' is already robust on input line 282.
+LaTeX Info: Command `\ddddot' is already robust on input line 282.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count455
@@ -1359,19 +1359,19 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 \c@lstlisting=\count461
-LaTeX Info: Redefining \microtypecontext on input line 283.
-Package microtype Info: Applying patch `item' on input line 283.
-Package microtype Info: Applying patch `toc' on input line 283.
-Package microtype Info: Applying patch `eqnum' on input line 283.
-Package microtype Info: Applying patch `footnote' on input line 283.
-Package microtype Info: Applying patch `verbatim' on input line 283.
+LaTeX Info: Redefining \microtypecontext on input line 282.
+Package microtype Info: Applying patch `item' on input line 282.
+Package microtype Info: Applying patch `toc' on input line 282.
+Package microtype Info: Applying patch `eqnum' on input line 282.
+Package microtype Info: Applying patch `footnote' on input line 282.
+Package microtype Info: Applying patch `verbatim' on input line 282.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 283.
+LaTeX Info: Redefining \showhyphens on input line 282.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1392,37 +1392,37 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 286.
+(Font)              scaled to size 12.0pt on input line 285.
 <lib/logo-ufc.png, id=4, 426.59375pt x 471.7625pt>
 File: lib/logo-ufc.png Graphic file (type png)
 <use lib/logo-ufc.png>
-Package pdftex.def Info: lib/logo-ufc.png  used on input line 286.
+Package pdftex.def Info: lib/logo-ufc.png  used on input line 285.
 (pdftex.def)             Requested size: 85.31723pt x 94.35081pt.
  [1
 
 \openout4 = `documento.ist'.
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc} <./lib/logo-ufc.PNG>]
-Underfull \hbox (badness 10000) in paragraph at lines 287--287
+Underfull \hbox (badness 10000) in paragraph at lines 286--286
 
  []
 
 
-Underfull \hbox (badness 2564) in paragraph at lines 287--287
+Underfull \hbox (badness 2564) in paragraph at lines 286--286
 \T1/ntxtlf/m/n/12 (+20) O pro-jeto tem como li-nha de pes-quisa
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 287--287
+Underfull \hbox (badness 10000) in paragraph at lines 286--286
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 287--287
+Underfull \hbox (badness 10000) in paragraph at lines 286--286
 
  []
 
-LaTeX Font Info:    Trying to load font information for OT1+minntx on input line 287.
+LaTeX Font Info:    Trying to load font information for OT1+minntx on input line 286.
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/ot1minntx.fd
 File: ot1minntx.fd 2023/09/09 v1.1 font definition file for OT1/minntx
 )
@@ -1430,31 +1430,31 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `minntx' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 287.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 286.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 287.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 286.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 287.
+LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 286.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
-LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 287.
+LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 286.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
-LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 287.
+LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 286.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
-Overfull \hbox (3.59982pt too wide) in paragraph at lines 287--287
+Overfull \hbox (3.59982pt too wide) in paragraph at lines 286--286
 []|  |  $[]$ 
  []
 
@@ -1462,7 +1462,7 @@ Overfull \hbox (3.59982pt too wide) in paragraph at lines 287--287
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.287 	\imprimirfolhaderosto{}
+l.286 	\imprimirfolhaderosto{}
                                [1
 
 
@@ -1472,101 +1472,76 @@ Overfull \hbox (9.18506pt too wide) in paragraph at lines 7--7
  [][] [][]\T1/ntxtlf/b/n/12 (-20) Importância Clí-nica da Qua-li-dade Mus-cu-lar e o Pro-blema Físico-Anatômico 
  []
 
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 12.0pt on input line 9.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
-(Font)              scaled to size 12.0pt on input line 13.
-[2
+(Font)              scaled to size 12.0pt on input line 12.
+) [2
 
-]) [3] (./2-textuais/1-introducao.tex
+] [3] (./2-textuais/1-introducao.tex
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
+(Font)              scaled to size 12.0pt on input line 4.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 13.
-<figuras/TC-L3-Frontal-Cima.png, id=126, 913.4125pt x 311.1625pt>
+(Font)              scaled to size 10.0pt on input line 14.
+<figuras/TC-L3-Frontal-Cima.png, id=98, 913.4125pt x 311.1625pt>
 File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
-Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
+Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 14.
 (pdftex.def)             Requested size: 409.71692pt x 139.57077pt.
 File: figuras/TC-L3-Frontal-Cima.png Graphic file (type png)
 <use figuras/TC-L3-Frontal-Cima.png>
-Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 13.
+Package pdftex.def Info: figuras/TC-L3-Frontal-Cima.png  used on input line 14.
 (pdftex.def)             Requested size: 373.24269pt x 127.14539pt.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 10.0pt on input line 13.
+(Font)              scaled to size 10.0pt on input line 14.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 8.8pt on input line 18.
+(Font)              scaled to size 8.8pt on input line 19.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.6pt on input line 18.
+(Font)              scaled to size 6.6pt on input line 19.
  [4
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./figuras/TC-L3-Frontal-Cima.png (PNG copy)>]
-<figuras/TC-L3-segmentada.png, id=159, 670.505pt x 488.82625pt>
+<figuras/TC-L3-segmentada.png, id=134, 670.505pt x 488.82625pt>
 File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
-Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
+Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 48.
 (pdftex.def)             Requested size: 318.66948pt x 232.32167pt.
 File: figuras/TC-L3-segmentada.png Graphic file (type png)
 <use figuras/TC-L3-segmentada.png>
-Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 47.
+Package pdftex.def Info: figuras/TC-L3-segmentada.png  used on input line 48.
 (pdftex.def)             Requested size: 226.56764pt x 165.17685pt.
-LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 55.
+LaTeX Font Info:    Trying to load font information for TS1+ntxtlf on input line 56.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/ts1ntxtlf.fd
 File: ts1ntxtlf.fd 2015/01/18 v1.0 fd file for TS1/ntxtlf
 )
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
-(Font)              scaled to size 12.0pt on input line 55.
- [5{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figuras/TC-L3-segmentada.png>] [6] [7]
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 8.8pt on input line 179.
-LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
-(Font)              scaled to size 6.6pt on input line 179.
- [8]) (./2-textuais/2-revisao.tex [9]
+(Font)              scaled to size 12.0pt on input line 56.
+ [5{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc} <./figuras/TC-L3-segmentada.png>] [6]) (./2-textuais/2-revisao.tex [7] [8
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\citeonline ' on input line 4.
+] [9] [10] [11]) (./2-textuais/2-fundamentacao-teorica.tex [12] [13
 
-[10
+] [14] [15]
 
-]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\citeonline ' on input line 42.
-
-[11]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\citeonline ' on input line 63.
-
-[12]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\citeonline ' on input line 91.
-
-[13]) (./2-textuais/2-fundamentacao-teorica.tex [14] [15
-
-] [16] [17]
-
-LaTeX Font Warning: Command \small invalid in math mode on input line 212.
+LaTeX Font Warning: Command \small invalid in math mode on input line 192.
 
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.95pt on input line 212.
+(Font)              scaled to size 10.95pt on input line 192.
 
-Overfull \hbox (1.96165pt too wide) detected at line 214
+Overfull \hbox (1.96165pt too wide) detected at line 194
 $[][]\LMS/ntxsy/m/n/12 ¹\OML/ntxmi/m/it/12 ^^V; ^^W\LMS/ntxsy/m/n/12 º \U/ntxmia/m/it/12 = [] []$  
  []
 
-
-Overfull \hbox (3.27635pt too wide) detected at line 236
+[16]
+Overfull \hbox (3.27635pt too wide) detected at line 217
 $[][]$  
  []
 
-[18] [19] [20]
-
-LaTeX Warning: Reference `alg:ewac_uot' on page 21 undefined on input line 299.
-
-[21] [22] [23] [24]) (./2-textuais/3-metodologia.tex [25] [26
+[17] [18]) (./2-textuais/3-metodologia.tex [19] [20
 
 ]
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 8.8pt on input line 37.
+LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
+(Font)              scaled to size 6.6pt on input line 37.
 LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 49.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/t1ntxtt.fd
 File: t1ntxtt.fd 2012/04/20 v3.1
@@ -1577,23 +1552,23 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ntxtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [27]) (./2-textuais/4-Cronograma.tex [28]
+ [21]) (./2-textuais/4-Cronograma.tex [22]
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.0pt on input line 30.
- [29
+ [23
 
 ]
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.0pt on input line 70.
 LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.0pt on input line 72.
- [30]) (./documento.bbl [31]
+ [24]) (./documento.bbl [25]
 bibitemlist
 LaTeX Font Info:    Font shape `TS1/ntxtlf/b/n' will be
-(Font)              scaled to size 12.0pt on input line 78.
-[32
+(Font)              scaled to size 12.0pt on input line 73.
+[26
 
-] [33]) [34]
+] [27]) [28]
 
 Package glossaries Warning: No \printglossary or \printglossaries found. 
 (Remove \makeglossaries if you don't want any glossaries.) 
@@ -1607,27 +1582,23 @@ This document will not have a glossary.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
  ) 
 Here is how much of TeX's memory you used:
- 37200 strings out of 474222
- 618758 string characters out of 5748733
+ 37135 strings out of 474222
+ 617562 string characters out of 5748733
  1985975 words of memory out of 5000000
- 58409 multiletter control sequences out of 15000+600000
- 663801 words of font info for 293 fonts, out of 8000000 for 9000
+ 58383 multiletter control sequences out of 15000+600000
+ 663354 words of font info for 289 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,20n,120p,2419b,752s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{glo:tc} has been referenced but does not exist, replaced by a fixed one
 
 </usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qtmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/txfonts/t1xtt.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexas.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsym.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmbi.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on documento.pdf (35 pages, 898238 bytes).
+Output written on documento.pdf (29 pages, 869084 bytes).
 PDF statistics:
- 968 PDF objects out of 1000 (max. 8388607)
- 888 compressed objects within 9 object streams
- 170 named destinations out of 1000 (max. 500000)
- 39760 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 861 PDF objects out of 1000 (max. 8388607)
+ 788 compressed objects within 8 object streams
+ 139 named destinations out of 1000 (max. 500000)
+ 39696 words of extra memory for PDF output out of 42996 (max. 10000000)
 

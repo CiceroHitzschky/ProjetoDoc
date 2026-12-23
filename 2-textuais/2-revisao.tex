@@ -1,8 +1,9 @@
 \chapter{Revisão Bibliográfica}
-	Com o intuito de apresentar uma justificativa do novo modelo proposto, neste capítulo, faz-se uma avaliação das três abordagens dominantes na literatura recente sobre a segmentação e completação de contornos em TC-L3.
+	Neste capítulo, é feita uma avaliação bibliográfica.
+  São analisadas abordagens recentes para o complemento do contorno da TC-L3, o complemento de curvas puramente geométrico e um método de detecção de bordas por meio da métrica de Wasserstein.
 
-\section{Análise de \citeonline{melo2026unsupervised}}
-	Nesse estudo, os autores desenvolveram uma metodologia não supervisionada para reconstrução de contornos musculares baseada em Modelos Estatísticos de Forma (SSM -- \emph{Statistical Shape Models}) 
+\section{Modelos Estatísticos de Forma para Complemento do Controno do SMT}
+	No trabalho de \cite{melo2026unsupervised}, foi desenvolvida uma metodologia não supervisionada para reconstrução de contornos musculares baseada em Modelos Estatísticos de Forma (SSM -- \emph{Statistical Shape Models}) 
 	e Modelos de Distribuição de Pontos (PDM -- \emph{Point Distribution Models}). 
 	O método classifica máscaras binárias obtidas na faixa de \([-29, +150]\text{ HU}\) como abertas ou fechadas via Quociente Isoperimétrico
 	$
@@ -14,23 +15,21 @@
 
 \subsection{Limitações}
 
-  O Modelo Estatístico de Forma (SSM/PDM) projeta as variações anatômicas observadas sobre um subespaço linear de baixa dimensão gerado por Análise de Componentes Principais \cite{cootes1995active, melo2024segmentacao}:  
+  O Modelo SSM projeta as variações anatômicas observadas sobre um subespaço linear de baixa dimensão gerado por Análise de Componentes Principais \cite{cootes1995active, melo2024segmentacao}:  
   \begin{equation}
     x = \bar{x} + P b
   \end{equation}
-  em que $\bar{x} \in \mathbb{R}^{2N}$ representa o vetor da forma média, $P = [p_1, \dots, p_k]$ é a matriz cujas colunas são os autovetores dominantes da matriz de covariância, e $b \in \mathbb{R}^k$ é o vetor de pesos modais. Essa formulação fundamenta-se, segundo \citeonline{dryden2016statistical}, estritamente em duas premissas simplificadoras:
+  em que $\bar{x} \in \mathbb{R}^{2N}$ representa o vetor da forma média, $P = [p_1, \dots, p_k]$ é a matriz cujas colunas são os autovetores dominantes da matriz de covariância e $b \in \mathbb{R}^k$ é o vetor de pesos modais. Essa formulação fundamenta-se, segundo \citeonline{dryden2016statistical}, estritamente em duas premissas simplificadoras:
   \begin{enumerate}
     \item Assume que o espaço de representação anatômica forma um espaço vetorial euclidiano plano no qual combinações lineares de formas são sempre anatomicamente válidas;
     \item Assume que a variabilidade morfológica da população segue uma distribuição de probabilidade Gaussiana multivariada $\mathcal{N}(\bar{x}, \Sigma)$, cujos limites de busca são truncados simetricamente em $|b_i| \le 3\sqrt{\lambda_i}$.
   \end{enumerate}
 
-  Contudo, a literatura de geometria estocástica de formas demonstra que o Espaço de Formas de Kendall habita uma variedade riemanniana curva não-Euclidiana de curvatura positiva  \cite{dryden2016statistical, fletcher2004principal}. 
+  Contudo, a literatura de geometria estocástica de formas demonstra que o Espaço de Formas de Kendall (Espaço dos Espaços de Formas) habita uma variedade riemanniana curva não-Euclidiana de curvatura positiva  \cite{dryden2016statistical, fletcher2004principal}. 
   Na presença de processos patológicos assimétricos, como a sarcopenia severa, a variação morfológica dos tecidos exibe comportamento altamente não-linear e não-Gaussiano \cite{srivastava2011shape}. 
   Nessas condições, a projeção por PCA linear força a interpolação ao longo de linhas retas no espaço tangente euclidiano, em vez de seguir as trajetórias geodésicas reais sobre a variedade. Como consequência direta, o PDM linear falha em capturar deformações atróficas extremas, podendo gerar contornos sintéticos com descontinuidades geométricas ou impondo uma forma média de indivíduo hígido sobre pacientes severamente atrofiados.
 
-  Além disso, o Quociente Isoperimétrico é definido por 
-  $\text{IPQ} = \frac{4\pi A}{P^2}$.
-  Como a área $A$ cresce linearmente com o número de pixels internos enquanto o perímetro $P$ é elevado ao quadrado, o IPQ é extremamente sensível a ruídos de alta frequência no contorno \cite{peura1997efficiency, klette2004digital}. 
+  Além disso, como a área $A$ cresce linearmente com o número de pixels internos enquanto o perímetro $P$ é elevado ao quadrado, o IPQ é extremamente sensível a ruídos de alta frequência no contorno \cite{peura1997efficiency, klette2004digital}. 
   Uma máscara muscular perfeita, mas com rugosidade nos pixels da borda derivada do efeito de escada da amostragem discreta, apresenta um perímetro inflado $P_{\text{ruído}} > P_{\text{suave}}$, o que reduz drasticamente o quociente e gera falsos positivos na classificação de contornos abertos pelo limiar de $0.6$ \cite{melo2024segmentacao}.
 
   % \textbf{Descontinuidade de Derivadas nas Extremidades (\(C^0\) e
@@ -39,13 +38,15 @@
   % (\(C^0\)) e de tangente (\(C^1\)) no ponto de junção entre o contorno
   % observado e a forma colada.
 
-\section{Análise de \citeonline{marques2026superpixel}}
+\section{Construção de Contornos via Arquitetura em Cascata e Transformada de Distância Euclidiana}
 
-  Na  pesquisa realizada por \citeonline{marques2026superpixel}, foi introduzida uma arquitetura em cascata (\(\text{SAT} \rightarrow \text{SMT} \rightarrow \text{VAT}\)) baseada na classificação de superpixels agrupados pelo algoritmo SLIC no espaço 5D (\(LAB + XY\)) e classificados por algoritmos de aprendizado de máquina (XGBoost, alcançando Dice de \(93.84\%\) para SMT). 
+  Na  pesquisa realizada por \citeonline{marques2026superpixel}, foi introduzida uma arquitetura em cascata (\(\text{SAT} \rightarrow \text{SMT} \rightarrow \text{VAT}\)) baseada na classificação de superpixels agrupados pelo algoritmo SLIC no espaço 5D 
+  (valores $L, a, b$ do espaço de cores CIELAB e coordenadas espaciais $x, y$ do pixel. ) 
+  e classificados por algoritmos de aprendizado de máquina (XGBoost, alcançando Dice de \(93.84\%\) para SMT). 
   Para transmitir o contexto espacial entre as etapas da cascata, utiliza-se a Transformada de Distância Euclidiana (EDT).
 
 \subsection{Limitações}
-  A abordagem baseada na Transformada de Distância Euclidiana (EDT) fundamenta-se na premissa de uma métrica plana e isotrópica, calculando o campo de distâncias escalares
+  A abordagem baseada na EDT fundamenta-se na premissa de uma métrica plana e isotrópica, calculando o campo de distâncias escalares
   \begin{equation}
     D(x) = \min_{y \in \partial \Omega} ||x - y||_2
   \end{equation}
@@ -53,28 +54,28 @@
 %   D(x) = \min_{y \in \partial \Omega} \|x - y\|_2
 % \end{equation}
 sob o suposto de que o domínio da imagem constitui um meio homogêneo \cite{gonzalez2018digital, marques2026superpixel}. 
-Ocorre que, na \gls{tc}, o campo de valores de atenuação em HU define uma variedade riemanniana heterogênea cuja métrica local deve ser ponderada pelo gradiente de densidade do tecido \cite{dryden2016statistical, fletcher2004principal}. 
+Ocorre que, na \gls{tc}, o campo de valores de atenuação em HU define uma variedade riemanniana heterogênea cuja métrica local deve ser ponderada pelo gradiente de densidade do tecido \cite{dryden2016statistical, fletcher2004principal,kak2001principles}. 
 Ao ignorar a variabilidade do sinal no interior dos tecidos, a EDT trata a trajetória espacial entre superpixels como se ocorresse no vácuo, sem considerar se o feixe atravessa músculo denso, tecido adiposo ou fluido \cite{marques2026superpixel}.
 
-Além disso, observa-se a propagação de ruído decorrente do agrupamento pelo algoritmo SLIC, o qual se fundamenta na variância local de intensidade no espaço 5D ($LAB + XY$) \cite{achanta2012slic, marques2026superpixel}. 
+Além disso, observa-se a propagação de ruído decorrente do agrupamento pelo algoritmo SLIC, o qual se fundamenta na variância local de intensidade no espaço 5D \cite{achanta2012slic, marques2026superpixel}. 
 Em regiões de infiltração gordurosa intramuscular (miosteatose/IMAT), onde gordura e músculo se misturam em escala microscópica, a densidade radiológica muscular é degradada ($\text{SMD} < 37.8\text{ HU}$) \cite{mialich2025association}, tornando os limites dos superpixels serrilhados e imprecisos. 
-Consequentemente, a atribuição de um único rótulo discreto ao superpixel resulta em perda irreversível de resolução espacial, prejudicando o delineamento de bordas musculares delgadas.
+Consequentemente, a atribuição de um único rótulo discreto ao superpixel resulta em perda de resolução espacial, podendo prejudicar o delineamento de bordas musculares delgadas.
 
-\section{ Análise de \citeonline{zhou2012euler}}
+\section{Complemento do Contorno em Imagens por Geometria}
 
   O trabalho de \citeonline{zhou2012euler}, fundamenta-se
 na aplicação de Splines de Arcos de Euler (SAE) para a completação
 geométrica dos contornos de imagens que estão oclusas e, em algum casos, contornos ``imaginários''. 
 As SAE são curvas formadas por sequências de arcos de mesmo comprimento
 \(s\) cuja curvatura varia linearmente
-(\(\kappa(s) = \kappa_1 + \alpha s\)), aproximando a curva de Euler, também conhecida como espiral de Cornu e resolvendo o problema de Hermite \(G^1\) para dois pontos \(P_A, P_B\) e tangentes \(\theta_A, \theta_B\) via otimização de
+(\(\kappa(s) = \kappa_1 + \alpha s\)), aproximando a curva de Euler, também conhecida como espiral de Cornu, e resolvendo o problema de Hermite \(G^1\) para dois pontos \(P_A, P_B\) e tangentes \(\theta_A, \theta_B\) via otimização de
 Levenberg-Marquardt.
 
 \subsection{Limitações}
-  Embora não tenha sido aplicado particularmente no processamento de imagens de TC, é possível observar que a aplicação direta das Splines de Arcos de Euler (SAE) possuem limitações teóricas e matemáticas quando transferida para este contexto.
-  Por constituírem um modelo puramente geométrico e sintético, as SAE dependem exclusivamente dos dois pares de ponto-orientação $(P_A, \theta_A)$ e $(P_B, \theta_B)$ identificados nas extremidades da falha. 
+  Embora não tenha sido aplicado particularmente no processamento de imagens de TC, é possível observar que a aplicação direta das SAE possuem limitações teóricas e matemáticas quando transferida para este contexto.
+  Por constituírem um modelo puramente geométrico e sintético, as SAE dependem exclusivamente dos dois pares de ponto-orientação $(P_A, \theta_A)$ e $(P_B, \theta_B)$ que seriam identificados nas extremidades da falha. 
   
-  O algoritmo ignora por completo a matriz de valores em Unidades Hounsfield (HU) presentes no interior da lacuna tomográfica \cite{gonzalez2018digital}. 
+  O algoritmo ignora por completo a matriz de valores em HU presentes no interior da lacuna tomográfica \cite{gonzalez2018digital}. 
   Em um exame médico real, a região atenuada contém informações de densidade tecidual parcial. Consequentemente, uma curva SAE gerada estritamente por critérios estéticos de suavidade de curvatura corre o risco de perfurar alças intestinais, invadir órgãos ou projetar-se para fora da parede abdominal, produzindo contornos anatomicamente inviáveis que distorcem o cálculo da área de tecido muscular esquelético ($A_{\text{L3}}$) e invalidam o prognóstico oncológico \cite{mourtzakis2008practical, mialich2025association}. 
 
   Além disso, observa-se uma sensibilidade extrema a perturbações na estimativa das tangentes. 
@@ -88,9 +89,9 @@ assim, pequenas variações angulares nas extremidades musculares alteram drasti
 % Por fim, aponta-se a \textbf{limitação de uma formulação estritamente bidimensional (2D)}. O algoritmo de \citeonline{zhou2012euler} opera exclusivamente sobre curvas planas em um único plano 2D, sendo incapaz de incorporar a continuidade anatômica tridimensional fornecida pelas fatias tomográficas adjacentes (L2 e L4) \cite{gao2014interpolation}.
 
 
-\section{ Análise de \citeonline{gao2014interpolation}}
+\section{ Transporte Ótimo para Segmentação de Contorno}
 
-  A abordagem desenvolvida por \citeonline{gao2014interpolation} introduziu um arcabouço rigoroso para a interpolação temporal e espacial de dados longitudinais de imagem e forma anatômica. 
+  A abordagem desenvolvida por \citeonline{gao2014interpolation} introduziu um arcabouço rigoroso para a interpolação temporal e espacial de dados longitudinais de imagem de forma anatômica. 
   O método fundamenta-se na Teoria de Transporte Ótimo (TTO) sob a métrica de Wasserstein quadrática ($W_2$), resolvendo o problema variacional de Monge-Kantorovich para $p=2$ \cite{gao2014interpolation}. 
   Ao representar as estruturas anatômicas como densidades de probabilidade contínuas ($\mu_0$ e $\mu_1$) sujeitas à restrição de conservação de massa total 
   $\left(
@@ -104,8 +105,10 @@ assim, pequenas variações angulares nas extremidades musculares alteram drasti
   pelo contrário, o algoritmo pressupõe rigorosamente que as formas de entrada ($\mu_0$ e $\mu_1$) já se encontram totalmente segmentadas, fechadas e topologicamente íntegras \cite{gao2014interpolation}. 
   
   Dessa forma, o modelo atua estritamente como um operador de registro e interpolação volumétrica entre estruturas pré-existentes, carecendo de um funcional variacional capaz de fechar rupturas topológicas locais ou impedir o vazamento entre os compartimentos adiposos subcutâneo e visceral (SAT e VAT) na fatia tomográfica L3 \cite{melo2024segmentacao}. 
-  Na presente proposta de tese de doutorado, essa lacuna é superada através de um arcabouço unificado em duas escalas: a formulação geodésica de \citeonline{gao2014interpolation} sob a métrica $W_2$ é incorporada no domínio 2.5D/3D para construir o Baricentro de Wasserstein entre as fatias lombares adjacentes e íntegras (L2 e L4), fornecendo um \emph{prior} espacial volumétrico \cite{agueh2011barycenters, gao2014interpolation}. 
-  Simultaneamente, para resolver a completação da falha 2D na fatia L3 problemática, introduz-se o modelo inédito \textbf{EWAC-UOT}, o qual acopla a rigidez à flexão da \emph{Euler Elastica} ao Transporte Ótimo Não-Balanceado (UOT / $W_1$), relaxando a conservação estrita de massa e atraindo o contorno para os pixels reais de atenuação em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
+
+
+  % Na presente proposta de tese de doutorado, essa lacuna é superada através de um arcabouço unificado em duas escalas: a formulação geodésica de \citeonline{gao2014interpolation} sob a métrica $W_2$ é incorporada no domínio 2.5D/3D para construir o Baricentro de Wasserstein entre as fatias lombares adjacentes e íntegras (L2 e L4), fornecendo um \emph{prior} espacial volumétrico \cite{agueh2011barycenters, gao2014interpolation}. 
+  % Simultaneamente, para resolver a completação da falha 2D na fatia L3 problemática, introduz-se o modelo inédito \textbf{EWAC-UOT}, o qual acopla a rigidez à flexão da \emph{Euler Elastica} ao Transporte Ótimo Não-Balanceado (UOT / $W_1$), relaxando a conservação estrita de massa e atraindo o contorno para os pixels reais de atenuação em Unidades Hounsfield (HU) \cite{chizat2018unbalanced, ni2009local}.
 
 
 

@@ -6,161 +6,156 @@
 \abntbstabout{v-1.9.7 }
 
 \bibitem[Achanta \textit{et al.} 2012]{achanta2012slic}
-\abntrefinfo{Achanta \textit{et al.}}{ACHANTA \textit{et al.}}{2012}
+\abntrefinfo{Achanta \textit{et al.}}{Achanta \textit{et al.}}{2012}
 {ACHANTA, R.; SHAJI, A.; SMITH, K.; LUCCHI, A.; FUA, P.; SüSSTRUNK, S. Slic superpixels compared to state-of-the-art superpixel methods.
 \textbf{IEEE Transactions on Pattern Analysis and Machine Intelligence}, IEEE, v.~34, n.~11, p. 2274--2282, 2012.}
 
-\bibitem[Agueh e Carlier 2011]{agueh2011barycenters}
-\abntrefinfo{Agueh e Carlier}{AGUEH; CARLIER}{2011}
-{AGUEH, M.; CARLIER, G. Barycenters in the {Wasserstein} space.
-\textbf{SIAM Journal on Mathematical Analysis}, SIAM, v.~43, n.~2, p. 904--924, 2011.}
-
 \bibitem[Bradshaw \textit{et al.} 2019]{bradshaw2019association}
-\abntrefinfo{Bradshaw \textit{et al.}}{BRADSHAW \textit{et al.}}{2019}
+\abntrefinfo{Bradshaw \textit{et al.}}{Bradshaw \textit{et al.}}{2019}
 {BRADSHAW, P.~T. \textit{et al.} Association of sarcopenia and body composition with recurrence and mortality in patients with nonmetastatic breast cancer.
 \textbf{JAMA Oncology}, v.~5, n.~2, p. 178--186, 2019.}
 
 \bibitem[Caan \textit{et al.} 2018]{caan2018association}
-\abntrefinfo{Caan \textit{et al.}}{CAAN \textit{et al.}}{2018}
+\abntrefinfo{Caan \textit{et al.}}{Caan \textit{et al.}}{2018}
 {CAAN, B.~J. \textit{et al.} Association of muscle and adiposity measured by computed tomography with survival in patients with nonmetastatic breast cancer.
 \textbf{JAMA Oncology}, v.~4, n.~6, p. 798--804, 2018.}
 
 \bibitem[Cayley 1882]{cayley1882monge}
-\abntrefinfo{Cayley}{CAYLEY}{1882}
+\abntrefinfo{Cayley}{Cayley}{1882}
 {CAYLEY. On monge's “m{\'e}moire sur la th{\'e}orie des d{\'e}blais et des remblais.”.
 \textbf{Proceedings of the London Mathematical Society}, Wiley Online Library, v.~1, n.~1, p. 139--143, 1882.}
 
 \bibitem[Chambolle e Pock 2011]{chambolle2011first}
-\abntrefinfo{Chambolle e Pock}{CHAMBOLLE; POCK}{2011}
+\abntrefinfo{Chambolle e Pock}{Chambolle; Pock}{2011}
 {CHAMBOLLE, A.; POCK, T. A first-order primal-dual algorithm for convex problems with applications to imaging.
 \textbf{Journal of Mathematical Imaging and Vision}, Springer, v.~40, n.~1, p. 120--145, 2011.}
 
 \bibitem[Chan e Vese 2001]{chan2001active}
-\abntrefinfo{Chan e Vese}{CHAN; VESE}{2001}
+\abntrefinfo{Chan e Vese}{Chan; Vese}{2001}
 {CHAN, T.~F.; VESE, L.~A. Active contours without edges.
 \textbf{IEEE Transactions on Image Processing}, IEEE, v.~10, n.~2, p. 266--277, 2001.}
 
 \bibitem[Chizat \textit{et al.} 2018]{chizat2018unbalanced}
-\abntrefinfo{Chizat \textit{et al.}}{CHIZAT \textit{et al.}}{2018}
+\abntrefinfo{Chizat \textit{et al.}}{Chizat \textit{et al.}}{2018}
 {CHIZAT, L.; PEYRé, G.; SCHMITZER, B.; VIALARD, F.-X. An interpolating distance between optimal transport and {Fisher--Rao} metrics.
 \textbf{Foundations of Computational Mathematics}, Springer, v.~18, n.~1, p. 1--44, 2018.}
 
 \bibitem[Church 1940]{church1940p}
-\abntrefinfo{Church}{CHURCH}{1940}
+\abntrefinfo{Church}{Church}{1940}
 {CHURCH, A. P. novikoff. sur quelques th{\'e}or{\`e}mes d'existence. comptes rendus (doklady) de l'acad{\'e}mie des sciences de l'urss, ns vol. 23 (1939), pp. 438--440.
 \textbf{The Journal of Symbolic Logic}, Cambridge University Press, v.~5, n.~2, p. 69--70, 1940.}
 
 \bibitem[Cootes \textit{et al.} 1995]{cootes1995active}
-\abntrefinfo{Cootes \textit{et al.}}{COOTES \textit{et al.}}{1995}
+\abntrefinfo{Cootes \textit{et al.}}{Cootes \textit{et al.}}{1995}
 {COOTES, T.~F. \textit{et al.} Active shape models: their training and application.
 \textbf{Computer Vision and Image Understanding}, v.~61, n.~1, p. 38--59, 1995.}
 
 \bibitem[Cuturi 2013]{cuturi2013sinkhorn}
-\abntrefinfo{Cuturi}{CUTURI}{2013}
+\abntrefinfo{Cuturi}{Cuturi}{2013}
 {CUTURI, M. Sinkhorn distances: Lightspeed computation of optimal transport. In:  \textbf{Advances in Neural Information Processing Systems (NIPS 2013)}. [S.l.: s.n.], 2013. v.~26, p. 2292--2300.}
 
 \bibitem[Dryden e Mardia 2016]{dryden2016statistical}
-\abntrefinfo{Dryden e Mardia}{DRYDEN; MARDIA}{2016}
+\abntrefinfo{Dryden e Mardia}{Dryden; Mardia}{2016}
 {DRYDEN, I.~L.; MARDIA, K.~V. \textbf{Statistical Shape Analysis: With Applications in R}. 2nd. ed. Chichester, UK: John Wiley \& Sons, 2016.}
 
 \bibitem[Fletcher \textit{et al.} 2004]{fletcher2004principal}
-\abntrefinfo{Fletcher \textit{et al.}}{FLETCHER \textit{et al.}}{2004}
+\abntrefinfo{Fletcher \textit{et al.}}{Fletcher \textit{et al.}}{2004}
 {FLETCHER, P.~T.; LU, C.; PIZER, S.~M.; JOSHI, S. Principal geodesic analysis for the study of nonlinear shape spaces.
 \textbf{IEEE Transactions on Medical Imaging}, IEEE, v.~23, n.~8, p. 995--1005, 2004.}
 
 \bibitem[Frogner \textit{et al.} 2015]{frogner2015learning}
-\abntrefinfo{Frogner \textit{et al.}}{FROGNER \textit{et al.}}{2015}
+\abntrefinfo{Frogner \textit{et al.}}{Frogner \textit{et al.}}{2015}
 {FROGNER, C.; ZHANG, C.; MOBAHI, H.; ARAYA, M.; POGGIO, T.~A. Learning with a {Wasserstein} loss. In:  \textbf{Advances in Neural Information Processing Systems (NeurIPS)}. [S.l.: s.n.], 2015. v.~28, p. 2053--2061.}
 
 \bibitem[Gabriel e Marco 2019]{surveyoptimal}
-\abntrefinfo{Gabriel e Marco}{GABRIEL; MARCO}{2019}
+\abntrefinfo{Gabriel e Marco}{Gabriel; Marco}{2019}
 {GABRIEL, P.; MARCO, C. Computational optimal transport with applications to data sciences.
 \textbf{Foundations and trends{\textregistered} in machine learning}, Emerald Publishing Limited, v.~11, n.~5-6, p. 355--607, 2019.}
 
 \bibitem[Gao \textit{et al.} 2014]{gao2014interpolation}
-\abntrefinfo{Gao \textit{et al.}}{GAO \textit{et al.}}{2014}
+\abntrefinfo{Gao \textit{et al.}}{Gao \textit{et al.}}{2014}
 {GAO, Y.; ZHU, L.-J.; BOUIX, S.; TANNENBAUM, A. Interpolation of longitudinal shape and image data via optimal mass transport. In:  \textbf{Medical Imaging 2014: Image Processing}. [S.l.]: SPIE, 2014. v.~9034, p. 90342X. Fonte: wasserstein2.pdf.}
 
 \bibitem[Gonzalez e Woods 2018]{gonzalez2018digital}
-\abntrefinfo{Gonzalez e Woods}{GONZALEZ; WOODS}{2018}
+\abntrefinfo{Gonzalez e Woods}{Gonzalez; Woods}{2018}
 {GONZALEZ, R.~C.; WOODS, R.~E. \textbf{Digital Image Processing}. 4th. ed. New York, NY: Pearson, 2018.}
 
 \bibitem[Kak e Slaney 2001]{kak2001principles}
-\abntrefinfo{Kak e Slaney}{KAK; SLANEY}{2001}
+\abntrefinfo{Kak e Slaney}{Kak; Slaney}{2001}
 {KAK, A.~C.; SLANEY, M. \textbf{Principles of computerized tomographic imaging}. [S.l.]: SIAM, 2001.}
 
 \bibitem[Klette e Rosenfeld 2004]{klette2004digital}
-\abntrefinfo{Klette e Rosenfeld}{KLETTE; ROSENFELD}{2004}
+\abntrefinfo{Klette e Rosenfeld}{Klette; Rosenfeld}{2004}
 {KLETTE, R.; ROSENFELD, A. \textbf{Digital Geometry: Geometric Methods for Digital Image Analysis}. San Francisco, CA: Morgan Kaufmann, 2004.}
 
 \bibitem[Marques \textit{et al.} 2026]{marques2026superpixel}
-\abntrefinfo{Marques \textit{et al.}}{MARQUES \textit{et al.}}{2026a}
+\abntrefinfo{Marques \textit{et al.}}{Marques \textit{et al.}}{2026a}
 {MARQUES, A. \textit{et al.} Automated body composition analysis in l3 computed tomography via superpixel cascade classification and euclidean distance transform. In:  \textbf{Proceedings of the Brazilian Conference on Intelligent Systems (BRACIS 2026)}. [S.l.]: Springer, 2026. p. 101--115.}
 
 \bibitem[Marques \textit{et al.} 2026]{lima2026cascade}
-\abntrefinfo{Marques \textit{et al.}}{MARQUES \textit{et al.}}{2026b}
+\abntrefinfo{Marques \textit{et al.}}{Marques \textit{et al.}}{2026b}
 {MARQUES, A. L.~d. L.; NASCIMENTO, A.~D. C.; BEZERRA, P. O.~D. S.; VERDE, S. M.~M. L.; ARAUJO, T.~P. de. Cascade-based machine learning for skeletal muscle and adipose tissue segmentation in ct images with coarse annotations. In:  SPRINGER. \textbf{Brazilian Conference on Intelligent Systems}. [S.l.], 2026. p. 3--17.}
 
 \bibitem[Melo \textit{et al.} 2024]{melo2024segmentacao}
-\abntrefinfo{Melo \textit{et al.}}{MELO \textit{et al.}}{2024}
+\abntrefinfo{Melo \textit{et al.}}{Melo \textit{et al.}}{2024}
 {MELO, G. F.~L. \textit{et al.}
 \textbf{Abordagem Não Supervisionada para Segmentação e Reconstrução de Contornos Musculares em Tomografia Computadorizada L3 baseada em Modelos Estatísticos de Forma (SSM) e Análise de Procrustes}.
-Disserta\c{c}\~{a}o (Mestrado) --- Programa de Pós-Graduação em Ciência da Computação, 2024.}
+Disserta\c{c}\~{a}o (Mestrado): Programa de Pós-Graduação em Ciência da Computação, 2024.}
 
 \bibitem[Melo \textit{et al.} 2026]{melo2026unsupervised}
-\abntrefinfo{Melo \textit{et al.}}{MELO \textit{et al.}}{2026}
+\abntrefinfo{Melo \textit{et al.}}{Melo \textit{et al.}}{2026}
 {MELO, G. F.~L.; VASCONCELOS, P. M.~B.; MENDONCA, J.~F.; ANDRADE, G.~S.; ARAUJO, T.~P. de. Unsupervised reconstruction of abdominal muscle contours in ct images based on statistical shape modeling. In:  \textbf{Anais do 23º Encontro Nacional de Inteligência Artificial e Computacional}. Cuiabá, MT: [s.n.], 2026.}
 
 \bibitem[Mialich \textit{et al.} 2025]{mialich2025association}
-\abntrefinfo{Mialich \textit{et al.}}{MIALICH \textit{et al.}}{2025}
+\abntrefinfo{Mialich \textit{et al.}}{Mialich \textit{et al.}}{2025}
 {MIALICH, M.~S.; SILVA, B.~R. da; AMSTALDEN, B.~T.; JR, J. E.; JORDAO, A.~A. Association of skeletal muscle quantity and quality with mortality in women with nonmetastatic breast cancer.
 \textbf{Discover Oncology}, Springer, v.~16, n.~1, p.~247, 2025.}
 
 \bibitem[Mourtzakis \textit{et al.} 2008]{mourtzakis2008practical}
-\abntrefinfo{Mourtzakis \textit{et al.}}{MOURTZAKIS \textit{et al.}}{2008}
+\abntrefinfo{Mourtzakis \textit{et al.}}{Mourtzakis \textit{et al.}}{2008}
 {MOURTZAKIS, M. \textit{et al.} A practical and precise approach to quantification of body composition in cancer patients using computed tomography images acquired during routine care.
 \textbf{Applied Physiology, Nutrition, and Metabolism}, v.~33, n.~5, p. 997--1006, 2008.}
 
 \bibitem[Ni \textit{et al.} 2009]{ni2009local}
-\abntrefinfo{Ni \textit{et al.}}{NI \textit{et al.}}{2009a}
+\abntrefinfo{Ni \textit{et al.}}{Ni \textit{et al.}}{2009a}
 {NI, K.; BRESSON, X.; CHAN, T.; ESEDOGLU, S. Local histogram based segmentation using the {Wasserstein} distance.
 \textbf{International Journal of Computer Vision}, Springer, v.~84, n.~1, p. 97--111, 2009.
 Fonte do repositório: Wasserstein.pdf.}
 
 \bibitem[Ni \textit{et al.} 2009]{ni2007wasserstein}
-\abntrefinfo{Ni \textit{et al.}}{NI \textit{et al.}}{2009b}
+\abntrefinfo{Ni \textit{et al.}}{Ni \textit{et al.}}{2009b}
 {NI, K.; BRESSON, X.; CHAN, T.; ESEDOGLU, S. Wasserstein distance for image segmentation.
 \textbf{IEEE Transactions on Image Processing}, IEEE, v.~18, n.~8, p. 1797--1807, 2009.}
 
 \bibitem[Peura e Iivarinen 1997]{peura1997efficiency}
-\abntrefinfo{Peura e Iivarinen}{PEURA; IIVARINEN}{1997}
+\abntrefinfo{Peura e Iivarinen}{Peura; Iivarinen}{1997}
 {PEURA, M.; IIVARINEN, J. Efficiency of simple shape descriptors. In:  \textbf{Proceedings of the 3rd International Workshop on Visual Form}. [S.l.]: World Scientific, 1997. p. 443--451.}
 
 \bibitem[Peyré e Cuturi 2019]{peyre2019computational}
-\abntrefinfo{Peyré e Cuturi}{PEYRé; CUTURI}{2019}
+\abntrefinfo{Peyré e Cuturi}{Peyré; Cuturi}{2019}
 {PEYRé, G.; CUTURI, M. Computational optimal transport: With applications to data sciences.
 \textbf{Foundations and Trends in Machine Learning}, Now Publishers, v.~11, n.~5--6, p. 355--607, 2019.}
 
 \bibitem[Santambrogio 2015]{santambrogio2015optimal}
-\abntrefinfo{Santambrogio}{SANTAMBROGIO}{2015}
+\abntrefinfo{Santambrogio}{Santambrogio}{2015}
 {SANTAMBROGIO, F. \textbf{Optimal Transport for Applied Mathematicians}. New York, NY: Birkhäuser, 2015.}
 
 \bibitem[Srivastava \textit{et al.} 2011]{srivastava2011shape}
-\abntrefinfo{Srivastava \textit{et al.}}{SRIVASTAVA \textit{et al.}}{2011}
+\abntrefinfo{Srivastava \textit{et al.}}{Srivastava \textit{et al.}}{2011}
 {SRIVASTAVA, A.; KLASSEN, E.; JOSHI, S.~H.; JERMYN, I.~H. Shape analysis of elastic curves in euclidean spaces.
 \textbf{IEEE Transactions on Pattern Analysis and Machine Intelligence}, IEEE, v.~33, n.~7, p. 1415--1428, 2011.}
 
 \bibitem[Steele \textit{et al.} 2021]{steele2021segmentation}
-\abntrefinfo{Steele \textit{et al.}}{STEELE \textit{et al.}}{2021}
+\abntrefinfo{Steele \textit{et al.}}{Steele \textit{et al.}}{2021}
 {STEELE, S.; LIN, F.; LE, T.-L.; MEDLINE, A.; HIGGINS, M.; SANDBERG, A.; EVANS, S.; HONG, G.; WILLIAMS, M.~A.; BILEN, M.~A.; PSUTKA, S.; OGAN, K.; MASTER, V.~A. \textbf{Segmentation and Linear Measurement for Body Composition Analysis using {Slice-O-Matic} and {Horos}}. 2021.
 Dispon{\'\i}vel em: \url{https://www.jove.com/pt/v/61674/segmentation-linear-measurement-for-body-composition-analysis-using}.}
 
 \bibitem[Villani \textit{et al.} 2009]{villani2009optimal}
-\abntrefinfo{Villani \textit{et al.}}{VILLANI \textit{et al.}}{2009}
+\abntrefinfo{Villani \textit{et al.}}{Villani \textit{et al.}}{2009}
 {VILLANI, C. \textit{et al.} \textbf{Optimal transport: old and new}. [S.l.]: Springer, 2009. v.~338.}
 
 \bibitem[Zhou \textit{et al.} 2012]{zhou2012euler}
-\abntrefinfo{Zhou \textit{et al.}}{ZHOU \textit{et al.}}{2012}
+\abntrefinfo{Zhou \textit{et al.}}{Zhou \textit{et al.}}{2012}
 {ZHOU, H.; ZHENG, J.; YANG, X. Euler arc splines for curve completion.
 \textbf{Computers \& Graphics}, v.~36, p. 642--650, 2012.}
 
